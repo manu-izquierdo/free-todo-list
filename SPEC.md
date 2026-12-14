@@ -81,7 +81,7 @@ index.html               # incluye script inline de tema antes del CSS
 
 - Un tema puede añadir reglas propias en su archivo, por ejemplo `[data-theme="pixel"] .todo-item { image-rendering: pixelated; }`.
 - El script inline en `<head>` lee `localStorage['theme']` y, si no hay nada guardado, `prefers-color-scheme`, y pone `data-theme` **antes** de pintar, para que no haya flash.
-- Tema por defecto: `frost` si el sistema está en claro, `frost-dark` si está en oscuro (se revisará al añadir Liquid Glass).
+- Tema por defecto: `frost` si el sistema está en claro, `frost-dark` si está en oscuro (revisado en la fase 8: se mantiene Frost, porque la refracción de Liquid Glass solo funciona en Chromium y cuesta más en móviles modestos).
 
 ### 3.2 Temas iniciales
 
@@ -104,7 +104,7 @@ index.html               # incluye script inline de tema antes del CSS
 - Iconos pixelados (SVG con `shape-rendering: crispEdges`).
 - Animaciones con `steps()` en vez de easing suave.
 
-**Liquid Glass** (`liquid-glass`, `liquid-glass-dark`): el material de iOS 26. *Pendiente, fase 8.*
+**Liquid Glass** (`liquid-glass`, `liquid-glass-dark`): el material de iOS 26. *Hecho en la fase 8.*
 - A diferencia de Frost (un desenfoque plano), el cristal **refracta**: los bordes de cada superficie deforman lo que hay detrás como una lente (filtro SVG `feDisplacementMap` aplicado con `backdrop-filter: url(#…)`).
 - Brillos especulares en el borde superior y reflejos que reaccionan a la posición del puntero o del dispositivo.
 - Superficies muy transparentes con un tinte mínimo; el contenido de detrás se ve nítido en el centro y distorsionado en los bordes.
