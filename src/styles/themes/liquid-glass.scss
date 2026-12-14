@@ -208,3 +208,19 @@
         transform: none !important;
     }
 }
+
+// Sin backdrop-filter, una superficie tan transparente dejaría el texto sobre el fondo de
+// colores y puntos sin difuminar: se usa una superficie casi opaca (como en Frost).
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-theme="liquid-glass"] {
+        --surface: rgba(246, 248, 253, 0.94);
+        --surface-2: #ffffff;
+        --blur: none;
+    }
+
+    [data-theme="liquid-glass-dark"] {
+        --surface: rgba(22, 22, 28, 0.94);
+        --surface-2: #2a2a32;
+        --blur: none;
+    }
+}
