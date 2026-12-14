@@ -80,6 +80,26 @@ input:focus {
     outline: none;
 }
 
+// Foco visible con teclado en botones, enlaces y controles. Los campos de texto marcan el
+// foco con su borde; la regla de arriba (del original) solo quita el contorno del ratón.
+:is(button, input[type="button"], input[type="submit"], a, [role="button"], [role="tab"], [role="radio"]):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+// Dentro de contenedores que recortan lo que sobresale, el anillo va por dentro
+.todo-func-list li input:focus-visible,
+.btn-allFinish:focus-visible,
+.submit-btn:focus-visible {
+    outline-offset: -4px;
+}
+
+// Sobre un relleno del color de la tinta (casilla marcada en los temas oscuros), el anillo
+// se separa más para no confundirse con él
+.btn-unfinish:focus-visible {
+    outline-offset: 3px;
+}
+
 button,
 a,
 input {
@@ -1974,3 +1994,18 @@ span.shortcut-name{
 .todo-item[data-priority="low"] { --prio-color: var(--prio-low); }
 .todo-item[data-priority="med"] { --prio-color: var(--prio-med); }
 .todo-item[data-priority="high"] { --prio-color: var(--prio-high); }
+
+// ---------- Movimiento reducido ----------
+// Sin animaciones ni transiciones (el péndulo, la entrada escalonada de las tareas, los
+// paneles…) para quien lo pide en su sistema. Los cambios de estado siguen ocurriendo, al
+// instante.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -113,12 +113,18 @@ $latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U
         text-shadow: none;
         color: inherit;
 
+        // oculto a la vista pero no a los lectores de pantalla: es el nombre del h1
         .title-1 {
-            display: none;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
         }
 
         &::before {
             content: "TODO";
+            content: "TODO" / ""; // decorativo: el texto accesible lo da .title-1
             display: inline-block;
             font-family: var(--font-title);
             font-size: 40px;

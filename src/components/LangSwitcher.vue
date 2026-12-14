@@ -21,13 +21,14 @@ function choose(code) {
       ref="toggleBtn"
       type="button"
       class="lang-toggle"
-      :aria-label="`${t('language')}: ${LANGS.find((l) => l.code === lang)?.name}`"
       aria-haspopup="true"
       aria-controls="lang-panel"
       :aria-expanded="open"
       @click="toggle">
       <AppIcon name="globe" />
-      <span class="lang-code" aria-hidden="true">{{ lang.toUpperCase() }}</span>
+      <!-- nombre accesible: "Idioma: Español, ES" (incluye el texto visible) -->
+      <span class="sr-only">{{ t('language') }}: {{ LANGS.find((l) => l.code === lang)?.name }}, </span>
+      <span class="lang-code">{{ lang.toUpperCase() }}</span>
     </button>
     <div
       v-if="open"
