@@ -163,8 +163,8 @@ h1 {
 }
 
 .todo-list-box {
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     position: relative;
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -432,8 +432,8 @@ h1 {
 }
 
 .add-content {
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     width: 100%;
     padding: 0;
     font-size: 18px;
@@ -679,8 +679,8 @@ h1 {
     padding: 6px;
  }
 .popup{
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     display: block;
     position: absolute;
     top: 36px;
@@ -845,8 +845,8 @@ a.inspiration:focus{
 
 // side bar
 .side-bar{
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     position: absolute;
     left:calc( 100% + 28px);
     top:0;
@@ -1403,8 +1403,8 @@ span.shortcut-name{
 }
 
 .custom-alert {
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     background: var(--surface-2);
     border: var(--border);
     border-radius: var(--radius);
@@ -1478,8 +1478,8 @@ span.shortcut-name{
     background: var(--surface);
     color: var(--ink);
     box-shadow: var(--shadow);
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     cursor: pointer;
 
     &:hover,
@@ -1510,8 +1510,8 @@ span.shortcut-name{
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow);
-    backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     transform-origin: bottom left;
 
     @include respond-to('md') {
