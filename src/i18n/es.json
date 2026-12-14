@@ -50,6 +50,8 @@
   "delete": "Borrar",
   "submit": "Guardar",
   "email": "Correo",
+  "language": "Idioma",
+  "languageChoose": "Elige un idioma",
   "theme": "Tema",
   "themeChoose": "Elige un tema",
   "theme_neobrutal": "Neobrutal",

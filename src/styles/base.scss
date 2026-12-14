@@ -769,29 +769,48 @@ img.zanshan-qr{
     outline: none;
     width: 100%;
 }
-.language{
+// Selector de idioma (arriba a la derecha)
+.lang-switcher {
     position: relative;
-    display: inline-block;
-    margin-left:4px;
-    color: var(--ink-soft);
-    text-decoration: none;
-    font-size: 12px;
-    display:inline-block;
-    z-index: 999;
+    margin-left: 4px;
 }
-.language a{
-    position: relative;
-    font-size: 14px;
-    color: var(--ink-soft);
-    text-decoration: none;
-    display:inline-block;
-    padding:4px;
-    outline: none;
-}
-.language a.active{
-    font-size: 16px;
+
+.lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: var(--border-w) solid transparent;
+    border-radius: var(--radius-btn);
     color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        border-color: var(--line);
+        background: var(--surface);
+    }
+}
+
+.lang-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+    padding: 8px;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    transform-origin: top right;
 }
 
 .social {
@@ -1520,7 +1539,8 @@ span.shortcut-name{
     }
 }
 
-.theme-option {
+.theme-option,
+.lang-option {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1569,7 +1589,9 @@ span.shortcut-name{
 }
 
 .theme-toggle:focus-visible,
-.theme-option:focus-visible {
+.theme-option:focus-visible,
+.lang-toggle:focus-visible,
+.lang-option:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
 }

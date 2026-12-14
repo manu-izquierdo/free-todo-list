@@ -65,6 +65,7 @@
     .custom-alert,
     .theme-toggle,
     .theme-panel,
+    .lang-panel,
     .todo-list li {
         border-color: var(--edge);
     }
@@ -195,7 +196,10 @@
         }
     }
 
-    .theme-option[aria-checked="true"] {
+    .theme-option[aria-checked="true"],
+    .lang-option[aria-checked="true"],
+    .lang-toggle:hover,
+    .lang-toggle[aria-expanded="true"] {
         border-color: var(--edge);
     }
 

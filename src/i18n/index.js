@@ -13,13 +13,28 @@ const LEGACY_LANG_KEY = 'uiineed-todos-lang' // clave del proyecto original
 
 const messages = { es, en, zh, de, fr }
 
+// Nombre de cada idioma en su propio idioma (no se traduce)
+export const LANGS = [
+  { code: 'es', name: 'Español' },
+  { code: 'en', name: 'English' },
+  { code: 'zh', name: '中文' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'fr', name: 'Français' },
+]
+
+// Primero el idioma guardado; si no, el primero de los preferidos del navegador que
+// tengamos; si ninguno, español.
 function detect() {
   let saved
   try {
     saved = localStorage.getItem(LANG_KEY) || localStorage.getItem(LEGACY_LANG_KEY)
   } catch {}
-  const code = (saved || navigator.language || DEFAULT_LANG).split('-')[0].toLowerCase()
-  return code in messages ? code : DEFAULT_LANG
+  const candidates = [saved, ...(navigator.languages ?? []), navigator.language]
+  for (const c of candidates) {
+    const code = c?.split('-')[0].toLowerCase()
+    if (code && code in messages) return code
+  }
+  return DEFAULT_LANG
 }
 
 export const i18n = createI18n({

@@ -3,8 +3,9 @@ import { ref } from 'vue'
 import { useLang } from '../composables/useLang'
 import avatar from '../assets/img/avatar.webp'
 import AppIcon from './AppIcon.vue'
+import LangSwitcher from './LangSwitcher.vue'
 
-const { lang, t, setLang } = useLang()
+const { t } = useLang()
 const popOpen = ref(false)
 
 const repo = 'https://github.com/manu-izquierdo/todo-temas'
@@ -55,11 +56,6 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
       </div>
     </div>
 
-    <div class="language switch-language">
-      <!-- los espacios alrededor de "/" van en la misma línea para que Vue no los elimine -->
-      <a href="#" class="en" :class="{ active: lang === 'en' }" draggable="false" @click.prevent="setLang('en')">En</a> <span>/</span> <a
-        href="#"
-        class="zh" :class="{ active: lang === 'zh' }" draggable="false" @click.prevent="setLang('zh')">中</a>
-    </div>
+    <LangSwitcher />
   </div>
 </template>
