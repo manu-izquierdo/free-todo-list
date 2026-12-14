@@ -10,6 +10,10 @@
     --shadow-reverse: calc(var(--shadow-x) * -1) var(--shadow-y) 0 var(--line);
     --shadow: var(--shadow-x) var(--shadow-y) 0 var(--line);
     --on-accent: var(--ink);
+    --logo-face: var(--surface);
+    --logo-line: var(--line);
+    --logo-shade: var(--highlight);
+    --swatch-bg: var(--bg);
 
     // espaciado (no depende del tema)
     --padding: 20px 24px;

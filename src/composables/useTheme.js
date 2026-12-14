@@ -5,11 +5,12 @@ import { ref, watch } from 'vue'
 export const THEMES = [
   { id: 'neobrutal', dark: false },
   { id: 'neobrutal-dark', dark: true },
+  { id: 'glass', dark: false },
 ]
 
-// Tema por defecto según prefers-color-scheme (fase 3: glass / glass-dark).
+// Tema por defecto según prefers-color-scheme.
 // Mantener en sincronía con el script inline de index.html.
-export const DEFAULT_LIGHT = 'neobrutal'
+export const DEFAULT_LIGHT = 'glass'
 export const DEFAULT_DARK = 'neobrutal-dark'
 
 const STORAGE_KEY = 'theme'
