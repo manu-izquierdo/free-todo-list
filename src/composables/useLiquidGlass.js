@@ -185,20 +185,54 @@ function setup() {
   }
 }
 
-let teardown = null
+// Brillo especular: la posición del puntero, en --lg-px/--lg-py del documento (una vez por
+// fotograma). Solo con ratón o lápiz y sin "reducir movimiento"; funciona en todos los
+// navegadores (no depende de la refracción).
+function followPointer() {
+  const root = document.documentElement
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let frame = 0
+  let x = 0
+  let y = 0
+  const paint = () => {
+    frame = 0
+    root.style.setProperty('--lg-px', `${x}px`)
+    root.style.setProperty('--lg-py', `${y}px`)
+  }
+  const onMove = (e) => {
+    if (!fine.matches || reduced.matches) return
+    x = e.clientX
+    y = e.clientY
+    if (!frame) frame = requestAnimationFrame(paint)
+  }
+  window.addEventListener('pointermove', onMove, { passive: true })
+  return () => {
+    window.removeEventListener('pointermove', onMove)
+    cancelAnimationFrame(frame)
+    root.style.removeProperty('--lg-px')
+    root.style.removeProperty('--lg-py')
+  }
+}
 
-/** Activa la refracción mientras el tema activo sea Liquid Glass. Llamar una vez en App. */
+let teardown = null
+let unfollow = null
+
+/** Activa la refracción y el brillo mientras el tema activo sea Liquid Glass. Llamar una vez en App. */
 export function useLiquidGlass() {
-  if (!supportsRefraction()) return
+  const refraction = supportsRefraction()
   const { theme } = useTheme()
   watch(
     theme,
     (id) => {
       const on = id.startsWith('liquid-glass')
-      if (on && !teardown) teardown = setup()
-      else if (!on && teardown) {
-        teardown()
-        teardown = null
+      if (on) {
+        if (refraction && !teardown) teardown = setup()
+        if (!unfollow) unfollow = followPointer()
+      } else {
+        teardown?.()
+        unfollow?.()
+        teardown = unfollow = null
       }
     },
     { immediate: true },

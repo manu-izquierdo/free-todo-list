@@ -37,6 +37,8 @@
         inset 0 0 14px rgba(255, 255, 255, 0.35);
     --shadow: var(--rim), 0 10px 36px rgba(25, 35, 90, 0.14);
     --item-rim: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    --glint: rgba(255, 255, 255, 1);
+    --glint-size: 420px;
     --shadow-reverse: var(--shadow);
     // sin refracción (Firefox, Safari): cristal desenfocado como Frost
     --blur: blur(16px) saturate(190%);
@@ -156,6 +158,48 @@
     .theme-toggle:hover,
     .theme-toggle[aria-expanded="true"] {
         box-shadow: var(--rim);
+    }
+}
+
+// ---------- Brillo especular ----------
+// Un canto de luz de 1.5px que se ilumina donde está el puntero. El degradado usa
+// background-attachment: fixed, así que una sola posición (--lg-px/--lg-py, en el
+// documento, que actualiza useLiquidGlass) sirve para todas las superficies. Sin puntero,
+// o con movimiento reducido, la luz se queda arriba a la izquierda.
+
+[data-theme^="liquid-glass"] {
+    .list-tab {
+        position: relative;
+    }
+
+    .todo-list-box,
+    .side-bar,
+    .theme-toggle,
+    .theme-panel,
+    .lang-panel,
+    .list-tab,
+    .list-menu,
+    .custom-alert,
+    .popup {
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            padding: 1.5px;
+            border-radius: inherit;
+            background: radial-gradient(
+                    var(--glint-size) circle at var(--lg-px, 25vw) var(--lg-py, 0),
+                    var(--glint),
+                    transparent 70%
+                )
+                fixed;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            pointer-events: none;
+            transition: none;
+        }
     }
 }
 
