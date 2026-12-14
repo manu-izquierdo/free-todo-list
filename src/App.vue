@@ -8,12 +8,14 @@ import AppDialog from './components/AppDialog.vue'
 import { useTodos } from './composables/useTodos'
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
+import { useTheme } from './composables/useTheme'
 import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
 const { state } = store
 const { t } = useLang()
 const dialog = useDialog()
+useTheme() // aplica el tema guardado o el del sistema
 
 // ---- Tareas y filtros ----
 const intention = ref('all') // all | ongoing | completed | removed
