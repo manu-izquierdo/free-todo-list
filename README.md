@@ -1,35 +1,29 @@
 # Todo Temas
 
-[English below](#english)
+**[Abrir la app](https://manu-izquierdo.github.io/todo-temas/)** · [English below](#english)
 
 ## Español
 
-<img src="public/img/screenshots/preview-uiineed-todo-list-en.jpg" alt="Captura de Todo Temas" width="640" style="border-radius:12px;margin:12px;">
+<img src="docs/screenshots/minimal.jpg" alt="Todo Temas con el tema Minimal: tareas con prioridad y listas Compra y Uni" width="720">
 
 ### Qué es
 
 Una lista de tareas sencilla, sin registro ni login, que guarda los datos en tu navegador (`localStorage`). Es una versión ampliada de [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) con temas que cambian todo el estilo, varios idiomas, listas y prioridad.
 
-### Funciones actuales
+### Funciones
 
-- Añadir tareas con Enter o con el botón.
-- Completar y desmarcar tareas.
-- Editar una tarea o el eslogan con doble clic.
-- Papelera con restaurar.
-- Filtros: todas, en curso, completadas y papelera.
-- Acciones rápidas en el panel lateral: completar todas, limpiar completadas y borrar todas.
-- Reordenar con arrastrar y soltar (solo en escritorio).
-- Exportar e importar los datos en JSON (lo importado se añade a lo que ya hay).
-- Todo se guarda en el navegador: no hay servidor ni cuentas.
+- **Temas:** Minimal (blanco y sencillo, el predeterminado), Neobrutal (el estilo original), Frost (cristal esmerilado de iOS) y Liquid Glass (el cristal de iOS 26, que refracta el fondo en Chrome y Edge), todos en claro y oscuro, más Pixel (retro de 8 bits). Sin elegir tema, sigue el modo claro u oscuro del sistema. El selector está abajo a la izquierda.
+- **5 idiomas:** español, inglés, chino, alemán y francés, detectados según tu navegador.
+- **Listas opcionales:** si las creas, aparecen pestañas para separar tareas (Compra, Uni, Casa…), cada una teñida de su color. Sin listas, todo está junto.
+- **Prioridad** baja, media o alta, con el botón de barras o escribiendo `!alta`, `!media` o `!baja` al añadir. Orden manual (arrastrando, en escritorio) o por prioridad.
+- Completar, editar con doble clic, papelera con restaurar y filtros (todas, en curso, completadas, papelera).
+- Panel de atajos: completar todas, limpiar completadas, borrar todas, exportar e importar en JSON.
+- Accesible con teclado y lector de pantalla, contraste AA en todos los temas y respeta "reducir movimiento".
+- Sin servidor ni cuentas: todo se queda en tu navegador.
 
-### Funciones previstas
+<img src="docs/screenshots/themes.jpg" alt="Los nueve temas: Minimal, Neobrutal, Frost y Liquid Glass en claro y oscuro, y Pixel" width="720">
 
-El plan completo está en [SPEC.md](./SPEC.md). En resumen:
-
-- **Temas:** Minimal (blanco y sencillo, el predeterminado, con su versión oscura según el sistema), Neobrutal (el estilo original, claro y oscuro), Frost (cristal esmerilado de iOS, claro y oscuro), Pixel (retro de 8 bits) y Liquid Glass (el cristal de iOS 26, claro y oscuro, que refracta el fondo en Chrome y Edge), con un selector abajo a la izquierda.
-- **5 idiomas:** español, inglés, chino, alemán y francés.
-- **Listas:** opcionales; si las creas, pestañas para separar tareas (Compra, Uni, Casa…), cada una teñida de su color.
-- **Prioridad** (baja, media o alta) y orden manual o por prioridad.
+<img src="docs/screenshots/mobile.jpg" alt="La app en el móvil con Minimal, Minimal oscuro y Liquid Glass" width="540">
 
 ### Ejecutar en local
 
@@ -42,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Después abre la dirección que aparece en la terminal (normalmente http://localhost:5173). Para generar la versión de producción usa `npm run build`; el resultado queda en `dist/`.
+Después abre la dirección que aparece en la terminal (normalmente http://localhost:5173). Para generar la versión de producción usa `npm run build`; el resultado queda en `dist/`. Cada push a `main` se publica solo en GitHub Pages.
 
 ### Créditos
 
@@ -62,32 +56,22 @@ Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https:
 
 ## English
 
-<img src="public/img/screenshots/preview-uiineed-todo-list-en-2.jpg" alt="Todo Temas screenshot" width="640" style="border-radius:12px;margin:12px;">
+**[Open the app](https://manu-izquierdo.github.io/todo-temas/)**
 
 ### What it is
 
 A simple to-do list with no sign-up or login that keeps your data in your browser (`localStorage`). It is an extended version of [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) with themes that change the whole look, several languages, lists and priority.
 
-### Current features
+### Features
 
-- Add tasks with Enter or the button.
-- Mark tasks as done or not done.
-- Double-click a task or the slogan to edit it.
-- Trash with restore.
-- Filters: all, in progress, completed and trash.
-- Quick actions in the side panel: complete all, clear completed and clear all.
-- Drag and drop to reorder (desktop only).
-- Export and import your data as JSON (imported tasks are added to the existing ones).
-- Everything is stored in the browser: no server, no accounts.
-
-### Planned features
-
-The full plan is in [SPEC.md](./SPEC.md) (in Spanish). In short:
-
-- **Themes:** Minimal (plain white, the default, with a dark version that follows the system), Neobrutal (the original style, light and dark), Frost (iOS frosted glass, light and dark), Pixel (8-bit retro) and Liquid Glass (iOS 26 glass, light and dark, which refracts the background in Chrome and Edge), with a switcher in the bottom-left corner.
-- **5 languages:** Spanish, English, Chinese, German and French.
-- **Lists:** optional; if you create them, tabs to group tasks (Shopping, Uni, Home…), each tinted with its color.
-- **Priority** (low, medium or high) and manual or priority sorting.
+- **Themes:** Minimal (plain white, the default), Neobrutal (the original style), Frost (iOS frosted glass) and Liquid Glass (iOS 26 glass, which refracts the background in Chrome and Edge), each in light and dark, plus Pixel (8-bit retro). Until you pick one, it follows the system's light or dark mode. The switcher is in the bottom-left corner.
+- **5 languages:** Spanish, English, Chinese, German and French, detected from your browser.
+- **Optional lists:** if you create them, tabs appear to group tasks (Shopping, Uni, Home…), each tinted with its color. Without lists, everything stays together.
+- **Priority** low, medium or high, with the bars button or by typing `!high`, `!medium` or `!low` when adding. Manual order (drag and drop, on desktop) or by priority.
+- Complete, double-click to edit, trash with restore and filters (all, in progress, completed, trash).
+- Shortcuts panel: complete all, clear completed, clear all, export and import as JSON.
+- Works with keyboard and screen readers, AA contrast in every theme, and honors reduced motion.
+- No server, no accounts: everything stays in your browser.
 
 ### Run locally
 
@@ -100,7 +84,7 @@ npm install
 npm run dev
 ```
 
-Then open the address shown in the terminal (usually http://localhost:5173). To build for production run `npm run build`; the output goes to `dist/`.
+Then open the address shown in the terminal (usually http://localhost:5173). To build for production run `npm run build`; the output goes to `dist/`. Every push to `main` is published to GitHub Pages automatically.
 
 ### Credits
 
