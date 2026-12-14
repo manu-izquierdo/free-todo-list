@@ -1925,18 +1925,18 @@ span.shortcut-name{
 }
 
 // Franja lateral con el color de la prioridad
+// La franja es una sombra interior de una capa que cubre la tarea: así sigue la curva de
+// las esquinas redondeadas (una barra de 6px con radio grande quedaría recta y despegada).
 .todo-item[data-priority]::before {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     z-index: 1;
-    width: 6px;
-    border-radius: var(--radius) 0 0 var(--radius);
+    border-radius: inherit;
+    box-shadow: inset 6px 0 0 var(--prio-color);
     pointer-events: none;
 }
 
-.todo-item[data-priority="low"]::before { background: var(--prio-low); }
-.todo-item[data-priority="med"]::before { background: var(--prio-med); }
-.todo-item[data-priority="high"]::before { background: var(--prio-high); }
+.todo-item[data-priority="low"] { --prio-color: var(--prio-low); }
+.todo-item[data-priority="med"] { --prio-color: var(--prio-med); }
+.todo-item[data-priority="high"] { --prio-color: var(--prio-high); }
