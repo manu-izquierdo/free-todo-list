@@ -30,7 +30,6 @@ El plan completo está en [SPEC.md](./SPEC.md). En resumen:
 - **5 idiomas:** español, inglés, chino, alemán y francés.
 - **Listas:** pestañas para separar tareas (Personal, Uni, Casa…), cada una con su color.
 - **Fecha límite y prioridad**, con etiquetas como "hoy" o "atrasada" y orden por fecha o prioridad.
-- **PWA:** instalable y con funcionamiento sin conexión.
 
 ### Ejecutar en local
 
@@ -89,7 +88,6 @@ The full plan is in [SPEC.md](./SPEC.md) (in Spanish). In short:
 - **5 languages:** Spanish, English, Chinese, German and French.
 - **Lists:** tabs to group tasks (Personal, Uni, Home…), each with its own color.
 - **Due date and priority**, with labels such as "today" or "overdue" and sorting by date or priority.
-- **PWA:** installable and works offline.
 
 ### Run locally
 

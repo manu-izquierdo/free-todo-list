@@ -104,7 +104,7 @@ index.html               # incluye script inline de tema antes del CSS
 - Iconos pixelados (SVG con `shape-rendering: crispEdges`).
 - Animaciones con `steps()` en vez de easing suave.
 
-**Liquid Glass** (`liquid-glass`, `liquid-glass-dark`): el material de iOS 26. *Pendiente, fase 9.*
+**Liquid Glass** (`liquid-glass`, `liquid-glass-dark`): el material de iOS 26. *Pendiente, fase 8.*
 - A diferencia de Frost (un desenfoque plano), el cristal **refracta**: los bordes de cada superficie deforman lo que hay detrás como una lente (filtro SVG `feDisplacementMap` aplicado con `backdrop-filter: url(#…)`).
 - Brillos especulares en el borde superior y reflejos que reaccionan a la posición del puntero o del dispositivo.
 - Superficies muy transparentes con un tinte mínimo; el contenido de detrás se ve nítido en el centro y distorsionado en los bordes.
@@ -133,7 +133,7 @@ index.html               # incluye script inline de tema antes del CSS
 ### 5.1 Listas
 
 - Pestañas: **Todas** (fija) + listas creadas por el usuario. Por defecto: "Personal".
-- Crear, renombrar (doble clic) y borrar lista. Al borrar una lista, sus tareas se mueven a "Personal" y nunca se borran en silencio.
+- Crear, renombrar (doble clic, F2 o desde el menú de la lista) y borrar lista. Se puede borrar cualquier lista, también "Personal", mientras quede al menos una. Al borrar una lista, sus tareas (también las de la papelera) pasan a la primera lista que quede y nunca se borran en silencio.
 - Cada lista tiene un color (6 a elegir). Se ve como un punto en la pestaña y en la tarea.
 
 ### 5.2 Fecha límite y prioridad
@@ -175,7 +175,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 
 - Build de Vite minificado; las fuentes de pixel se cargan solo si ese tema está activo (`@font-face` dentro del archivo del tema, con `font-display: swap`).
 - `v-cloak` innecesario con Vite (SPA montada), pero el HTML inicial lleva un esqueleto con el fondo del tema para que no haya pantalla en blanco.
-- PWA: `vite-plugin-pwa`, cache-first, instalable y offline.
+- ~~PWA~~: descartada.
 - Accesibilidad: `aria-label` en todos los botones de icono, foco visible en cada tema, `prefers-reduced-motion` desactiva las animaciones y contraste AA comprobado en cada tema.
 - SEO: `title` y `description` propios y `hreflang` innecesario (es una SPA en una sola URL).
 
@@ -188,8 +188,8 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 5. **Idiomas:** vue-i18n con los 5 JSON y el selector.
 6. **Listas.**
 7. **Fecha y prioridad** + ordenar.
-8. **PWA + pulido de Lighthouse + README con capturas + GitHub Pages.**
-9. **Tema Liquid Glass** (claro y oscuro), estilo iOS 26.
+8. **Tema Liquid Glass** (claro y oscuro), estilo iOS 26.
+9. **Revisión final:** accesibilidad, rendimiento (Lighthouse), SEO y README con capturas; después, publicación en GitHub Pages. Sin PWA.
 ## 9. Commits
 
 Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si un paso se divide o se junta, se ajusta.
@@ -238,15 +238,15 @@ Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si
 - `feat(todos): parse !priority and @date shortcuts in input`
 - `feat(todos): sort by manual order, date or priority`
 
-**Fase 8 — PWA, calidad y despliegue**
-- `feat(pwa): make app installable and offline-capable`
-- `fix(a11y): add aria-labels, visible focus and reduced motion`
-- `perf: reach Lighthouse 95+ on mobile`
-- `ci: deploy to GitHub Pages with GitHub Actions`
-- `docs: add screenshots and feature list to README`
-
-**Fase 9 — Tema Liquid Glass**
+**Fase 8 — Tema Liquid Glass**
 - `feat(theme): add liquid glass light theme with svg refraction`
 - `feat(theme): add liquid glass dark theme`
 - `feat(theme): add specular highlights that follow the pointer`
 - `fix(theme): fall back to frosted glass where svg backdrop filters are unsupported`
+
+**Fase 9 — Revisión final y despliegue**
+- `fix(a11y): add aria-labels, visible focus and reduced motion`
+- `perf: reach Lighthouse 95+ on mobile`
+- `feat(seo): add meta description and social preview`
+- `docs: add screenshots and feature list to README`
+- `ci: deploy to GitHub Pages with GitHub Actions`
