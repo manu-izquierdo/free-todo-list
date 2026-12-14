@@ -81,9 +81,12 @@ index.html               # incluye script inline de tema antes del CSS
 
 - Un tema puede añadir reglas propias en su archivo, por ejemplo `[data-theme="pixel"] .todo-item { image-rendering: pixelated; }`.
 - El script inline en `<head>` lee `localStorage['theme']` y, si no hay nada guardado, `prefers-color-scheme`, y pone `data-theme` **antes** de pintar, para que no haya flash.
-- Tema por defecto: `frost` si el sistema está en claro, `frost-dark` si está en oscuro (revisado en la fase 8: se mantiene Frost, porque la refracción de Liquid Glass solo funciona en Chromium y cuesta más en móviles modestos).
+- Tema por defecto: `minimal` si el sistema está en claro, `minimal-dark` si está en oscuro (un tema blanco y sencillo añadido al final; el resto quedan para personalizar).
 
 ### 3.2 Temas iniciales
+
+**Minimal** (`minimal`, `minimal-dark`): el tema por defecto. Fondo blanco (oscuro: casi negro) sin decoración, bordes de 1px, sombras apenas visibles, fuente del sistema y negro (oscuro: blanco) como único acento.
+
 
 **Neobrutal** (`neobrutal`, `neobrutal-dark`): el original de Rico.
 - Borde de 2px, sombra dura `4px 4px 0 var(--line)`, radio 12px, colores pastel y fondo de puntos.
@@ -132,9 +135,10 @@ index.html               # incluye script inline de tema antes del CSS
 
 ### 5.1 Listas
 
-- Las pestañas son opcionales: con una sola lista (al empezar, "Personal") no hay pestañas, solo un botón "Nueva lista". Al crear la segunda aparecen **Todas** + una pestaña por lista, y desaparecen si vuelve a quedar una sola.
-- Crear, renombrar (doble clic, F2 o desde el menú de la lista) y borrar lista. Se puede borrar cualquier lista, también "Personal", mientras quede al menos una. Al borrar una lista, sus tareas (también las de la papelera) pasan a la primera lista que quede y nunca se borran en silencio.
-- Cada lista tiene un color (6 a elegir). Se ve como un punto en la pestaña y en la tarea.
+- Hay una lista general que no se ve como pestaña: guarda las tareas que no están en ninguna lista propia, que se ven en **Todas**.
+- Las pestañas son opcionales: sin listas propias no hay pestañas, solo un botón "Nueva lista". Al crear la primera aparecen **Todas** + una pestaña por lista, y desaparecen si se borran todas.
+- Crear, renombrar (doble clic, F2 o desde el menú de la lista) y borrar lista. Al borrar una lista, sus tareas (también las de la papelera) vuelven a la lista general y nunca se borran en silencio.
+- Cada lista tiene un color (6 a elegir) que tiñe su pestaña y la etiqueta de sus tareas en **Todas**; cada tema ajusta el tinte para que el texto pase AA.
 
 ### 5.2 Prioridad
 
@@ -169,7 +173,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 }
 ```
 
-- **Migración:** si existe la clave del original (`uiineed-todos`), se convierte a v2, se meten todas las tareas en "Personal" y se guarda la antigua como copia de seguridad.
+- **Migración:** si existe la clave del original (`uiineed-todos`), se convierte a v2, se meten todas las tareas en la lista general y se guarda la antigua como copia de seguridad.
 - El exportar e importar usa este formato. El import acepta también el formato antiguo.
 
 ## 7. Rendimiento y calidad (objetivo: Lighthouse ≥ 95 en todo, en móvil)
