@@ -941,67 +941,116 @@ a.inspiration:focus{
 .side-bar:hover{
     box-shadow: unset!important;
 }
-.side-shortcut{
-    display: block;
-    width: 100%;
+// ---------- Panel de atajos ----------
+// Cabecera: un botón con icono, "Atajos" y una flecha que gira. El cuerpo se pliega
+// animando la fila de la rejilla (1fr → 0fr), que no obliga a conocer su altura, más una
+// ligera opacidad y desplazamiento: solo cambia este panel, sin coste para el resto.
 
-}
-.shortcut-switch{
-    overflow: hidden;
-    cursor: pointer;
-    width: 100%;
-    @include respond-to('md') {
-        font-size: 14px;
-        .shortcut-name{display: none!important;}
-    }
-}
-.shortcut-switch span{
-    padding:10px 14px;
-    display: block;
-}
-.shortcut-title{
-    background: var(--ok);
-    color: var(--on-accent);
-    text-align: center;
-    box-sizing: border-box;
-    border-bottom:var(--border);
-    width: 100%;
-    font-weight: bold;
-}
-span.shortcut-name{
-   display: none;
-}
-.todo-footer-box {
-    position: relative;
-    height: 100%;
+.side-bar {
+    width: 196px;
 
     @include respond-to('md') {
-        // position: fixed!important;
-        // bottom:0;
-        // left: 0;
-        // right: 0;
-    }
-}
-.fold{
-    @include respond-to('md') {
-        border-radius: 0px;
-        box-shadow:none;
-        overflow: hidden;
-        padding:0;
-        .shortcut-switch span{
-            border:0;
-            padding:12px 16px;
+        width: 184px;
+
+        &.folded {
+            width: auto;
         }
     }
-    &~.todo-footer-box{display: none;}
-    .shortcut-title{
-        background: var(--danger);
-        color: var(--on-accent);
+}
 
+.side-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: var(--border);
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.3s;
+
+    &:hover {
+        background: color-mix(in srgb, var(--accent) 24%, var(--surface));
     }
-    span.shortcut-name{
-        display: block;
-        writing-mode: vertical-lr;
+
+    .side-bar.folded & {
+        border-bottom-color: transparent;
+    }
+
+    @include respond-to('md') {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+}
+
+.side-toggle-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.side-toggle-label {
+    flex: 1;
+
+    // en el móvil, plegado, solo iconos: así no tapa el contador de tareas
+    @include respond-to('md') {
+        .side-bar.folded & {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+    }
+}
+
+.side-toggle-chevron {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    transform: rotate(180deg); // abierto: apunta arriba (plegar)
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+
+    .side-bar.folded & {
+        transform: none;
+    }
+}
+
+.side-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    width: 100%;
+    transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+
+    .side-bar.folded & {
+        grid-template-rows: 0fr;
+        opacity: 0;
+
+        // en el móvil, plegado, el contenido no cuenta para el ancho de la cápsula
+        @include respond-to('md') {
+            position: absolute;
+        }
+    }
+}
+
+.side-body-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.todo-footer-box {
+    position: relative;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    .side-bar.folded & {
+        transform: translateY(-8px);
     }
 }
 

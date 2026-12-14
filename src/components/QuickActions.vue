@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import AppIcon from './AppIcon.vue'
 import { useLang } from '../composables/useLang'
 
 defineProps({
@@ -9,7 +10,6 @@ defineProps({
   activeCount: { type: Number, required: true },
   trashCount: { type: Number, required: true },
   folded: { type: Boolean, required: true },
-  shortcutLabel: { type: String, required: true },
   sortMode: { type: String, required: true },
 })
 const emit = defineEmits(['update:intention', 'update:sortMode', 'toggle', 'complete-all', 'clear-completed', 'clear-all', 'export', 'import'])
@@ -23,13 +23,22 @@ function onFile(e) {
 </script>
 
 <template>
-  <div class="footer side-bar">
-    <div class="side-shortcut" :class="{ fold: folded }" @click="emit('toggle')">
-      <div class="shortcut-switch">
-        <span class="shortcut-title">{{ shortcutLabel }}</span>
-        <span class="shortcut-name">{{ t('quicks') }}</span>
-      </div>
-    </div>
+  <div class="footer side-bar" :class="{ folded }">
+    <!-- cabecera: siempre "Atajos"; la flecha y aria-expanded dicen si está abierto -->
+    <button
+      type="button"
+      class="shortcut-title side-toggle"
+      :aria-expanded="!folded"
+      aria-controls="side-panel"
+      :title="t(folded ? 'shortcutShow' : 'shortcutHide')"
+      @click="emit('toggle')">
+      <AppIcon name="sliders" class="side-toggle-icon" />
+      <span class="side-toggle-label">{{ t('quicks') }}</span>
+      <AppIcon name="chevron" class="side-toggle-chevron" />
+    </button>
+    <!-- plegado: se anima la altura (grid 1fr → 0fr) y queda inerte para el teclado -->
+    <div id="side-panel" class="side-body" :inert="folded">
+    <div class="side-body-inner">
     <div class="todo-footer-box">
       <ul class="todo-func-list filter">
         <li>
@@ -106,6 +115,8 @@ function onFile(e) {
           <input ref="fileInput" type="file" accept=".txt,.json" style="display: none" @change="onFile">
         </li>
       </ul>
+    </div>
+    </div>
     </div>
   </div>
 </template>

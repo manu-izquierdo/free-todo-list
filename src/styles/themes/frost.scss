@@ -170,7 +170,7 @@
 
     // Texto de color sobre un tinte del mismo color, oscurecido (o aclarado en oscuro) para AA
     .btn-allFinish,
-    .side-shortcut .shortcut-title,
+    .side-toggle,
     .todo-func-list li input:hover,
     .todo-func-list li input.selected {
         background: color-mix(in srgb, var(--btn-tint) 13%, transparent);
@@ -179,8 +179,7 @@
     }
 
     .btn-allFinish { --btn-tint: var(--ok); }
-    .side-shortcut .shortcut-title { --btn-tint: var(--accent); }
-    .side-shortcut.fold .shortcut-title { --btn-tint: var(--danger); }
+    .side-toggle { --btn-tint: var(--accent); }
 
     // Panel lateral: filtros con fondo tintado en vez de relleno sólido
     .todo-func-list li input {

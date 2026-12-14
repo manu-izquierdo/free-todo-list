@@ -105,7 +105,7 @@
 
     // Texto de color sobre tintes: algo más oscuro que en Frost, porque el cristal es más claro
     .btn-allFinish,
-    .side-shortcut .shortcut-title,
+    .side-toggle,
     .todo-func-list li input:hover,
     .todo-func-list li input.selected {
         color: color-mix(in srgb, var(--btn-tint) 60%, var(--tint-ink));

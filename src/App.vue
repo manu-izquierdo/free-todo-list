@@ -85,11 +85,9 @@ function cancelSlogan() {
 
 // ---- Panel de acciones rápidas ----
 const folded = ref(false)
-const shortcutKey = ref('shortcutOpen')
 
 function toggleShortcut() {
   folded.value = !folded.value
-  shortcutKey.value = folded.value ? 'shortcutClose' : 'shortcutOpen'
 }
 
 // ---- Exportar / importar ----
@@ -125,7 +123,6 @@ async function importData(file) {
 onMounted(() => {
   if (document.documentElement.clientWidth < 768) {
     folded.value = true
-    shortcutKey.value = 'shortcutFilter'
   }
 })
 </script>
@@ -201,7 +198,6 @@ onMounted(() => {
       :active-count="activeTodos.length"
       :trash-count="recycleBin.length"
       :folded="folded"
-      :shortcut-label="t(shortcutKey)"
       @toggle="toggleShortcut"
       @complete-all="markAllAsCompleted"
       @clear-completed="clearCompleted"

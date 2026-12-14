@@ -75,7 +75,7 @@
 // El cristal oscuro deja pasar más color: el texto sobre tintes se aclara un poco más
 [data-theme="liquid-glass-dark"] {
     .btn-allFinish,
-    .side-shortcut .shortcut-title,
+    .side-toggle,
     .todo-func-list li input:hover,
     .todo-func-list li input.selected {
         color: color-mix(in srgb, var(--btn-tint) 45%, var(--tint-ink));
