@@ -1,0 +1,29 @@
+{
+  "name": "todo-temas",
+  "version": "2.0.0",
+  "description": "Todo list sin login con temas, basada en uiineed-todo-list de Ricocc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manu-izquierdo/todo-temas.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/manu-izquierdo/todo-temas/issues"
+  },
+  "homepage": "https://github.com/manu-izquierdo/todo-temas#readme",
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "sass": "^1.109.0",
+    "vite": "^8.4.3"
+  }
+}
