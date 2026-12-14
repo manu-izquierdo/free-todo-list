@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import TodoItem from './TodoItem.vue'
-import { useTodos } from '../composables/useTodos'
+import { useTodos, DEFAULT_LIST_ID } from '../composables/useTodos'
 
 const props = defineProps({
   todos: { type: Array, required: true },
@@ -88,7 +88,7 @@ function afterEnter(el) {
       :key="todo.id"
       :todo="todo"
       :sortable="props.sortable"
-      :list="props.showList ? listsById[todo.listId] : null"
+      :list="props.showList && todo.listId !== DEFAULT_LIST_ID ? listsById[todo.listId] : null"
       :editing="editedTodo !== null && editedTodo.id === todo.id"
       :data-delay="index * 150 * delayFactor"
       @dragstart="dragstart($event, todo)"

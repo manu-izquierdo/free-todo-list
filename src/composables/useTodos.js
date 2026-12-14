@@ -8,7 +8,9 @@ export const LEGACY_SLOGAN_KEY = 'uiineed-slogan'
 export const ACTIVE_LIST_KEY = 'active-list' // pestaña elegida (estado de la interfaz, no datos)
 export const SORT_KEY = 'sort' // 'manual' | 'priority' (estado de la interfaz)
 
-// Lista inicial. Se puede borrar como cualquier otra: siempre queda al menos una lista.
+// Lista general: siempre existe, es la primera y nunca sale como pestaña. Guarda las tareas
+// que no están en ninguna lista creada por el usuario (se ven en "Todas") y recibe las de
+// una lista borrada. El id se conserva por compatibilidad con los datos ya guardados.
 export const DEFAULT_LIST_ID = 'personal'
 const DEFAULT_LIST_NAME = 'Personal'
 export const ALL_LISTS = 'all' // pestaña "Todas"
@@ -88,8 +90,12 @@ export function parseData(data, { fallbackListId = null, knownListIds = [] } = {
     throw new Error('Unrecognized data format')
   }
 
-  const lists = rawLists.map((l) => normalizeList(l, now)).filter(Boolean)
-  if (!lists.length && !fallbackListId) lists.push(defaultList(now))
+  let lists = rawLists.map((l) => normalizeList(l, now)).filter(Boolean)
+  if (!fallbackListId) {
+    // al cargar: la lista general va siempre la primera (se crea si falta)
+    const general = lists.find((l) => l.id === DEFAULT_LIST_ID) ?? defaultList(now)
+    lists = [general, ...lists.filter((l) => l !== general)]
+  }
   const listIds = new Set([...knownListIds, ...lists.map((l) => l.id)])
   const fallback = fallbackListId ?? lists[0].id
 
@@ -148,6 +154,11 @@ function save(s) {
 
 // Estado único compartido por toda la app
 const state = reactive(load())
+
+/** ¿Es una lista creada por el usuario (con pestaña)? La general no lo es. */
+function isUserList(id) {
+  return id !== DEFAULT_LIST_ID && state.lists.some((l) => l.id === id)
+}
 watch(state, () => save(state), { deep: true })
 
 // Lista visible: "all" o el id de una lista. Si la guardada ya no existe, vuelve a "Todas".
@@ -156,7 +167,7 @@ function loadActiveList() {
   try {
     saved = localStorage.getItem(ACTIVE_LIST_KEY)
   } catch {}
-  return state.lists.length > 1 && state.lists.some((l) => l.id === saved) ? saved : ALL_LISTS
+  return isUserList(saved) ? saved : ALL_LISTS
 }
 const activeListId = ref(loadActiveList())
 watch(activeListId, (id) => {
@@ -245,10 +256,10 @@ export function useTodos() {
     },
 
     setActiveList(id) {
-      activeListId.value = id === ALL_LISTS || state.lists.some((l) => l.id === id) ? id : ALL_LISTS
+      activeListId.value = isUserList(id) ? id : ALL_LISTS
     },
 
-    // Va a la lista visible; desde "Todas", a la primera lista
+    // Va a la lista visible; desde "Todas", a la general
     addTodo(title, { priority = null, listId = activeListId.value } = {}) {
       state.todos.unshift({
         id: uid(),
@@ -339,24 +350,17 @@ export function useTodos() {
       if (list) list.color = LIST_COLORS.includes(color) ? color : null
     },
 
-    /** Lista que recibe las tareas si se borra la indicada: la primera de las que quedan. */
-    deleteTarget(id) {
-      return state.lists.find((l) => l.id !== id) ?? null
-    },
-
     /**
-     * Borra la lista; sus tareas (también las de la papelera) pasan a la primera de las que
-     * quedan, así que nunca se pierden. La última lista no se puede borrar.
+     * Borra una lista del usuario; sus tareas (también las de la papelera) vuelven a la
+     * general, así que nunca se pierden. La general no se puede borrar.
      */
     deleteList(id) {
-      const target = state.lists.find((l) => l.id !== id)
-      if (!target || !state.lists.some((l) => l.id === id)) return
+      if (!isUserList(id)) return
       state.todos.forEach((t) => {
-        if (t.listId === id) t.listId = target.id
+        if (t.listId === id) t.listId = DEFAULT_LIST_ID
       })
       state.lists = state.lists.filter((l) => l.id !== id)
-      // con una sola lista no hay pestañas: se ve todo
-      if (activeListId.value === id || state.lists.length === 1) activeListId.value = ALL_LISTS
+      if (activeListId.value === id) activeListId.value = ALL_LISTS
     },
 
     setSlogan(slogan) {

@@ -70,7 +70,7 @@
   "listRename": "Renommer",
   "listDelete": "Supprimer la liste",
   "listColor": "Couleur",
-  "confirmDeleteList": "Supprimer la liste « {name} » ? Elle est vide. | Supprimer la liste « {name} » ? Sa tâche ira dans « {target} ». | Supprimer la liste « {name} » ? Ses {n} tâches iront dans « {target} ».",
+  "confirmDeleteList": "Supprimer la liste « {name} » ? Elle est vide. | Supprimer la liste « {name} » ? Sa tâche restera dans « {all} ». | Supprimer la liste « {name} » ? Ses {n} tâches resteront dans « {all} ».",
   "color_red": "Rouge",
   "color_orange": "Orange",
   "color_yellow": "Jaune",

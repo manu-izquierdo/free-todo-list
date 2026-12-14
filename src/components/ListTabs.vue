@@ -6,6 +6,7 @@ import { useDialog } from '../composables/useDialog'
 import { usePopover } from '../composables/usePopover'
 import {
   ALL_LISTS,
+  DEFAULT_LIST_ID,
   LIST_COLORS,
   LIST_NAME_MAX,
   listDisplayName,
@@ -17,7 +18,8 @@ const dialog = useDialog()
 const store = useTodos()
 const { state, activeListId } = store
 
-// Pestañas: "Todas" + las listas, con el número de tareas pendientes de cada una
+// Pestañas: "Todas" + las listas del usuario (la general no tiene pestaña: sus tareas se
+// ven en "Todas"), con el número de tareas pendientes de cada una
 const tabs = computed(() => {
   const pending = {}
   let total = 0
@@ -28,13 +30,14 @@ const tabs = computed(() => {
   }
   return [
     { id: ALL_LISTS, name: t('listAll'), color: undefined, count: total },
-    ...state.lists.map((l) => ({ id: l.id, name: listDisplayName(l, t), color: l.color, count: pending[l.id] ?? 0 })),
+    ...userLists.value.map((l) => ({ id: l.id, name: listDisplayName(l, t), color: l.color, count: pending[l.id] ?? 0 })),
   ]
 })
-// Las pestañas son opcionales: con una sola lista no hay pestañas (se ve todo) y solo
-// queda el botón de crear lista. Aparecen al crear la segunda.
-const multi = computed(() => state.lists.length > 1)
-const activeList = computed(() => (multi.value ? state.lists.find((l) => l.id === activeListId.value) ?? null : null))
+const userLists = computed(() => state.lists.filter((l) => l.id !== DEFAULT_LIST_ID))
+// Las pestañas son opcionales: sin listas propias no hay pestañas (se ve todo) y solo queda
+// el botón de crear lista. Aparecen al crear la primera.
+const multi = computed(() => userLists.value.length > 0)
+const activeList = computed(() => userLists.value.find((l) => l.id === activeListId.value) ?? null)
 
 const tabEls = ref([])
 
@@ -141,12 +144,11 @@ function onMenuNameBlur() {
 
 async function deleteActive() {
   const list = activeList.value
-  const target = list && store.deleteTarget(list.id)
-  if (!target) return
+  if (!list) return
   closeMenu()
   const n = state.todos.filter((todo) => todo.listId === list.id).length
   const name = listDisplayName(list, t)
-  if (await dialog.confirm(t('confirmDeleteList', { name, n, target: listDisplayName(target, t) }, n))) {
+  if (await dialog.confirm(t('confirmDeleteList', { name, n, all: t('listAll') }, n))) {
     store.deleteList(list.id)
     focusTab(ALL_LISTS)
   } else {
@@ -259,7 +261,6 @@ async function deleteActive() {
           </button>
         </div>
         <button
-          v-if="state.lists.length > 1"
           type="button"
           class="list-menu-item list-menu-danger"
           @click="deleteActive">
