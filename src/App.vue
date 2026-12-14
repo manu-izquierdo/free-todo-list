@@ -11,6 +11,7 @@ import { ALL_LISTS, inList, sortByPriority, useTodos } from './composables/useTo
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
 import { useTheme } from './composables/useTheme'
+import { useLiquidGlass } from './composables/useLiquidGlass'
 import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
@@ -18,6 +19,7 @@ const { state, activeListId, sortMode } = store
 const { t, tl } = useLang()
 const dialog = useDialog()
 useTheme() // aplica el tema guardado o el del sistema
+useLiquidGlass() // refracción del tema Liquid Glass (solo Chromium)
 
 // ---- Tareas y filtros ----
 const intention = ref('all') // all | ongoing | completed | removed

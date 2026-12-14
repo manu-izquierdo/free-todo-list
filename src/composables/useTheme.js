@@ -7,6 +7,7 @@ export const THEMES = [
   { id: 'neobrutal-dark', dark: true },
   { id: 'frost', dark: false },
   { id: 'frost-dark', dark: true },
+  { id: 'liquid-glass', dark: false },
   { id: 'pixel', dark: true },
 ]
 

@@ -1,0 +1,165 @@
+// Liquid Glass: el material de iOS 26. A diferencia de Frost (un desenfoque plano), el cristal
+// refracta: useLiquidGlass.js crea para cada superficie un filtro SVG que deforma el fondo en
+// los bordes como una lente, y estas reglas lo aplican con backdrop-filter. Parte de las
+// reglas de cristal de frost.scss ([data-theme^="liquid-glass"]) y añade las suyas al final.
+
+[data-theme="liquid-glass"] {
+    color-scheme: light;
+
+    // Fondo con formas de color definidas y una retícula de puntos: con un fondo liso la
+    // refracción de los bordes no se notaría.
+    --bg: #e9eef7;
+    --bg-pattern:
+        radial-gradient(circle, rgba(30, 40, 90, 0.22) 1.4px, transparent 1.9px),
+        radial-gradient(32vmax 32vmax at 10% 14%, #5b8cff 0 46%, rgba(91, 140, 255, 0) 70%),
+        radial-gradient(28vmax 28vmax at 92% 20%, #ff7ab8 0 44%, rgba(255, 122, 184, 0) 70%),
+        radial-gradient(38vmax 38vmax at 72% 104%, #3fd9b4 0 46%, rgba(63, 217, 180, 0) 70%),
+        radial-gradient(24vmax 24vmax at 16% 94%, #ffb547 0 42%, rgba(255, 181, 71, 0) 70%);
+    --bg-pattern-size: 22px 22px, cover, cover, cover, cover;
+    --bg-pattern-color: transparent;
+    --bg-pattern-opacity: 1;
+    --swatch-bg: linear-gradient(135deg, #8fb0ff, #ffb3d6 50%, #8eecd4);
+
+    --surface: rgba(255, 255, 255, 0.34);
+    --surface-2: rgba(255, 255, 255, 0.5);
+    --ink: #111114;
+    --ink-muted: rgba(40, 40, 48, 0.82);
+    --ink-soft: #46464e;
+    --line: rgba(60, 60, 67, 0.14);
+    --edge: rgba(255, 255, 255, 0.75);
+
+    --border-w: 1px;
+    --radius: 28px;
+    --radius-btn: 999px;
+    // brillo en el canto superior izquierdo y reflejo más tenue en el inferior derecho
+    --rim: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.95),
+        inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.55),
+        inset 0 0 14px rgba(255, 255, 255, 0.35);
+    --shadow: var(--rim), 0 10px 36px rgba(25, 35, 90, 0.14);
+    --shadow-reverse: var(--shadow);
+    // sin refracción (Firefox, Safari): cristal desenfocado como Frost
+    --blur: blur(16px) saturate(190%);
+
+    --accent: #0058d0;
+    --on-accent: #fff;
+    --ok: #1f7a36;
+    --ok-soft: rgba(52, 199, 89, 0.16);
+    --danger: #c8001a;
+    --danger-ink: #c8001a;
+    --warn: #b03000;
+    --highlight: #9a4600;
+    --overlay: rgba(20, 20, 40, 0.18);
+    --tint-ink: #000;
+
+    --prio-high: #e0182d;
+    --prio-med: #f08a00;
+    --prio-low: #28a745;
+
+    --logo-face: #fff;
+    --logo-line: var(--ink);
+    --logo-shade: #6f9bff;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    // muelle: los controles se pasan un poco y vuelven, como en iOS
+    --transition: 0.35s cubic-bezier(0.3, 1.3, 0.4, 1);
+
+    --list-red: #ff3b30;
+    --list-orange: #ff9500;
+    --list-yellow: #ffcc00;
+    --list-green: #34c759;
+    --list-blue: #007aff;
+    --list-purple: #af52de;
+}
+
+// ---------- Reglas propias de Liquid Glass (claro y oscuro) ----------
+
+[data-theme^="liquid-glass"] {
+    .bg-pattern {
+        background-size: var(--bg-pattern-size);
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+        background-position: 0 0, center, center, center, center;
+    }
+
+    // Refracción (solo Chromium: useLiquidGlass pone [data-refract] y --lg-filter)
+    &[data-refract] {
+        .todo-list-box,
+        .side-bar,
+        .add-content,
+        .theme-toggle,
+        .theme-panel,
+        .lang-panel,
+        .list-tab,
+        .list-menu,
+        .custom-alert,
+        .popup {
+            -webkit-backdrop-filter: var(--lg-filter, var(--blur));
+            backdrop-filter: var(--lg-filter, var(--blur));
+        }
+    }
+
+    // Texto de color sobre tintes: algo más oscuro que en Frost, porque el cristal es más claro
+    .btn-allFinish,
+    .side-shortcut .shortcut-title,
+    .todo-func-list li input:hover,
+    .todo-func-list li input.selected {
+        color: color-mix(in srgb, var(--btn-tint) 60%, var(--tint-ink));
+    }
+
+    // Botón Añadir en cápsula, dentro del campo
+    .submit-btn {
+        top: 6px;
+        right: 6px;
+        height: 52px;
+        line-height: 52px;
+        border-radius: 999px;
+    }
+
+    // Las tareas son contenido sobre el cristal, no cristal: un relleno blanco muy suave
+    .todo-list li {
+        background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+        &:hover {
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 16px rgba(25, 35, 90, 0.08);
+        }
+    }
+
+    // Controles en cápsula que se aplastan un poco al pulsarlos y rebotan al soltar
+    .todo-btn,
+    .submit-btn,
+    .theme-toggle,
+    .lang-toggle,
+    .list-tab,
+    .list-icon-btn,
+    .custom-alert-btn,
+    .btn-small {
+        transition: transform var(--transition), background-color 0.2s, color 0.2s, box-shadow 0.2s;
+
+        &:active {
+            transform: scale(0.93, 0.9);
+        }
+    }
+
+    .theme-toggle,
+    .list-tab,
+    .side-bar,
+    .todo-list-box,
+    .theme-panel,
+    .lang-panel,
+    .list-menu,
+    .custom-alert {
+        box-shadow: var(--shadow);
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle[aria-expanded="true"] {
+        box-shadow: var(--rim);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-theme^="liquid-glass"] :active {
+        transform: none !important;
+    }
+}

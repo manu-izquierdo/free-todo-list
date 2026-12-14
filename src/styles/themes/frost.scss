@@ -1,6 +1,6 @@
 // Frost: cristal esmerilado al estilo de iOS 7–17. Superficies translúcidas con desenfoque
-// sobre un fondo de manchas de color difuminadas. Las reglas propias van al final y se
-// aplican a frost y frost-dark ([data-theme^="frost"]).
+// sobre un fondo de manchas de color difuminadas. Las reglas del final se aplican a frost y
+// frost-dark ([data-theme^="frost"]) y también a Liquid Glass, que las amplía.
 
 [data-theme="frost"] {
     color-scheme: light;
@@ -62,9 +62,11 @@
     --list-purple: #af52de;
 }
 
-// ---------- Reglas propias de Frost (claro y oscuro) ----------
+// ---------- Reglas de cristal (Frost y Liquid Glass, claros y oscuros) ----------
+// Liquid Glass parte de estas mismas reglas y añade las suyas en liquid-glass.scss.
 
-[data-theme^="frost"] {
+[data-theme^="frost"],
+[data-theme^="liquid-glass"] {
     // Las tarjetas llevan un borde de luz en vez de la línea de separación
     .todo-list-box,
     .side-bar,
