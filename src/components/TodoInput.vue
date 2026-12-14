@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLang } from '../composables/useLang'
 import AppIcon from './AppIcon.vue'
 
@@ -8,6 +8,18 @@ const { t } = useLang()
 
 const newTodoTitle = ref('')
 const checkEmpty = ref(false)
+
+// El botón Añadir se ajusta a su texto (en alemán es más largo): su ancho se publica como
+// --submit-w para que el campo reserve ese hueco.
+const submitBtn = ref(null)
+let observer
+onMounted(() => {
+  observer = new ResizeObserver(([entry]) => {
+    submitBtn.value.parentElement.style.setProperty('--submit-w', `${Math.ceil(entry.borderBoxSize[0].inlineSize)}px`)
+  })
+  observer.observe(submitBtn.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
 const emptyChecked = computed(() => newTodoTitle.value.length === 0 && checkEmpty.value)
 
 function addTodo() {
@@ -59,7 +71,7 @@ function addTodo() {
       <transition name="tips">
         <div v-if="emptyChecked" class="tips" style="color: var(--danger-ink)">{{ t('emptyInput') }}</div>
       </transition>
-      <button class="btn submit-btn" type="button" @click="addTodo">{{ t('add') }}</button>
+      <button ref="submitBtn" class="btn submit-btn" type="button" @click="addTodo">{{ t('add') }}</button>
     </div>
   </div>
 </template>

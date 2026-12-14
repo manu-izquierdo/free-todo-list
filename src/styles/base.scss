@@ -405,8 +405,8 @@ h1 {
     box-sizing: border-box;
     height: 60px;
     line-height: 60px;
-    width: 96px;
-    padding: 0;
+    min-width: 96px;
+    padding: 0 14px;
     text-align: center;
     position: absolute;
     right: 2px;
@@ -443,10 +443,11 @@ h1 {
     height: 64px;
     line-height: 64px;
     text-indent: 12px;
-    padding-right: 118px;
+    // hueco para el botón Añadir, que se ajusta a su texto (--submit-w)
+    padding-right: calc(var(--submit-w, 96px) + 22px);
     box-shadow: var(--shadow);
     @include respond-to('md') {
-        padding-right:108px;
+        padding-right: calc(var(--submit-w, 96px) + 12px);
     }
 }
 
