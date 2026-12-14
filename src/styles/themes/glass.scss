@@ -218,3 +218,19 @@
     0% { transform: scale(0.6); }
     100% { transform: scale(1); }
 }
+
+// Sin backdrop-filter, una superficie al 55 % dejaría ver las manchas de color sin
+// difuminar detrás del texto: se usa una superficie opaca.
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-theme="glass"] {
+        --surface: #f7f8fc;
+        --surface-2: #ffffff;
+        --blur: none;
+    }
+
+    [data-theme="glass-dark"] {
+        --surface: #1c1c22;
+        --surface-2: #2a2a32;
+        --blur: none;
+    }
+}
