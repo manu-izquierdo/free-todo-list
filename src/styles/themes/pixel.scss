@@ -2,6 +2,39 @@
 // redondeo, sombra en escalón, iconos pixelados (assets/icons/pixel/) y animaciones
 // a saltos con steps().
 
+// Fuentes alojadas en public/fonts (SIL OFL 1.1, licencias junto a los archivos).
+// Declararlas aquí no las descarga: el navegador solo pide una fuente cuando hay texto
+// que la usa, y solo el tema Pixel la usa. Subconjunto latino (es, en, de, fr); el chino
+// pasa a la fuente del sistema gracias a unicode-range.
+$latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+@font-face {
+    font-family: "Press Start 2P";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+    unicode-range: $latin;
+}
+
+@font-face {
+    font-family: "Pixelify Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/pixelify-sans-latin-400-normal.woff2") format("woff2");
+    unicode-range: $latin;
+}
+
+@font-face {
+    font-family: "Pixelify Sans";
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("/fonts/pixelify-sans-latin-600-normal.woff2") format("woff2");
+    unicode-range: $latin;
+}
+
 [data-theme="pixel"] {
     color-scheme: dark;
 
