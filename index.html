@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="neobrutal">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,16 @@
       name="description"
       content="A minimalist, no-login todo list. Your tasks are stored in your browser's local storage. Based on uiineed-todo-list by Ricocc.">
     <link rel="icon" type="image/png" href="./icons/favicon.png">
+    <script>
+      // Pone el tema antes de pintar para que no haya flash. Mismo criterio que useTheme.js:
+      // tema guardado o, si no hay, el claro/oscuro por defecto según el sistema.
+      (function () {
+        var theme
+        try { theme = localStorage.getItem('theme') } catch (e) {}
+        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'neobrutal' : 'neobrutal'
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
   </head>
   <body>
     <div class="bg-pattern"></div>
