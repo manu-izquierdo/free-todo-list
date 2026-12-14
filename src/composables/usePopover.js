@@ -3,12 +3,12 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 /**
  * Panel desplegable con una lista de opciones de selección única (radio), como el
  * selector de temas o el de idioma.
- * - Al abrir, el foco va a la opción marcada (activeIndex()).
+ * - Al abrir, el foco va a la opción marcada (activeIndex()), o a initialFocus() si se da.
  * - Flechas / Inicio / Fin mueven el foco (roving tabindex); Enter o espacio eligen,
  *   porque las opciones son <button>.
  * - Esc cierra y devuelve el foco al botón; un clic fuera cierra.
  */
-export function usePopover(activeIndex) {
+export function usePopover(activeIndex, { initialFocus } = {}) {
   const open = ref(false)
   const root = ref(null)
   const toggleBtn = ref(null)
@@ -17,7 +17,7 @@ export function usePopover(activeIndex) {
   async function openPanel() {
     open.value = true
     await nextTick()
-    options.value[activeIndex()]?.focus()
+    ;(initialFocus?.() ?? options.value[activeIndex()])?.focus()
   }
 
   function close({ focusToggle = false } = {}) {

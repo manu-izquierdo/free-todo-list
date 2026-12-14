@@ -1762,6 +1762,24 @@ span.shortcut-name{
     }
 }
 
+.list-menu-name {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    &:focus {
+        outline: none;
+        border-color: var(--ink);
+    }
+}
+
 .list-menu-danger {
     color: var(--danger-ink);
 }

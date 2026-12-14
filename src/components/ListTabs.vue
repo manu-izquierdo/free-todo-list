@@ -119,7 +119,23 @@ const {
   close: closeMenu,
   onOptionKeydown,
   setOption,
-} = usePopover(() => Math.max(0, LIST_COLORS.indexOf(activeList.value?.color)))
+} = usePopover(() => Math.max(0, LIST_COLORS.indexOf(activeList.value?.color)), {
+  initialFocus: () => menuName.value,
+})
+
+// Nombre en el menú: cada cambio se aplica al momento en la pestaña. Un campo vacío no
+// borra el nombre: la pestaña conserva el último válido y el campo lo recupera al salir.
+const menuName = ref(null)
+const menuNameDraft = ref('')
+watch(menuOpen, (isOpen) => {
+  if (isOpen && activeList.value) menuNameDraft.value = listDisplayName(activeList.value, t)
+})
+function onMenuNameInput() {
+  if (activeList.value) store.renameList(activeList.value.id, menuNameDraft.value)
+}
+function onMenuNameBlur() {
+  if (activeList.value && !menuNameDraft.value.trim()) menuNameDraft.value = listDisplayName(activeList.value, t)
+}
 
 async function deleteActive() {
   const list = activeList.value
@@ -211,9 +227,15 @@ async function deleteActive() {
         <AppIcon name="more" />
       </button>
       <div v-if="menuOpen" id="list-menu" class="list-menu animated popIn">
-        <button type="button" class="list-menu-item" @click="startRename(activeList.id)">
-          {{ t('listRename') }}
-        </button>
+        <input
+          ref="menuName"
+          v-model="menuNameDraft"
+          class="list-menu-name"
+          :maxlength="LIST_NAME_MAX"
+          :aria-label="t('listName')"
+          @input="onMenuNameInput"
+          @blur="onMenuNameBlur"
+          @keydown.enter.prevent="closeMenu({ focusToggle: true })">
         <div class="list-colors" role="radiogroup" :aria-label="t('listColor')">
           <button
             v-for="(c, i) in LIST_COLORS"
