@@ -15,7 +15,7 @@
     "🔒 Your data is stored locally in your browser.",
     "📝 Supports data download and import."
   ],
-  "remaining": "{n} items remaining",
+  "remaining": "{n} item remaining | {n} items remaining",
   "allDone": "All completed, good job!",
   "quicks": "Quicks",
   "shortcutOpen": "OPEN✨",
@@ -49,6 +49,7 @@
   "restore": "Restore",
   "delete": "Delete",
   "submit": "Submit",
+  "email": "Email",
   "theme": "Theme",
   "themeChoose": "Choose a theme",
   "theme_neobrutal": "Neobrutal",

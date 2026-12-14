@@ -14,7 +14,7 @@ import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
 const { state } = store
-const { t } = useLang()
+const { t, tl } = useLang()
 const dialog = useDialog()
 useTheme() // aplica el tema guardado o el del sistema
 
@@ -159,14 +159,14 @@ onMounted(() => {
       </div>
 
       <ul v-if="showEmptyTips" class="empty-tips">
-        <li v-for="tip in t('tips')" :key="tip">{{ tip }}</li>
+        <li v-for="tip in tl('tips')" :key="tip">{{ tip }}</li>
       </ul>
 
       <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" />
 
       <div class="bar-message bar-bottom">
         <div class="bar-message-text">
-          <span v-if="leftTodos.length">{{ t('remaining', { n: leftTodos.length }) }}</span>
+          <span v-if="leftTodos.length">{{ t('remaining', leftTodos.length) }}</span>
           <span v-else-if="completedTodos.length">{{ t('allDone') }}</span>
         </div>
       </div>

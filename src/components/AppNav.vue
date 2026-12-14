@@ -46,7 +46,7 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
             <a href="https://www.linkedin.com/in/manuizquierdo/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
               <AppIcon name="linkedin" class="ic-social" />
             </a>
-            <a href="mailto:manuizq.contact@gmail.com" class="social-link" aria-label="Email">
+            <a href="mailto:manuizq.contact@gmail.com" :aria-label="t('email')" class="social-link">
               <AppIcon name="mail" class="ic-social" />
             </a>
           </div>

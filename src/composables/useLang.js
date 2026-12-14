@@ -1,37 +1,29 @@
-import { ref, watchEffect } from 'vue'
-import en from '../i18n/en.json'
-import zh from '../i18n/zh.json'
+import { watchEffect } from 'vue'
+import { i18n, LANG_KEY } from '../i18n'
 
-// Fase 1: solo los dos idiomas del original (inglés y chino), sin redirección entre páginas.
-// En la fase 5 esto se sustituye por vue-i18n con 5 idiomas.
-const messages = { en, zh }
-const LANG_KEY = 'lang'
-const LEGACY_LANG_KEY = 'uiineed-todos-lang'
+// Envoltorio fino sobre vue-i18n: un solo sitio para cambiar de idioma y mantener
+// <html lang> y el título de la página al día.
+const { locale, t, tm, rt } = i18n.global
 
-function detect() {
-  const saved = localStorage.getItem(LANG_KEY) || localStorage.getItem(LEGACY_LANG_KEY)
-  const code = (saved || navigator.language || 'en').split('-')[0].toLowerCase()
-  return code in messages ? code : 'en'
-}
-
-const lang = ref(detect())
+const HTML_LANG = { zh: 'zh-CN' }
 
 watchEffect(() => {
-  document.documentElement.lang = lang.value === 'zh' ? 'zh-CN' : 'en'
-  document.title = messages[lang.value].pageTitle
+  document.documentElement.lang = HTML_LANG[locale.value] ?? locale.value
+  document.title = t('pageTitle')
 })
 
-function t(key, params = {}) {
-  const msg = messages[lang.value][key] ?? messages.en[key] ?? key
-  if (typeof msg !== 'string') return msg
-  return msg.replace(/\{(\w+)\}/g, (_, k) => params[k] ?? '')
+/** Lista de textos (p. ej. los consejos de la lista vacía). */
+function tl(key) {
+  return tm(key).map((m) => rt(m))
 }
 
 function setLang(code) {
-  lang.value = code
-  localStorage.setItem(LANG_KEY, code)
+  locale.value = code
+  try {
+    localStorage.setItem(LANG_KEY, code)
+  } catch {}
 }
 
 export function useLang() {
-  return { lang, t, setLang }
+  return { lang: locale, t, tl, setLang }
 }
