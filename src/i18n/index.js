@@ -2,6 +2,8 @@ import { createI18n } from 'vue-i18n'
 import es from './es.json'
 import en from './en.json'
 import zh from './zh.json'
+import de from './de.json'
+import fr from './fr.json'
 
 // Los JSON se precompilan en el build (@intlify/unplugin-vue-i18n): se usa la versión
 // de vue-i18n sin compilador, más ligera y sin eval.
@@ -9,7 +11,7 @@ export const DEFAULT_LANG = 'es'
 export const LANG_KEY = 'lang'
 const LEGACY_LANG_KEY = 'uiineed-todos-lang' // clave del proyecto original
 
-const messages = { es, en, zh }
+const messages = { es, en, zh, de, fr }
 
 function detect() {
   let saved
