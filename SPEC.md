@@ -42,8 +42,8 @@ src/
     themes/
       neobrutal.scss
       neobrutal-dark.scss
-      glass.scss
-      glass-dark.scss
+      frost.scss
+      frost-dark.scss
       pixel.scss
 public/
   fonts/                 # woff2 alojadas en el repo (pixel)
@@ -55,7 +55,7 @@ index.html               # incluye script inline de tema antes del CSS
 
 ### 3.1 Sistema
 
-- `<html data-theme="glass">`. Cada tema define **tokens**. Los componentes solo usan `var(--…)`, nunca colores escritos a mano.
+- `<html data-theme="frost">`. Cada tema define **tokens**. Los componentes solo usan `var(--…)`, nunca colores escritos a mano.
 - Tokens mínimos que todo tema define:
 
 ```
@@ -81,7 +81,7 @@ index.html               # incluye script inline de tema antes del CSS
 
 - Un tema puede añadir reglas propias en su archivo, por ejemplo `[data-theme="pixel"] .todo-item { image-rendering: pixelated; }`.
 - El script inline en `<head>` lee `localStorage['theme']` y, si no hay nada guardado, `prefers-color-scheme`, y pone `data-theme` **antes** de pintar, para que no haya flash.
-- Tema por defecto: `glass` si el sistema está en claro, `glass-dark` si está en oscuro.
+- Tema por defecto: `frost` si el sistema está en claro, `frost-dark` si está en oscuro (se revisará al añadir Liquid Glass).
 
 ### 3.2 Temas iniciales
 
@@ -89,7 +89,7 @@ index.html               # incluye script inline de tema antes del CSS
 - Borde de 2px, sombra dura `4px 4px 0 var(--line)`, radio 12px, colores pastel y fondo de puntos.
 - Versión oscura: fondo `#17161a`, superficie `#24232a`, tinta `#ece7dc`. Mantiene la sombra dura, en color claro.
 
-**Glass** (`glass`, `glass-dark`): inspirado en iOS, limpio y minimal.
+**Frost** (`frost`, `frost-dark`): cristal esmerilado al estilo de iOS 7–17, limpio y minimal. *(Se implementó en la fase 3 con el nombre Glass y se renombró para dejar ese nombre a Liquid Glass.)*
 - Fondo: gradiente suave con 2 o 3 manchas de color difuminadas (`--bg-pattern`).
 - Tarjetas: superficie translúcida `rgba(255,255,255,.55)` (oscuro: `rgba(30,30,35,.55)`), `backdrop-filter: blur(20px) saturate(180%)`, borde de 1px `rgba(255,255,255,.4)`, radio 20px, sombra suave y difusa.
 - Fuente del sistema (`-apple-system, "SF Pro", "Segoe UI", system-ui`).
@@ -103,6 +103,14 @@ index.html               # incluye script inline de tema antes del CSS
 - Paleta limitada tipo NES/GameBoy: fondo oscuro, 4 o 5 colores saturados.
 - Iconos pixelados (SVG con `shape-rendering: crispEdges`).
 - Animaciones con `steps()` en vez de easing suave.
+
+**Liquid Glass** (`liquid-glass`, `liquid-glass-dark`): el material de iOS 26. *Pendiente, fase 9.*
+- A diferencia de Frost (un desenfoque plano), el cristal **refracta**: los bordes de cada superficie deforman lo que hay detrás como una lente (filtro SVG `feDisplacementMap` aplicado con `backdrop-filter: url(#…)`).
+- Brillos especulares en el borde superior y reflejos que reaccionan a la posición del puntero o del dispositivo.
+- Superficies muy transparentes con un tinte mínimo; el contenido de detrás se ve nítido en el centro y distorsionado en los bordes.
+- Botones y controles con forma de cápsula que se "funden" entre sí al acercarse y se deforman ligeramente al pulsarlos.
+- La refracción con filtros SVG solo funciona en navegadores Chromium: en el resto, respaldo a un cristal tipo Frost con brillo en los bordes (`@supports`).
+- Mismos requisitos de contraste AA que Frost, medidos sobre el resultado pintado.
 
 ### 3.3 Selector de temas
 
@@ -175,12 +183,13 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 
 1. **Base:** Vite + Vue 3, misma funcionalidad que el original, tema Neobrutal, migración de datos. *Criterio de terminado: se ve y funciona igual que todo.uiineed.com.*
 2. **Sistema de temas:** tokens, `useTheme`, selector abajo a la izquierda, Neobrutal oscuro.
-3. **Tema Glass** (claro y oscuro).
+3. **Tema Glass** (claro y oscuro), renombrado después a **Frost**.
 4. **Tema Pixel.**
 5. **Idiomas:** vue-i18n con los 5 JSON y el selector.
 6. **Listas.**
 7. **Fecha y prioridad** + ordenar.
 8. **PWA + pulido de Lighthouse + README con capturas + GitHub Pages.**
+9. **Tema Liquid Glass** (claro y oscuro), estilo iOS 26.
 ## 9. Commits
 
 Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si un paso se divide o se junta, se ajusta.
@@ -204,10 +213,11 @@ Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si
 - `feat(theme): add ThemeSwitcher button in bottom-left corner`
 - `feat(theme): add neobrutal dark theme`
 
-**Fase 3 — Tema Glass**
+**Fase 3 — Tema Glass (renombrado a Frost)**
 - `feat(theme): add glass light theme with backdrop blur`
 - `feat(theme): add glass dark theme`
 - `fix(theme): add opaque fallback when backdrop-filter is unsupported`
+- `refactor(theme): rename glass theme to frost`
 
 **Fase 4 — Tema Pixel**
 - `feat(theme): add pixel retro theme`
@@ -234,3 +244,9 @@ Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si
 - `perf: reach Lighthouse 95+ on mobile`
 - `ci: deploy to GitHub Pages with GitHub Actions`
 - `docs: add screenshots and feature list to README`
+
+**Fase 9 — Tema Liquid Glass**
+- `feat(theme): add liquid glass light theme with svg refraction`
+- `feat(theme): add liquid glass dark theme`
+- `feat(theme): add specular highlights that follow the pointer`
+- `fix(theme): fall back to frosted glass where svg backdrop filters are unsupported`

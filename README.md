@@ -26,7 +26,7 @@ Una lista de tareas sencilla, sin registro ni login, que guarda los datos en tu 
 
 El plan completo está en [SPEC.md](./SPEC.md). En resumen:
 
-- **Temas:** Neobrutal (el estilo original, claro y oscuro), Glass (estilo iOS, claro y oscuro) y Pixel (retro de 8 bits), con un selector abajo a la izquierda.
+- **Temas:** Neobrutal (el estilo original, claro y oscuro), Frost (cristal esmerilado de iOS, claro y oscuro), Pixel (retro de 8 bits) y Liquid Glass (el cristal de iOS 26), con un selector abajo a la izquierda.
 - **5 idiomas:** español, inglés, chino, alemán y francés.
 - **Listas:** pestañas para separar tareas (Personal, Uni, Casa…), cada una con su color.
 - **Fecha límite y prioridad**, con etiquetas como "hoy" o "atrasada" y orden por fecha o prioridad.
@@ -83,7 +83,7 @@ A simple to-do list with no sign-up or login that keeps your data in your browse
 
 The full plan is in [SPEC.md](./SPEC.md) (in Spanish). In short:
 
-- **Themes:** Neobrutal (the original style, light and dark), Glass (iOS-like, light and dark) and Pixel (8-bit retro), with a switcher in the bottom-left corner.
+- **Themes:** Neobrutal (the original style, light and dark), Frost (iOS frosted glass, light and dark), Pixel (8-bit retro) and Liquid Glass (iOS 26 glass), with a switcher in the bottom-left corner.
 - **5 languages:** Spanish, English, Chinese, German and French.
 - **Lists:** tabs to group tasks (Personal, Uni, Home…), each with its own color.
 - **Due date and priority**, with labels such as "today" or "overdue" and sorting by date or priority.
