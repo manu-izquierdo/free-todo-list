@@ -8,7 +8,7 @@
 
 ### Qué es
 
-Una lista de tareas sencilla, sin registro ni login, que guarda los datos en tu navegador (`localStorage`). Es una versión ampliada de [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) con temas que cambian todo el estilo, varios idiomas, listas, fechas y prioridad.
+Una lista de tareas sencilla, sin registro ni login, que guarda los datos en tu navegador (`localStorage`). Es una versión ampliada de [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) con temas que cambian todo el estilo, varios idiomas, listas y prioridad.
 
 ### Funciones actuales
 
@@ -29,7 +29,7 @@ El plan completo está en [SPEC.md](./SPEC.md). En resumen:
 - **Temas:** Neobrutal (el estilo original, claro y oscuro), Frost (cristal esmerilado de iOS, claro y oscuro), Pixel (retro de 8 bits) y Liquid Glass (el cristal de iOS 26), con un selector abajo a la izquierda.
 - **5 idiomas:** español, inglés, chino, alemán y francés.
 - **Listas:** pestañas para separar tareas (Personal, Uni, Casa…), cada una con su color.
-- **Fecha límite y prioridad**, con etiquetas como "hoy" o "atrasada" y orden por fecha o prioridad.
+- **Prioridad** (baja, media o alta) y orden manual o por prioridad.
 
 ### Ejecutar en local
 
@@ -66,7 +66,7 @@ Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https:
 
 ### What it is
 
-A simple to-do list with no sign-up or login that keeps your data in your browser (`localStorage`). It is an extended version of [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) with themes that change the whole look, several languages, lists, due dates and priority.
+A simple to-do list with no sign-up or login that keeps your data in your browser (`localStorage`). It is an extended version of [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) with themes that change the whole look, several languages, lists and priority.
 
 ### Current features
 
@@ -87,7 +87,7 @@ The full plan is in [SPEC.md](./SPEC.md) (in Spanish). In short:
 - **Themes:** Neobrutal (the original style, light and dark), Frost (iOS frosted glass, light and dark), Pixel (8-bit retro) and Liquid Glass (iOS 26 glass), with a switcher in the bottom-left corner.
 - **5 languages:** Spanish, English, Chinese, German and French.
 - **Lists:** tabs to group tasks (Personal, Uni, Home…), each with its own color.
-- **Due date and priority**, with labels such as "today" or "overdue" and sorting by date or priority.
+- **Priority** (low, medium or high) and manual or priority sorting.
 
 ### Run locally
 

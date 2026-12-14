@@ -132,16 +132,17 @@ index.html               # incluye script inline de tema antes del CSS
 
 ### 5.1 Listas
 
-- Pestañas: **Todas** (fija) + listas creadas por el usuario. Por defecto: "Personal".
+- Las pestañas son opcionales: con una sola lista (al empezar, "Personal") no hay pestañas, solo un botón "Nueva lista". Al crear la segunda aparecen **Todas** + una pestaña por lista, y desaparecen si vuelve a quedar una sola.
 - Crear, renombrar (doble clic, F2 o desde el menú de la lista) y borrar lista. Se puede borrar cualquier lista, también "Personal", mientras quede al menos una. Al borrar una lista, sus tareas (también las de la papelera) pasan a la primera lista que quede y nunca se borran en silencio.
 - Cada lista tiene un color (6 a elegir). Se ve como un punto en la pestaña y en la tarea.
 
-### 5.2 Fecha límite y prioridad
+### 5.2 Prioridad
 
-- En el input de nueva tarea: botón de calendario (`<input type="date">`) y botón de prioridad que rota entre ninguna, baja, media y alta.
-- Formato rápido opcional al escribir: `!alta`, `!media`, `!baja` y `@hoy`, `@mañana`.
-- En la tarea: etiqueta de fecha relativa (en rojo si está atrasada, resaltada si vence hoy) y una barra o marca lateral con el color de prioridad.
-- Ordenar por: manual (drag & drop, como ahora), fecha o prioridad.
+- En el input de nueva tarea: botón de prioridad que rota entre ninguna, baja, media y alta.
+- Formato rápido opcional al escribir: `!alta`, `!media`, `!baja`.
+- En la tarea: una barra o marca lateral con el color de prioridad.
+- Ordenar por: manual (drag & drop, como ahora) o prioridad.
+- *Descartado:* fecha límite (el calendario nativo del navegador no encaja con el diseño).
 
 ### 5.3 Se mantiene del original
 
@@ -160,7 +161,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
     completed: false,
     removed: false,
     priority: null | 'low' | 'med' | 'high',
-    due: null | 'YYYY-MM-DD',
+    due: null | 'YYYY-MM-DD', // reservado: la fecha límite se descartó; se conserva al importar
     order,            // para el orden manual
     createdAt, completedAt
   }],
@@ -187,7 +188,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 4. **Tema Pixel.**
 5. **Idiomas:** vue-i18n con los 5 JSON y el selector.
 6. **Listas.**
-7. **Fecha y prioridad** + ordenar.
+7. **Prioridad** + ordenar (la fecha límite se descartó).
 8. **Tema Liquid Glass** (claro y oscuro), estilo iOS 26.
 9. **Revisión final:** accesibilidad, rendimiento (Lighthouse), SEO y README con capturas; después, publicación en GitHub Pages. Sin PWA.
 ## 9. Commits
@@ -232,11 +233,10 @@ Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si
 - `feat(lists): add list model and ListTabs component`
 - `feat(lists): create, rename and delete lists with color`
 
-**Fase 7 — Fecha y prioridad**
-- `feat(todos): add due date with relative labels`
+**Fase 7 — Prioridad**
 - `feat(todos): add priority levels`
-- `feat(todos): parse !priority and @date shortcuts in input`
-- `feat(todos): sort by manual order, date or priority`
+- `feat(todos): parse !priority shortcuts in input`
+- `feat(todos): sort by manual order or priority`
 
 **Fase 8 — Tema Liquid Glass**
 - `feat(theme): add liquid glass light theme with svg refraction`
