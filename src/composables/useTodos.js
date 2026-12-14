@@ -14,7 +14,7 @@ export const ALL_LISTS = 'all' // pestaña "Todas"
 // Nombres de color: cada tema define el tono exacto con --list-<color>
 export const LIST_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
 export const LIST_NAME_MAX = 40
-const PRIORITIES = ['low', 'med', 'high']
+export const PRIORITIES = ['low', 'med', 'high']
 const DUE_RE = /^\d{4}-\d{2}-\d{2}$/
 
 // crypto.randomUUID solo existe en contextos seguros (https / localhost)
@@ -195,14 +195,14 @@ export function useTodos() {
     },
 
     // Va a la lista visible; desde "Todas", a la primera lista
-    addTodo(title, listId = activeListId.value) {
+    addTodo(title, { priority = null, listId = activeListId.value } = {}) {
       state.todos.unshift({
         id: uid(),
         title,
         listId: state.lists.some((l) => l.id === listId) ? listId : state.lists[0].id,
         completed: false,
         removed: false,
-        priority: null,
+        priority: PRIORITIES.includes(priority) ? priority : null,
         due: null,
         order: 0,
         createdAt: Date.now(),
@@ -248,6 +248,10 @@ export function useTodos() {
 
     setTitle(todo, title) {
       todo.title = title
+    },
+
+    setPriority(todo, priority) {
+      todo.priority = PRIORITIES.includes(priority) ? priority : null
     },
 
     // Drag & drop: coloca "source" en la posición que ocupa "target"

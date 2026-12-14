@@ -2,12 +2,14 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLang } from '../composables/useLang'
 import AppIcon from './AppIcon.vue'
+import PriorityButton from './PriorityButton.vue'
 
 const emit = defineEmits(['add'])
 const { t } = useLang()
 
 const newTodoTitle = ref('')
 const checkEmpty = ref(false)
+const newPriority = ref(null)
 
 // El botón Añadir se ajusta a su texto (en alemán es más largo): su ancho se publica como
 // --submit-w para que el campo reserve ese hueco.
@@ -28,8 +30,9 @@ function addTodo() {
     checkEmpty.value = true
     return
   }
-  emit('add', newTodoTitle.value)
+  emit('add', { title: newTodoTitle.value, priority: newPriority.value })
   newTodoTitle.value = ''
+  newPriority.value = null
   checkEmpty.value = false
 }
 </script>
@@ -71,6 +74,7 @@ function addTodo() {
       <transition name="tips">
         <div v-if="emptyChecked" class="tips" style="color: var(--danger-ink)">{{ t('emptyInput') }}</div>
       </transition>
+      <PriorityButton v-model="newPriority" class="add-priority" />
       <button ref="submitBtn" class="btn submit-btn" type="button" @click="addTodo">{{ t('add') }}</button>
     </div>
   </div>

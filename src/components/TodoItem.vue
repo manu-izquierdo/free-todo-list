@@ -2,20 +2,21 @@
 import { useLang } from '../composables/useLang'
 import { listDisplayName } from '../composables/useTodos'
 import AppIcon from './AppIcon.vue'
+import PriorityButton from './PriorityButton.vue'
 
 defineProps({
   todo: { type: Object, required: true },
   list: { type: Object, default: null }, // lista de la tarea, solo en la vista "Todas"
   editing: { type: Boolean, default: false },
 })
-const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit', 'update-title', 'edit-done', 'edit-cancel'])
+const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit', 'update-title', 'update-priority', 'edit-done', 'edit-cancel'])
 const { t } = useLang()
 
 const vFocus = { mounted: (el) => el.focus() }
 </script>
 
 <template>
-  <li class="todo-item" :draggable="!editing">
+  <li class="todo-item" :data-priority="todo.priority" :draggable="!editing">
     <div class="todo-content" :class="{ completed: todo.completed }" @dblclick="emit('edit')">
       <span
         v-if="list"
@@ -43,6 +44,11 @@ const vFocus = { mounted: (el) => el.focus() }
       @keyup.enter="emit('uncomplete')">
       <AppIcon name="complete" class="icon-finish" />
     </div>
+    <PriorityButton
+      v-if="!todo.removed"
+      :model-value="todo.priority"
+      class="item-priority"
+      @update:model-value="emit('update-priority', $event)" />
     <div
       v-if="todo.removed"
       class="todo-btn btn-restore"

@@ -42,8 +42,8 @@ const showEmptyTips = computed(
   () => !activeTodos.value.length && filteredTodos.value.length === 0 && intention.value !== 'removed',
 )
 
-function addTodo(title) {
-  store.addTodo(title)
+function addTodo({ title, priority }) {
+  store.addTodo(title, { priority })
   delayFactor.value = 0 // la nueva tarea aparece sin esperar
 }
 

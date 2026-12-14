@@ -444,10 +444,11 @@ h1 {
     line-height: 64px;
     text-indent: 12px;
     // hueco para el botón Añadir, que se ajusta a su texto (--submit-w)
-    padding-right: calc(var(--submit-w, 96px) + 22px);
+    // hueco para el botón Añadir (--submit-w) y el de prioridad (44px)
+    padding-right: calc(var(--submit-w, 96px) + 22px + 44px);
     box-shadow: var(--shadow);
     @include respond-to('md') {
-        padding-right: calc(var(--submit-w, 96px) + 12px);
+        padding-right: calc(var(--submit-w, 96px) + 12px + 44px);
     }
 }
 
@@ -1859,3 +1860,81 @@ span.shortcut-name{
     margin-right: 10px;
     vertical-align: 1px;
 }
+
+// ---------- Prioridad ----------
+
+.priority-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+    border: var(--border);
+    border-radius: var(--radius-btn);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+
+    svg {
+        width: 18px;
+        height: 16px;
+    }
+
+    &:hover {
+        background: var(--surface-2);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+    }
+}
+
+// En el campo de nueva tarea, a la izquierda del botón Añadir
+.add-priority {
+    position: absolute;
+    top: 14px;
+    right: calc(var(--submit-w, 96px) + 8px);
+
+    @include respond-to('md') {
+        margin-top: 40px;
+    }
+}
+
+// En la tarea, a la izquierda del botón de borrar
+.item-priority {
+    position: absolute;
+    top: 16px;
+    right: 50px;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius);
+
+    svg {
+        width: 16px;
+        height: 14px;
+    }
+}
+
+.todo-item:has(.item-priority) .todo-content {
+    padding-right: 92px;
+}
+
+// Franja lateral con el color de la prioridad
+.todo-item[data-priority]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 6px;
+    border-radius: var(--radius) 0 0 var(--radius);
+    pointer-events: none;
+}
+
+.todo-item[data-priority="low"]::before { background: var(--prio-low); }
+.todo-item[data-priority="med"]::before { background: var(--prio-med); }
+.todo-item[data-priority="high"]::before { background: var(--prio-high); }

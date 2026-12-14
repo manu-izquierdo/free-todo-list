@@ -97,6 +97,7 @@ function afterEnter(el) {
       @restore="store.restoreTodo(todo)"
       @edit="startEdit(todo)"
       @update-title="store.setTitle(todo, $event)"
+      @update-priority="store.setPriority(todo, $event)"
       @edit-done="editDone(todo)"
       @edit-cancel="cancelEdit(todo)" />
   </transition-group>
