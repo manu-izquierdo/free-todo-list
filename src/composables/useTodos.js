@@ -155,7 +155,7 @@ function loadActiveList() {
   try {
     saved = localStorage.getItem(ACTIVE_LIST_KEY)
   } catch {}
-  return state.lists.some((l) => l.id === saved) ? saved : ALL_LISTS
+  return state.lists.length > 1 && state.lists.some((l) => l.id === saved) ? saved : ALL_LISTS
 }
 const activeListId = ref(loadActiveList())
 watch(activeListId, (id) => {
@@ -297,7 +297,8 @@ export function useTodos() {
         if (t.listId === id) t.listId = target.id
       })
       state.lists = state.lists.filter((l) => l.id !== id)
-      if (activeListId.value === id) activeListId.value = ALL_LISTS
+      // con una sola lista no hay pestañas: se ve todo
+      if (activeListId.value === id || state.lists.length === 1) activeListId.value = ALL_LISTS
     },
 
     setSlogan(slogan) {

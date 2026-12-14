@@ -134,7 +134,11 @@ onMounted(() => {
   </div>
 
   <div class="container main">
-    <div id="todo-panel" class="todo-list-box" role="tabpanel" :aria-labelledby="`list-tab-${activeListId}`">
+    <div
+      id="todo-panel"
+      class="todo-list-box"
+      :role="state.lists.length > 1 ? 'tabpanel' : null"
+      :aria-labelledby="state.lists.length > 1 ? `list-tab-${activeListId}` : null">
       <div class="bar-message">
         <input
           v-if="listTodos.length"
@@ -169,7 +173,7 @@ onMounted(() => {
         <li v-for="tip in tl('tips')" :key="tip">{{ tip }}</li>
       </ul>
 
-      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" :show-list="activeListId === ALL_LISTS" />
+      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" :show-list="activeListId === ALL_LISTS && state.lists.length > 1" />
 
       <div class="bar-message bar-bottom">
         <div class="bar-message-text">

@@ -1710,6 +1710,25 @@ span.shortcut-name{
     }
 }
 
+// Con una sola lista solo se ve este botón, discreto
+.list-tab.list-new {
+    width: auto;
+    padding: 0 12px;
+    gap: 6px;
+    border-style: dashed;
+    background: transparent;
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    &:hover {
+        background: var(--surface);
+        color: var(--ink);
+    }
+}
+
 .list-tab-input {
     width: 160px;
     cursor: text;

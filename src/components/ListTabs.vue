@@ -31,7 +31,10 @@ const tabs = computed(() => {
     ...state.lists.map((l) => ({ id: l.id, name: listDisplayName(l, t), color: l.color, count: pending[l.id] ?? 0 })),
   ]
 })
-const activeList = computed(() => state.lists.find((l) => l.id === activeListId.value) ?? null)
+// Las pestañas son opcionales: con una sola lista no hay pestañas (se ve todo) y solo
+// queda el botón de crear lista. Aparecen al crear la segunda.
+const multi = computed(() => state.lists.length > 1)
+const activeList = computed(() => (multi.value ? state.lists.find((l) => l.id === activeListId.value) ?? null : null))
 
 const tabEls = ref([])
 
@@ -156,7 +159,7 @@ async function deleteActive() {
   <div class="list-bar">
     <!-- contenedor que se desplaza en horizontal: las pestañas y el botón de crear -->
     <div class="list-tabs">
-      <div class="list-tablist" role="tablist" :aria-label="t('lists')">
+      <div v-if="multi" class="list-tablist" role="tablist" :aria-label="t('lists')">
       <template v-for="(tab, i) in tabs" :key="tab.id">
         <input
           v-if="renamingId === tab.id"
@@ -206,10 +209,12 @@ async function deleteActive() {
         v-else
         type="button"
         class="list-tab list-icon-btn"
-        :aria-label="t('listNew')"
+        :class="{ 'list-new': !multi }"
+        :aria-label="multi ? t('listNew') : null"
         :title="t('listNew')"
         @click="startCreate">
         <AppIcon name="plus" />
+        <span v-if="!multi">{{ t('listNew') }}</span>
       </button>
     </div>
 
