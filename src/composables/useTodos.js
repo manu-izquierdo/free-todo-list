@@ -1,0 +1,219 @@
+import { reactive, watch } from 'vue'
+
+// Claves de localStorage
+export const STORAGE_KEY = 'todos-v2'
+
+export const DEFAULT_LIST_ID = 'personal'
+const DEFAULT_LIST_NAME = 'Personal'
+const PRIORITIES = ['low', 'med', 'high']
+const DUE_RE = /^\d{4}-\d{2}-\d{2}$/
+
+// crypto.randomUUID solo existe en contextos seguros (https / localhost)
+function uid() {
+  if (globalThis.crypto?.randomUUID) return crypto.randomUUID()
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
+}
+
+function defaultList(now = Date.now()) {
+  return { id: DEFAULT_LIST_ID, name: DEFAULT_LIST_NAME, color: null, createdAt: now }
+}
+
+function emptyState() {
+  return { version: 2, lists: [defaultList()], todos: [], slogan: null }
+}
+
+function toTimestamp(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null
+}
+
+// Convierte una tarea cualquiera (formato antiguo o v2) en una tarea v2 válida, con id nuevo.
+function normalizeTodo(raw, { listIds, now }) {
+  if (!raw || typeof raw !== 'object') return null
+  if (raw.title === undefined || raw.title === null) return null
+  const completed = !!raw.completed
+  return {
+    id: uid(),
+    title: String(raw.title),
+    listId: listIds.has(raw.listId) ? raw.listId : DEFAULT_LIST_ID,
+    completed,
+    removed: !!raw.removed,
+    priority: PRIORITIES.includes(raw.priority) ? raw.priority : null,
+    due: typeof raw.due === 'string' && DUE_RE.test(raw.due) ? raw.due : null,
+    order: 0,
+    createdAt: toTimestamp(raw.createdAt) ?? now,
+    completedAt: completed ? toTimestamp(raw.completedAt) ?? now : null,
+  }
+}
+
+function normalizeList(raw, now) {
+  if (!raw || typeof raw !== 'object' || typeof raw.id !== 'string' || !raw.id) return null
+  return {
+    id: raw.id,
+    name: typeof raw.name === 'string' && raw.name ? raw.name : DEFAULT_LIST_NAME,
+    color: typeof raw.color === 'string' ? raw.color : null,
+    createdAt: toTimestamp(raw.createdAt) ?? now,
+  }
+}
+
+/**
+ * Acepta el formato antiguo (array de tareas) o el v2 ({ version: 2, lists, todos, slogan })
+ * y devuelve { lists, todos, slogan } normalizados. Lanza un error si no reconoce el formato.
+ */
+export function parseData(data) {
+  const now = Date.now()
+  let rawLists = []
+  let rawTodos
+  let slogan = null
+
+  if (Array.isArray(data)) {
+    rawTodos = data
+  } else if (data && typeof data === 'object' && Array.isArray(data.todos)) {
+    rawLists = Array.isArray(data.lists) ? data.lists : []
+    rawTodos = data.todos
+    slogan = typeof data.slogan === 'string' ? data.slogan : null
+  } else {
+    throw new Error('Unrecognized data format')
+  }
+
+  const lists = rawLists.map((l) => normalizeList(l, now)).filter(Boolean)
+  if (!lists.some((l) => l.id === DEFAULT_LIST_ID)) lists.unshift(defaultList(now))
+  const listIds = new Set(lists.map((l) => l.id))
+
+  const todos = rawTodos
+    .map((t, i) => ({ t, i }))
+    // respeta el orden manual guardado; las tareas sin "order" (formato antiguo) mantienen su posición
+    .sort((a, b) => (a.t?.order ?? a.i) - (b.t?.order ?? b.i))
+    .map(({ t }) => normalizeTodo(t, { listIds, now }))
+    .filter(Boolean)
+
+  return { lists, todos, slogan }
+}
+
+function load() {
+  const raw = localStorage.getItem(STORAGE_KEY)
+  if (raw !== null) {
+    try {
+      return { version: 2, ...parseData(JSON.parse(raw)) }
+    } catch (err) {
+      // No perder nunca datos: se aparta el contenido ilegible antes de empezar de cero.
+      console.error('todos-v2 ilegible, se guarda copia en todos-v2-corrupt', err)
+      localStorage.setItem(STORAGE_KEY + '-corrupt', raw)
+      return emptyState()
+    }
+  }
+
+  return emptyState()
+}
+
+function save(s) {
+  s.todos.forEach((todo, i) => {
+    if (todo.order !== i) todo.order = i
+  })
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({ version: 2, lists: s.lists, todos: s.todos, slogan: s.slogan }),
+  )
+}
+
+// Estado único compartido por toda la app
+const state = reactive(load())
+watch(state, () => save(state), { deep: true })
+
+// Saca la tarea de su posición y la pone la primera (la papelera muestra primero lo último borrado).
+function moveToFront(todos) {
+  const set = new Set(todos)
+  state.todos = [...todos, ...state.todos.filter((t) => !set.has(t))]
+}
+
+function complete(todo) {
+  todo.completed = true
+  todo.completedAt = Date.now()
+}
+
+export function useTodos() {
+  return {
+    state,
+
+    addTodo(title) {
+      state.todos.unshift({
+        id: uid(),
+        title,
+        listId: DEFAULT_LIST_ID,
+        completed: false,
+        removed: false,
+        priority: null,
+        due: null,
+        order: 0,
+        createdAt: Date.now(),
+        completedAt: null,
+      })
+    },
+
+    markAsCompleted: complete,
+
+    markAsUncompleted(todo) {
+      todo.completed = false
+      todo.completedAt = null
+    },
+
+    markAllAsCompleted() {
+      state.todos.forEach((t) => {
+        if (!t.removed && !t.completed) complete(t)
+      })
+    },
+
+    removeTodo(todo) {
+      todo.removed = true
+      moveToFront([todo])
+    },
+
+    restoreTodo(todo) {
+      todo.removed = false
+      moveToFront([todo])
+    },
+
+    clearCompleted() {
+      const done = state.todos.filter((t) => !t.removed && t.completed)
+      done.forEach((t) => (t.removed = true))
+      moveToFront(done)
+    },
+
+    clearAll() {
+      const active = state.todos.filter((t) => !t.removed)
+      active.forEach((t) => (t.removed = true))
+      moveToFront(active)
+    },
+
+    setTitle(todo, title) {
+      todo.title = title
+    },
+
+    // Drag & drop: coloca "source" en la posición que ocupa "target"
+    moveTodo(source, target) {
+      const from = state.todos.indexOf(source)
+      const to = state.todos.indexOf(target)
+      if (from === -1 || to === -1 || from === to) return
+      state.todos.splice(from, 1)
+      state.todos.splice(to, 0, source)
+    },
+
+    setSlogan(slogan) {
+      state.slogan = slogan || null
+    },
+
+    exportData() {
+      return { version: 2, lists: state.lists, todos: state.todos, slogan: state.slogan }
+    },
+
+    // Igual que el original: lo importado se añade al final de lo que ya hay
+    importData(data) {
+      const parsed = parseData(data)
+      const known = new Set(state.lists.map((l) => l.id))
+      parsed.lists.forEach((l) => {
+        if (!known.has(l.id)) state.lists.push(l)
+      })
+      state.todos.push(...parsed.todos)
+      return parsed.todos.length
+    },
+  }
+}
