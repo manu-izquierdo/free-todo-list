@@ -164,6 +164,16 @@
         box-shadow: var(--shadow);
     }
 
+    // La pestaña de lista elegida ya lleva su marco de tinta: sin canto de luz ni brillo
+    // interior, que la rodearían con un segundo marco claro
+    .list-tab[data-color][aria-selected="true"] {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--ink);
+
+        &::after {
+            display: none;
+        }
+    }
+
     .theme-toggle:hover,
     .theme-toggle[aria-expanded="true"] {
         box-shadow: var(--rim);

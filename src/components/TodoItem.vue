@@ -21,11 +21,8 @@ const vFocus = { mounted: (el) => el.focus() }
     <div class="todo-content" :class="{ completed: todo.completed }" @dblclick="emit('edit')">
       <span
         v-if="list"
-        class="list-dot"
-        :data-color="list.color"
-        role="img"
-        :aria-label="listDisplayName(list, t)"
-        :title="listDisplayName(list, t)"></span>{{ todo.title }}
+        class="list-chip"
+        :data-color="list.color ?? ''">{{ listDisplayName(list, t) }}</span>{{ todo.title }}
     </div>
     <div
       v-if="!todo.completed"

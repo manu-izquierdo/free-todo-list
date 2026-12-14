@@ -1823,11 +1823,6 @@ span.shortcut-name{
     border-radius: 50%;
     cursor: pointer;
 
-    .list-dot {
-        width: 16px;
-        height: 16px;
-    }
-
     &[aria-checked="true"] {
         border-color: var(--ink);
     }
@@ -1839,28 +1834,60 @@ span.shortcut-name{
     outline-offset: 2px;
 }
 
-// Punto de color de una lista (pestaña y tarea en la vista "Todas")
-.list-dot {
-    --dot: var(--list-none);
-    display: inline-block;
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    border: 1.5px solid var(--line);
-    border-radius: 50%;
-    background: var(--dot);
-
-    &[data-color="red"] { --dot: var(--list-red); }
-    &[data-color="orange"] { --dot: var(--list-orange); }
-    &[data-color="yellow"] { --dot: var(--list-yellow); }
-    &[data-color="green"] { --dot: var(--list-green); }
-    &[data-color="blue"] { --dot: var(--list-blue); }
-    &[data-color="purple"] { --dot: var(--list-purple); }
+// Color de una lista: tiñe la caja de su pestaña, la etiqueta de sus tareas en "Todas" y
+// la muestra del menú. El tinte mezcla el color del tema con su superficie (--list-tint en
+// reposo, --list-tint-active en la pestaña elegida) y el texto sigue en --ink, así que el
+// contraste lo da el tema ajustando esos dos porcentajes.
+[data-color] {
+    --list-c: var(--list-none);
+    &[data-color="red"] { --list-c: var(--list-red); }
+    &[data-color="orange"] { --list-c: var(--list-orange); }
+    &[data-color="yellow"] { --list-c: var(--list-yellow); }
+    &[data-color="green"] { --list-c: var(--list-green); }
+    &[data-color="blue"] { --list-c: var(--list-blue); }
+    &[data-color="purple"] { --list-c: var(--list-purple); }
 }
 
-.todo-content .list-dot {
+.list-tab[data-color] {
+    background: color-mix(in srgb, var(--list-c) var(--list-tint), var(--list-base));
+
+    &:hover {
+        background: color-mix(in srgb, var(--list-c) calc(var(--list-tint) + 12%), var(--list-base));
+    }
+
+    // Elegida: tinte más intenso y borde de tinta. El borde propio y la sombra interior
+    // quedan pegados (un solo marco de 2px o más), sin el borde claro del tema por fuera.
+    &[aria-selected="true"] {
+        border-color: var(--ink);
+        background: color-mix(in srgb, var(--list-c) var(--list-tint-active), var(--list-base));
+        color: var(--ink);
+        box-shadow: var(--shadow), inset 0 0 0 calc(2px - var(--border-w)) var(--ink);
+    }
+}
+
+.list-chip {
+    display: inline-block;
+    max-width: 10em;
     margin-right: 10px;
+    padding: 0 8px;
+    overflow: hidden;
+    border-radius: var(--radius-btn);
+    background: color-mix(in srgb, var(--list-c) var(--list-tint), var(--list-base));
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     vertical-align: 1px;
+}
+
+.list-swatch {
+    width: 18px;
+    height: 18px;
+    border: var(--border-w) solid var(--line);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--list-c) var(--list-tint-active), var(--list-base));
 }
 
 // ---------- Prioridad ----------

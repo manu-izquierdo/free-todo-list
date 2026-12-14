@@ -47,6 +47,9 @@
     --list-green: #7ed6a8;
     --list-blue: #7fb2ff;
     --list-purple: #c39bff;
+    // tinte de las listas: bajo, para que el texto claro siga en AA sobre colores vivos
+    --list-tint: 22%;
+    --list-tint-active: 28%;
 }
 
 @media only screen and (max-width: 768px) {

@@ -180,13 +180,13 @@ async function deleteActive() {
           type="button"
           role="tab"
           class="list-tab"
+          :data-color="tab.color === undefined ? null : tab.color ?? ''"
           aria-controls="todo-panel"
           :aria-selected="activeListId === tab.id"
           :tabindex="activeListId === tab.id ? 0 : -1"
           @click="store.setActiveList(tab.id)"
           @dblclick="tab.id !== ALL_LISTS && startRename(tab.id)"
           @keydown="onTabKeydown($event, i)">
-          <span v-if="tab.color !== undefined" class="list-dot" :data-color="tab.color" aria-hidden="true"></span>
           <span class="list-tab-name">{{ tab.name }}</span>
           <template v-if="tab.count">
             <span class="list-tab-count" aria-hidden="true">{{ tab.count }}</span>
@@ -257,7 +257,7 @@ async function deleteActive() {
             :tabindex="(activeList.color ?? LIST_COLORS[0]) === c ? 0 : -1"
             @click="store.setListColor(activeList.id, c)"
             @keydown="onOptionKeydown($event, i)">
-            <span class="list-dot" :data-color="c" aria-hidden="true"></span>
+            <span class="list-swatch" :data-color="c" aria-hidden="true"></span>
           </button>
         </div>
         <button

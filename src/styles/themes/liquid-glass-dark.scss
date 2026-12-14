@@ -66,6 +66,9 @@
     --list-green: #30d158;
     --list-blue: #0a84ff;
     --list-purple: #bf5af2;
+    // tinte de las listas: bajo, para que el texto claro siga en AA sobre colores vivos
+    --list-tint: 22%;
+    --list-tint-active: 34%;
 }
 
 // El cristal oscuro deja pasar más color: el texto sobre tintes se aclara un poco más

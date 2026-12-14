@@ -17,6 +17,9 @@
 
     // colores de las listas (los temas los ajustan a su paleta)
     --list-none: var(--surface-2);
+    --list-base: var(--surface-2); // con qué se mezcla el color de la lista
+    --list-tint: 30%;
+    --list-tint-active: 55%;
     --list-red: #e5484d;
     --list-orange: #f76b15;
     --list-yellow: #ffc53d;
