@@ -1623,8 +1623,11 @@ span.shortcut-name{
     // en pantallas estrechas, las pestañas se desplazan en horizontal
     overflow-x: auto;
     scrollbar-width: none;
-    // hueco para que la sombra de la pestaña activa no se corte
-    padding: 2px calc(var(--shadow-x, 0px) + 2px) calc(var(--shadow-y, 0px) + 4px) 2px;
+    // El desplazamiento recorta lo que sobresale: este hueco deja sitio al anillo de foco
+    // (2px + 2px de separación) y a la sombra de la pestaña activa; el margen negativo lo
+    // compensa para que las pestañas sigan alineadas con la caja de tareas.
+    padding: 5px calc(var(--shadow-x, 0px) + 5px) calc(var(--shadow-y, 0px) + 5px) 5px;
+    margin: -5px 0 0 -5px;
 
     &::-webkit-scrollbar {
         display: none;
@@ -1710,19 +1713,19 @@ span.shortcut-name{
     width: 160px;
     cursor: text;
     background: var(--surface-2);
-    outline: none;
+}
 
-    &:focus {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
-    }
+// En edición se marca con su propio borde y la sombra, sin anillo exterior
+.list-tab.list-tab-input:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
 }
 
 // Menú de la lista activa
 .list-menu-wrap {
     position: relative;
     flex-shrink: 0;
-    padding-top: 2px;
 }
 
 .list-menu {
