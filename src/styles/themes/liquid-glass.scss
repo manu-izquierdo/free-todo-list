@@ -36,6 +36,7 @@
         inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.55),
         inset 0 0 14px rgba(255, 255, 255, 0.35);
     --shadow: var(--rim), 0 10px 36px rgba(25, 35, 90, 0.14);
+    --item-rim: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     --shadow-reverse: var(--shadow);
     // sin refracción (Firefox, Safari): cristal desenfocado como Frost
     --blur: blur(16px) saturate(190%);
@@ -118,10 +119,10 @@
     // Las tareas son contenido sobre el cristal, no cristal: un relleno blanco muy suave
     .todo-list li {
         background: color-mix(in srgb, var(--surface-2) 70%, transparent);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        box-shadow: var(--item-rim);
 
         &:hover {
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 16px rgba(25, 35, 90, 0.08);
+            box-shadow: var(--item-rim), 0 4px 16px rgba(0, 0, 0, 0.1);
         }
     }
 

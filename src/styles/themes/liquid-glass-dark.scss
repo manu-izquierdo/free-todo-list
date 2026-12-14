@@ -1,0 +1,76 @@
+// Liquid Glass oscuro: mismas reglas que Liquid Glass (liquid-glass.scss y las de cristal de
+// frost.scss) con estos tokens.
+[data-theme="liquid-glass-dark"] {
+    color-scheme: dark;
+
+    --bg: #07080f;
+    --bg-pattern:
+        radial-gradient(circle, rgba(220, 225, 255, 0.16) 1.4px, transparent 1.9px),
+        radial-gradient(32vmax 32vmax at 10% 14%, #2546c4 0 40%, rgba(37, 70, 196, 0) 70%),
+        radial-gradient(28vmax 28vmax at 92% 20%, #8c2165 0 38%, rgba(140, 33, 101, 0) 70%),
+        radial-gradient(38vmax 38vmax at 72% 104%, #0b7a66 0 40%, rgba(11, 122, 102, 0) 70%),
+        radial-gradient(24vmax 24vmax at 16% 94%, #9a5c0c 0 36%, rgba(154, 92, 12, 0) 70%);
+    --bg-pattern-size: 22px 22px, cover, cover, cover, cover;
+    --bg-pattern-color: transparent;
+    --bg-pattern-opacity: 1;
+    --swatch-bg: linear-gradient(135deg, #1b2a7a, #5a1846 50%, #0b4a40);
+
+    --surface: rgba(24, 24, 30, 0.5);
+    --surface-2: rgba(44, 44, 52, 0.5);
+    --ink: #f5f5f7;
+    --ink-muted: rgba(235, 235, 245, 0.74);
+    --ink-soft: #c0c0c8;
+    --line: rgba(255, 255, 255, 0.12);
+    --edge: rgba(255, 255, 255, 0.2);
+
+    --border-w: 1px;
+    --radius: 28px;
+    --radius-btn: 999px;
+    --rim: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.4),
+        inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.18),
+        inset 0 0 14px rgba(255, 255, 255, 0.06);
+    --shadow: var(--rim), 0 10px 36px rgba(0, 0, 0, 0.45);
+    --item-rim: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --shadow-reverse: var(--shadow);
+    --blur: blur(16px) saturate(170%);
+
+    --accent: #4da3ff;
+    --on-accent: #061022;
+    --ok: #32d74b;
+    --ok-soft: rgba(50, 215, 75, 0.16);
+    --danger: #ff6961;
+    --danger-ink: #ff6961;
+    --warn: #ff9f0a;
+    --highlight: #ffd60a;
+    --overlay: rgba(0, 0, 0, 0.45);
+    --tint-ink: #fff;
+
+    --prio-high: #ff6961;
+    --prio-med: #ff9f0a;
+    --prio-low: #32d74b;
+
+    --logo-face: #1c1c24;
+    --logo-line: var(--ink);
+    --logo-shade: #4da3ff;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    --transition: 0.35s cubic-bezier(0.3, 1.3, 0.4, 1);
+
+    --list-red: #ff453a;
+    --list-orange: #ff9f0a;
+    --list-yellow: #ffd60a;
+    --list-green: #30d158;
+    --list-blue: #0a84ff;
+    --list-purple: #bf5af2;
+}
+
+// El cristal oscuro deja pasar más color: el texto sobre tintes se aclara un poco más
+[data-theme="liquid-glass-dark"] {
+    .btn-allFinish,
+    .side-shortcut .shortcut-title,
+    .todo-func-list li input:hover,
+    .todo-func-list li input.selected {
+        color: color-mix(in srgb, var(--btn-tint) 45%, var(--tint-ink));
+    }
+}
