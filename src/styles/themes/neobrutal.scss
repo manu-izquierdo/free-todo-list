@@ -44,6 +44,7 @@
     --transition: 0.35s ease;
 
     @include respond-to('md') {
+        // fuente del sistema en móvil (igual que el original)
         --font-body: "PingFang SC", miui, system-ui, -apple-system, BlinkMacSystemFont, Helvetica Neue, Helvetica, sans-serif;
     }
 }

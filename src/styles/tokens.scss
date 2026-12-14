@@ -1,11 +1,10 @@
 @use 'mixins' as *;
 
-// Valores comunes a todos los temas. Se cargan ANTES de los temas, así que un tema puede
-// sobrescribir cualquiera. Las variables derivadas se declaran también en [data-theme]
-// para que se resuelvan con los colores de ese tema en cualquier elemento que lo lleve
-// (p. ej. las miniaturas del selector de temas).
-:root,
-[data-theme] {
+// Valores comunes a todos los temas. :where() deja la especificidad a 0, así que cualquier
+// tema puede sobrescribirlos sin depender del orden de carga del CSS. Se declaran también
+// en [data-theme] para que las variables derivadas se resuelvan con los colores de ese tema
+// en cualquier elemento que lo lleve (p. ej. las miniaturas del selector de temas).
+:where(:root, [data-theme]) {
     // derivados de los tokens del tema
     --border: var(--border-w) solid var(--line);
     --shadow-reverse: calc(var(--shadow-x) * -1) var(--shadow-y) 0 var(--line);

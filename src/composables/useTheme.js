@@ -4,12 +4,13 @@ import { ref, watch } from 'vue'
 // y añádelo aquí. `dark` indica si es un tema oscuro (lo usa la detección del sistema).
 export const THEMES = [
   { id: 'neobrutal', dark: false },
+  { id: 'neobrutal-dark', dark: true },
 ]
 
 // Tema por defecto según prefers-color-scheme (fase 3: glass / glass-dark).
 // Mantener en sincronía con el script inline de index.html.
 export const DEFAULT_LIGHT = 'neobrutal'
-export const DEFAULT_DARK = 'neobrutal'
+export const DEFAULT_DARK = 'neobrutal-dark'
 
 const STORAGE_KEY = 'theme'
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')

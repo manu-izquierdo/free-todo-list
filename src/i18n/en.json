@@ -51,5 +51,6 @@
   "submit": "Submit",
   "theme": "Theme",
   "themeChoose": "Choose a theme",
-  "theme_neobrutal": "Neobrutal"
+  "theme_neobrutal": "Neobrutal",
+  "theme_neobrutal-dark": "Neobrutal Dark"
 }
