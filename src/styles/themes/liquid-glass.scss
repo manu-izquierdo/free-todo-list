@@ -41,6 +41,7 @@
     --glint: rgba(255, 255, 255, 1);
     --glint-size: 420px;
     --shadow-reverse: var(--shadow);
+    --tab-shadow: var(--rim), 0 1px 4px rgba(25, 35, 90, 0.14);
     // sin refracción (Firefox, Safari): cristal desenfocado como Frost
     --blur: blur(16px) saturate(190%);
 
@@ -154,7 +155,6 @@
     }
 
     .theme-toggle,
-    .list-tab,
     .side-bar,
     .todo-list-box,
     .theme-panel,
@@ -167,11 +167,15 @@
     // La pestaña de lista elegida ya lleva su marco de tinta: sin canto de luz ni brillo
     // interior, que la rodearían con un segundo marco claro
     .list-tab[data-color][aria-selected="true"] {
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--ink);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--ink);
 
         &::after {
             display: none;
         }
+    }
+
+    .list-tab {
+        box-shadow: var(--tab-shadow);
     }
 
     .theme-toggle:hover,
