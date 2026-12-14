@@ -1,13 +1,17 @@
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 
 // Claves de localStorage
 export const STORAGE_KEY = 'todos-v2'
 export const LEGACY_KEY = 'uiineed-todos' // formato del original (array de tareas)
 export const LEGACY_BACKUP_KEY = 'uiineed-todos-backup' // copia intacta del original tras migrar
 export const LEGACY_SLOGAN_KEY = 'uiineed-slogan'
+export const ACTIVE_LIST_KEY = 'active-list' // pestaña elegida (estado de la interfaz, no datos)
 
 export const DEFAULT_LIST_ID = 'personal'
 const DEFAULT_LIST_NAME = 'Personal'
+export const ALL_LISTS = 'all' // pestaña "Todas"
+// Nombres de color: cada tema define el tono exacto con --list-<color>
+export const LIST_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
 const PRIORITIES = ['low', 'med', 'high']
 const DUE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -53,7 +57,7 @@ function normalizeList(raw, now) {
   return {
     id: raw.id,
     name: typeof raw.name === 'string' && raw.name ? raw.name : DEFAULT_LIST_NAME,
-    color: typeof raw.color === 'string' ? raw.color : null,
+    color: LIST_COLORS.includes(raw.color) ? raw.color : null,
     createdAt: toTimestamp(raw.createdAt) ?? now,
   }
 }
@@ -139,6 +143,31 @@ function save(s) {
 const state = reactive(load())
 watch(state, () => save(state), { deep: true })
 
+// Lista visible: "all" o el id de una lista. Si la guardada ya no existe, vuelve a "Todas".
+function loadActiveList() {
+  let saved
+  try {
+    saved = localStorage.getItem(ACTIVE_LIST_KEY)
+  } catch {}
+  return state.lists.some((l) => l.id === saved) ? saved : ALL_LISTS
+}
+const activeListId = ref(loadActiveList())
+watch(activeListId, (id) => {
+  try {
+    localStorage.setItem(ACTIVE_LIST_KEY, id)
+  } catch {}
+})
+
+/** Nombre para mostrar: la lista por defecto sin renombrar sale traducida. */
+export function listDisplayName(list, t) {
+  return list.id === DEFAULT_LIST_ID && list.name === DEFAULT_LIST_NAME ? t('listPersonal') : list.name
+}
+
+/** ¿La tarea pertenece a la lista indicada? ("all" incluye todas) */
+export function inList(todo, listId) {
+  return listId === ALL_LISTS || todo.listId === listId
+}
+
 // Saca la tarea de su posición y la pone la primera (la papelera muestra primero lo último borrado).
 function moveToFront(todos) {
   const set = new Set(todos)
@@ -153,12 +182,18 @@ function complete(todo) {
 export function useTodos() {
   return {
     state,
+    activeListId,
 
-    addTodo(title) {
+    setActiveList(id) {
+      activeListId.value = id === ALL_LISTS || state.lists.some((l) => l.id === id) ? id : ALL_LISTS
+    },
+
+    // Va a la lista visible; desde "Todas", a Personal
+    addTodo(title, listId = activeListId.value) {
       state.todos.unshift({
         id: uid(),
         title,
-        listId: DEFAULT_LIST_ID,
+        listId: state.lists.some((l) => l.id === listId) ? listId : DEFAULT_LIST_ID,
         completed: false,
         removed: false,
         priority: null,
@@ -176,9 +211,10 @@ export function useTodos() {
       todo.completedAt = null
     },
 
-    markAllAsCompleted() {
+    // Las acciones en bloque solo tocan la lista indicada (por defecto, la visible)
+    markAllAsCompleted(listId = activeListId.value) {
       state.todos.forEach((t) => {
-        if (!t.removed && !t.completed) complete(t)
+        if (inList(t, listId) && !t.removed && !t.completed) complete(t)
       })
     },
 
@@ -192,14 +228,14 @@ export function useTodos() {
       moveToFront([todo])
     },
 
-    clearCompleted() {
-      const done = state.todos.filter((t) => !t.removed && t.completed)
+    clearCompleted(listId = activeListId.value) {
+      const done = state.todos.filter((t) => inList(t, listId) && !t.removed && t.completed)
       done.forEach((t) => (t.removed = true))
       moveToFront(done)
     },
 
-    clearAll() {
-      const active = state.todos.filter((t) => !t.removed)
+    clearAll(listId = activeListId.value) {
+      const active = state.todos.filter((t) => inList(t, listId) && !t.removed)
       active.forEach((t) => (t.removed = true))
       moveToFront(active)
     },

@@ -6,14 +6,15 @@ import QuickActions from './components/QuickActions.vue'
 import AppNav from './components/AppNav.vue'
 import AppDialog from './components/AppDialog.vue'
 import ThemeSwitcher from './components/ThemeSwitcher.vue'
-import { useTodos } from './composables/useTodos'
+import ListTabs from './components/ListTabs.vue'
+import { ALL_LISTS, inList, useTodos } from './composables/useTodos'
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
 import { useTheme } from './composables/useTheme'
 import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
-const { state } = store
+const { state, activeListId } = store
 const { t, tl } = useLang()
 const dialog = useDialog()
 useTheme() // aplica el tema guardado o el del sistema
@@ -22,8 +23,10 @@ useTheme() // aplica el tema guardado o el del sistema
 const intention = ref('all') // all | ongoing | completed | removed
 const delayFactor = ref(1)
 
-const activeTodos = computed(() => state.todos.filter((todo) => !todo.removed))
-const recycleBin = computed(() => state.todos.filter((todo) => todo.removed))
+// Todo lo que se ve y se cuenta es de la lista visible
+const listTodos = computed(() => state.todos.filter((todo) => inList(todo, activeListId.value)))
+const activeTodos = computed(() => listTodos.value.filter((todo) => !todo.removed))
+const recycleBin = computed(() => listTodos.value.filter((todo) => todo.removed))
 const leftTodos = computed(() => activeTodos.value.filter((todo) => !todo.completed))
 const completedTodos = computed(() => activeTodos.value.filter((todo) => todo.completed))
 
@@ -126,11 +129,15 @@ onMounted(() => {
     <TodoInput @add="addTodo" />
   </div>
 
+  <div class="container lists">
+    <ListTabs />
+  </div>
+
   <div class="container main">
-    <div class="todo-list-box">
+    <div id="todo-panel" class="todo-list-box" role="tabpanel" :aria-labelledby="`list-tab-${activeListId}`">
       <div class="bar-message">
         <input
-          v-if="state.todos.length"
+          v-if="listTodos.length"
           type="button"
           class="btn btn-label btn-allFinish"
           :value="t('markAllDone')"
@@ -162,7 +169,7 @@ onMounted(() => {
         <li v-for="tip in tl('tips')" :key="tip">{{ tip }}</li>
       </ul>
 
-      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" />
+      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" :show-list="activeListId === ALL_LISTS" />
 
       <div class="bar-message bar-bottom">
         <div class="bar-message-text">

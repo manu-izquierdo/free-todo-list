@@ -15,6 +15,15 @@
     --logo-shade: var(--highlight);
     --swatch-bg: var(--bg);
 
+    // colores de las listas (los temas los ajustan a su paleta)
+    --list-none: var(--surface-2);
+    --list-red: #e5484d;
+    --list-orange: #f76b15;
+    --list-yellow: #ffc53d;
+    --list-green: #30a46c;
+    --list-blue: #0090ff;
+    --list-purple: #8e4ec6;
+
     // espaciado (no depende del tema)
     --padding: 20px 24px;
     --btn-padding: 12px 24px;

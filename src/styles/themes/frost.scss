@@ -52,6 +52,14 @@
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
     --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    // colores de las listas
+    --list-red: #ff3b30;
+    --list-orange: #ff9500;
+    --list-yellow: #ffcc00;
+    --list-green: #34c759;
+    --list-blue: #007aff;
+    --list-purple: #af52de;
 }
 
 // ---------- Reglas propias de Frost (claro y oscuro) ----------
@@ -66,6 +74,7 @@
     .theme-toggle,
     .theme-panel,
     .lang-panel,
+    .list-tab,
     .todo-list li {
         border-color: var(--edge);
     }

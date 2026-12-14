@@ -77,6 +77,14 @@ $latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U
     --font-body: "Pixelify Sans", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
     --font-title: "Press Start 2P", "Pixelify Sans", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
     --transition: 0.2s steps(3);
+
+    // colores de las listas
+    --list-red: #ff6b6b;
+    --list-orange: #ef7d57;
+    --list-yellow: #ffcd75;
+    --list-green: #a7f070;
+    --list-blue: #41a6f6;
+    --list-purple: #b55088;
 }
 
 // ---------- Reglas propias de Pixel ----------

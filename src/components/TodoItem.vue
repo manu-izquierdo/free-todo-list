@@ -1,9 +1,11 @@
 <script setup>
 import { useLang } from '../composables/useLang'
+import { listDisplayName } from '../composables/useTodos'
 import AppIcon from './AppIcon.vue'
 
 defineProps({
   todo: { type: Object, required: true },
+  list: { type: Object, default: null }, // lista de la tarea, solo en la vista "Todas"
   editing: { type: Boolean, default: false },
 })
 const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit', 'update-title', 'edit-done', 'edit-cancel'])
@@ -15,7 +17,13 @@ const vFocus = { mounted: (el) => el.focus() }
 <template>
   <li class="todo-item" :draggable="!editing">
     <div class="todo-content" :class="{ completed: todo.completed }" @dblclick="emit('edit')">
-      {{ todo.title }}
+      <span
+        v-if="list"
+        class="list-dot"
+        :data-color="list.color"
+        role="img"
+        :aria-label="listDisplayName(list, t)"
+        :title="listDisplayName(list, t)"></span>{{ todo.title }}
     </div>
     <div
       v-if="!todo.completed"

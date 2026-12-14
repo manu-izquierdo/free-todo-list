@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import TodoItem from './TodoItem.vue'
 import { useTodos } from '../composables/useTodos'
 
@@ -7,10 +7,13 @@ const props = defineProps({
   todos: { type: Array, required: true },
   // 1 = las tareas aparecen escalonadas (150 ms entre una y otra); 0 = aparece al instante
   delayFactor: { type: Number, default: 1 },
+  // en la vista "Todas", cada tarea muestra el punto de color de su lista
+  showList: { type: Boolean, default: false },
 })
 const emit = defineEmits(['update:delayFactor'])
 
 const store = useTodos()
+const listsById = computed(() => Object.fromEntries(store.state.lists.map((l) => [l.id, l])))
 const editedTodo = ref(null) // { id, title } con el título original para poder cancelar
 
 function startEdit(todo) {
@@ -82,6 +85,7 @@ function afterEnter(el) {
       v-for="(todo, index) in props.todos"
       :key="todo.id"
       :todo="todo"
+      :list="props.showList ? listsById[todo.listId] : null"
       :editing="editedTodo !== null && editedTodo.id === todo.id"
       :data-delay="index * 150 * delayFactor"
       @dragstart="dragstart($event, todo)"
