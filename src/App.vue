@@ -7,14 +7,14 @@ import AppNav from './components/AppNav.vue'
 import AppDialog from './components/AppDialog.vue'
 import ThemeSwitcher from './components/ThemeSwitcher.vue'
 import ListTabs from './components/ListTabs.vue'
-import { ALL_LISTS, inList, useTodos } from './composables/useTodos'
+import { ALL_LISTS, inList, sortByPriority, useTodos } from './composables/useTodos'
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
 import { useTheme } from './composables/useTheme'
 import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
-const { state, activeListId } = store
+const { state, activeListId, sortMode } = store
 const { t, tl } = useLang()
 const dialog = useDialog()
 useTheme() // aplica el tema guardado o el del sistema
@@ -31,6 +31,10 @@ const leftTodos = computed(() => activeTodos.value.filter((todo) => !todo.comple
 const completedTodos = computed(() => activeTodos.value.filter((todo) => todo.completed))
 
 const filteredTodos = computed(() => {
+  const todos = intentionTodos.value
+  return sortMode.value === 'priority' && intention.value !== 'removed' ? sortByPriority(todos) : todos
+})
+const intentionTodos = computed(() => {
   switch (intention.value) {
     case 'ongoing': return leftTodos.value
     case 'completed': return completedTodos.value
@@ -173,7 +177,10 @@ onMounted(() => {
         <li v-for="tip in tl('tips')" :key="tip">{{ tip }}</li>
       </ul>
 
-      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" :show-list="activeListId === ALL_LISTS && state.lists.length > 1" />
+      <TodoList
+        v-model:delay-factor="delayFactor"
+        :todos="filteredTodos"
+        :sortable="sortMode === 'manual'" :show-list="activeListId === ALL_LISTS && state.lists.length > 1" />
 
       <div class="bar-message bar-bottom">
         <div class="bar-message-text">
@@ -185,6 +192,8 @@ onMounted(() => {
 
     <QuickActions
       v-model:intention="intention"
+      :sort-mode="sortMode"
+      @update:sort-mode="store.setSortMode"
       :left-count="leftTodos.length"
       :completed-count="completedTodos.length"
       :active-count="activeTodos.length"

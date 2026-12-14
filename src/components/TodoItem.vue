@@ -8,6 +8,7 @@ defineProps({
   todo: { type: Object, required: true },
   list: { type: Object, default: null }, // lista de la tarea, solo en la vista "Todas"
   editing: { type: Boolean, default: false },
+  sortable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit', 'update-title', 'update-priority', 'edit-done', 'edit-cancel'])
 const { t } = useLang()
@@ -16,7 +17,7 @@ const vFocus = { mounted: (el) => el.focus() }
 </script>
 
 <template>
-  <li class="todo-item" :data-priority="todo.priority" :draggable="!editing">
+  <li class="todo-item" :data-priority="todo.priority" :draggable="sortable && !editing">
     <div class="todo-content" :class="{ completed: todo.completed }" @dblclick="emit('edit')">
       <span
         v-if="list"

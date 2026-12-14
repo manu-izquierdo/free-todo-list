@@ -10,8 +10,9 @@ defineProps({
   trashCount: { type: Number, required: true },
   folded: { type: Boolean, required: true },
   shortcutLabel: { type: String, required: true },
+  sortMode: { type: String, required: true },
 })
-const emit = defineEmits(['update:intention', 'toggle', 'complete-all', 'clear-completed', 'clear-all', 'export', 'import'])
+const emit = defineEmits(['update:intention', 'update:sortMode', 'toggle', 'complete-all', 'clear-completed', 'clear-all', 'export', 'import'])
 const { t } = useLang()
 
 const fileInput = ref(null)
@@ -63,6 +64,26 @@ function onFile(e) {
             :value="t('filterTrash')"
             :class="{ selected: intention === 'removed' }"
             @click="emit('update:intention', 'removed')">
+        </li>
+      </ul>
+      <ul v-if="activeCount > 1" class="todo-func-list sort" :aria-label="t('sortBy')">
+        <li>
+          <input
+            class="btn-small action-sort"
+            type="button"
+            :value="t('sortManual')"
+            :class="{ selected: sortMode === 'manual' }"
+            :aria-pressed="sortMode === 'manual'"
+            @click="emit('update:sortMode', 'manual')">
+        </li>
+        <li>
+          <input
+            class="btn-small action-sort"
+            type="button"
+            :value="t('sortPriority')"
+            :class="{ selected: sortMode === 'priority' }"
+            :aria-pressed="sortMode === 'priority'"
+            @click="emit('update:sortMode', 'priority')">
         </li>
       </ul>
       <ul class="todo-func-list batch">

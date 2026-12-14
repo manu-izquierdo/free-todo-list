@@ -1063,7 +1063,9 @@ span.shortcut-name{
 }
 
 .action-showAll:hover,
-.action-showAll.selected {
+.action-showAll.selected,
+.action-sort:hover,
+.action-sort.selected {
     background: var(--accent);
     color: var(--on-accent);
 }

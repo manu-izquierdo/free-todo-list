@@ -9,6 +9,8 @@ const props = defineProps({
   delayFactor: { type: Number, default: 1 },
   // en la vista "Todas", cada tarea muestra el punto de color de su lista
   showList: { type: Boolean, default: false },
+  // con el orden por prioridad no se puede arrastrar: el orden lo marca la prioridad
+  sortable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['update:delayFactor'])
 
@@ -85,6 +87,7 @@ function afterEnter(el) {
       v-for="(todo, index) in props.todos"
       :key="todo.id"
       :todo="todo"
+      :sortable="props.sortable"
       :list="props.showList ? listsById[todo.listId] : null"
       :editing="editedTodo !== null && editedTodo.id === todo.id"
       :data-delay="index * 150 * delayFactor"

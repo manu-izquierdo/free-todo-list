@@ -6,6 +6,7 @@ export const LEGACY_KEY = 'uiineed-todos' // formato del original (array de tare
 export const LEGACY_BACKUP_KEY = 'uiineed-todos-backup' // copia intacta del original tras migrar
 export const LEGACY_SLOGAN_KEY = 'uiineed-slogan'
 export const ACTIVE_LIST_KEY = 'active-list' // pestaña elegida (estado de la interfaz, no datos)
+export const SORT_KEY = 'sort' // 'manual' | 'priority' (estado de la interfaz)
 
 // Lista inicial. Se puede borrar como cualquier otra: siempre queda al menos una lista.
 export const DEFAULT_LIST_ID = 'personal'
@@ -194,6 +195,29 @@ export function listDisplayName(list, t) {
   return list.id === DEFAULT_LIST_ID && list.name === DEFAULT_LIST_NAME ? t('listPersonal') : list.name
 }
 
+// Orden de la vista: el manual (arrastrar) o por prioridad. Solo cambia cómo se muestra,
+// nunca el orden guardado.
+export const SORT_MODES = ['manual', 'priority']
+function loadSort() {
+  let saved
+  try {
+    saved = localStorage.getItem(SORT_KEY)
+  } catch {}
+  return SORT_MODES.includes(saved) ? saved : 'manual'
+}
+const sortMode = ref(loadSort())
+watch(sortMode, (mode) => {
+  try {
+    localStorage.setItem(SORT_KEY, mode)
+  } catch {}
+})
+
+const PRIORITY_RANK = { high: 0, med: 1, low: 2 }
+/** Alta → media → baja → sin prioridad; dentro de cada nivel, el orden manual (sort estable). */
+export function sortByPriority(todos) {
+  return [...todos].sort((a, b) => (PRIORITY_RANK[a.priority] ?? 3) - (PRIORITY_RANK[b.priority] ?? 3))
+}
+
 /** ¿La tarea pertenece a la lista indicada? ("all" incluye todas) */
 export function inList(todo, listId) {
   return listId === ALL_LISTS || todo.listId === listId
@@ -214,6 +238,11 @@ export function useTodos() {
   return {
     state,
     activeListId,
+    sortMode,
+
+    setSortMode(mode) {
+      if (SORT_MODES.includes(mode)) sortMode.value = mode
+    },
 
     setActiveList(id) {
       activeListId.value = id === ALL_LISTS || state.lists.some((l) => l.id === id) ? id : ALL_LISTS
