@@ -51,6 +51,8 @@ Basado en uiineed-todo-list de Ricocc (https://github.com/ricocc/uiineed-todo-li
 
 El diseño original es de Ricocc, que a su vez se inspiró en el sistema de diseño Noted de aakarshna en la comunidad de Figma.
 
+El tema Pixel usa las fuentes Press Start 2P (CodeMan38) y Pixelify Sans (Stefie Justprince), con licencia SIL Open Font License 1.1. Las licencias están en `public/fonts`.
+
 ### Autor
 
 Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
@@ -107,6 +109,8 @@ Then open the address shown in the terminal (usually http://localhost:5173). To 
 Based on uiineed-todo-list by Ricocc (https://github.com/ricocc/uiineed-todo-list), MIT license.
 
 The original design is by Ricocc, who in turn drew on the Noted design system by aakarshna in the Figma community.
+
+The Pixel theme uses the Press Start 2P (CodeMan38) and Pixelify Sans (Stefie Justprince) fonts, under the SIL Open Font License 1.1. The licenses are in `public/fonts`.
 
 ### Author
 
