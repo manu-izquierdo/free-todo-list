@@ -1,0 +1,59 @@
+// Minimal oscuro: mismas reglas que Minimal (minimal.scss y las de frost.scss) con estos tokens.
+[data-theme="minimal-dark"] {
+    color-scheme: dark;
+
+    --bg: #0e0e10;
+    --bg-pattern: none;
+    --bg-pattern-color: transparent;
+    --bg-pattern-opacity: 0;
+    --swatch-bg: #0e0e10;
+
+    --surface: #161618;
+    --surface-2: #1f1f22;
+    --ink: #ededef;
+    --ink-muted: #a1a1aa;
+    --ink-soft: #b4b4bb;
+    --line: #2a2a2e;
+    --edge: #2a2a2e;
+
+    --border-w: 1px;
+    --radius: 14px;
+    --radius-btn: 10px;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-reverse: var(--shadow);
+    --tab-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --blur: none;
+
+    --accent: #ededef;
+    --on-accent: #111113;
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.12);
+    --danger: #f87171;
+    --danger-ink: #f87171;
+    --warn: #fbbf24;
+    --highlight: #93c5fd;
+    --overlay: rgba(0, 0, 0, 0.55);
+    --tint-ink: #fff;
+
+    --prio-high: #f87171;
+    --prio-med: #fbbf24;
+    --prio-low: #4ade80;
+
+    --logo-face: #161618;
+    --logo-line: var(--ink);
+    --logo-shade: #3f3f46;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-title: var(--font-body);
+    --transition: 0.2s ease;
+
+    --list-red: #ef4444;
+    --list-orange: #f97316;
+    --list-yellow: #eab308;
+    --list-green: #22c55e;
+    --list-blue: #3b82f6;
+    --list-purple: #a855f7;
+    --list-base: #161618;
+    --list-tint: 22%;
+    --list-tint-active: 32%;
+}

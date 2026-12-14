@@ -81,6 +81,8 @@
   "languageChoose": "Choose a language",
   "theme": "Theme",
   "themeChoose": "Choose a theme",
+  "theme_minimal": "Minimal",
+  "theme_minimal-dark": "Minimal Dark",
   "theme_neobrutal": "Neobrutal",
   "theme_neobrutal-dark": "Neobrutal Dark",
   "theme_frost": "Frost",

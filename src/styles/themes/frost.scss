@@ -63,11 +63,12 @@
     --list-purple: #af52de;
 }
 
-// ---------- Reglas de cristal (Frost y Liquid Glass, claros y oscuros) ----------
-// Liquid Glass parte de estas mismas reglas y añade las suyas en liquid-glass.scss.
+// ---------- Reglas de los temas suaves (Frost, Liquid Glass y Minimal, claros y oscuros) ----------
+// Liquid Glass y Minimal parten de estas mismas reglas y añaden las suyas en sus archivos.
 
 [data-theme^="frost"],
-[data-theme^="liquid-glass"] {
+[data-theme^="liquid-glass"],
+[data-theme^="minimal"] {
     // Las tarjetas llevan un borde de luz en vez de la línea de separación
     .todo-list-box,
     .side-bar,

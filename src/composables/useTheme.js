@@ -3,6 +3,8 @@ import { ref, watch } from 'vue'
 // Para añadir un tema: crea styles/themes/<id>.scss con [data-theme="<id>"] { …tokens… }
 // y añádelo aquí. `dark` indica si es un tema oscuro (lo usa la detección del sistema).
 export const THEMES = [
+  { id: 'minimal', dark: false },
+  { id: 'minimal-dark', dark: true },
   { id: 'neobrutal', dark: false },
   { id: 'neobrutal-dark', dark: true },
   { id: 'frost', dark: false },
@@ -14,8 +16,8 @@ export const THEMES = [
 
 // Tema por defecto según prefers-color-scheme.
 // Mantener en sincronía con el script inline de index.html.
-export const DEFAULT_LIGHT = 'frost'
-export const DEFAULT_DARK = 'frost-dark'
+export const DEFAULT_LIGHT = 'minimal'
+export const DEFAULT_DARK = 'minimal-dark'
 
 const STORAGE_KEY = 'theme'
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')

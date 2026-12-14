@@ -1,0 +1,98 @@
+// Minimal: el tema por defecto. Blanco, sin fondo decorado, bordes finos, sombras apenas
+// visibles y negro como único acento. Usa las reglas de los temas suaves de frost.scss
+// ([data-theme^="minimal"]): casilla redonda, sin "salto" al pasar el ratón, filtros
+// tintados. Su pareja oscura está en minimal-dark.scss.
+
+[data-theme="minimal"] {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --bg-pattern: none;
+    --bg-pattern-color: transparent;
+    --bg-pattern-opacity: 0;
+    --swatch-bg: #ffffff;
+
+    --surface: #ffffff;
+    --surface-2: #f6f6f7;
+    --ink: #18181b;
+    --ink-muted: #5c5c66;
+    --ink-soft: #52525b;
+    --line: #e4e4e7;
+    --edge: #e4e4e7;
+
+    --border-w: 1px;
+    --radius: 14px;
+    --radius-btn: 10px;
+    --shadow: 0 1px 2px rgba(24, 24, 27, 0.05), 0 4px 16px rgba(24, 24, 27, 0.04);
+    --shadow-reverse: var(--shadow);
+    --tab-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+    --blur: none;
+
+    --accent: #18181b;
+    --on-accent: #ffffff;
+    --ok: #15803d;
+    --ok-soft: rgba(21, 128, 61, 0.1);
+    --danger: #c81e1e;
+    --danger-ink: #c81e1e;
+    --warn: #b45309;
+    --highlight: #1d4ed8;
+    --overlay: rgba(24, 24, 27, 0.3);
+    --tint-ink: #000;
+
+    --prio-high: #dc2626;
+    --prio-med: #d97706;
+    --prio-low: #16a34a;
+
+    --logo-face: #ffffff;
+    --logo-line: var(--ink);
+    --logo-shade: #d4d4d8;
+
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-title: var(--font-body);
+    --transition: 0.2s ease;
+
+    --list-red: #ef4444;
+    --list-orange: #f97316;
+    --list-yellow: #eab308;
+    --list-green: #22c55e;
+    --list-blue: #3b82f6;
+    --list-purple: #a855f7;
+    --list-base: #ffffff;
+    --list-tint: 16%;
+    --list-tint-active: 30%;
+}
+
+// ---------- Reglas propias de Minimal (claro y oscuro) ----------
+
+[data-theme^="minimal"] {
+    // Las tareas, planas: solo un borde fino que se marca al pasar el ratón
+    .todo-list li {
+        box-shadow: none;
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+            box-shadow: none;
+        }
+    }
+
+    .add-content:focus,
+    .slogan-input:focus,
+    .edit-todo:focus {
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    // Botón Añadir dentro del campo, con sus propias esquinas
+    .submit-btn {
+        top: 6px;
+        right: 6px;
+        height: 52px;
+        line-height: 52px;
+        border-radius: 8px;
+    }
+
+    // el panel lateral, en gris neutro: el acento negro no tiñe los filtros de color
+    .todo-func-list li input {
+        --btn-tint: var(--ink);
+    }
+}
