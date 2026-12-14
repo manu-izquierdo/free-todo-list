@@ -1,58 +1,14 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import AppIcon from './AppIcon.vue'
 import { useLang } from '../composables/useLang'
 import { useTheme } from '../composables/useTheme'
+import { usePopover } from '../composables/usePopover'
 
 const { t } = useLang()
 const { theme, themes, setTheme } = useTheme()
-
-const open = ref(false)
-const root = ref(null)
-const toggleBtn = ref(null)
-const options = ref([])
-
-async function openPanel() {
-  open.value = true
-  await nextTick()
-  // el foco va al tema activo, como en un grupo de radio
-  options.value[themes.findIndex((th) => th.id === theme.value)]?.focus()
-}
-
-function close({ focusToggle = false } = {}) {
-  open.value = false
-  if (focusToggle) toggleBtn.value?.focus()
-}
-
-function toggle() {
-  open.value ? close() : openPanel()
-}
-
-// Flechas / Inicio / Fin mueven el foco; Enter o espacio eligen (botón nativo); Esc cierra
-function onKeydown(e, index) {
-  const last = themes.length - 1
-  const next = { ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1, Home: 0, End: last }[e.key]
-  if (next === undefined) return
-  e.preventDefault()
-  options.value[(next + themes.length) % themes.length]?.focus()
-}
-
-function onEscape(e) {
-  if (e.key === 'Escape' && open.value) close({ focusToggle: true })
-}
-
-function onPointerDown(e) {
-  if (open.value && !root.value.contains(e.target)) close()
-}
-
-onMounted(() => {
-  document.addEventListener('pointerdown', onPointerDown)
-  document.addEventListener('keydown', onEscape)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('pointerdown', onPointerDown)
-  document.removeEventListener('keydown', onEscape)
-})
+const { open, root, toggleBtn, toggle, onOptionKeydown, setOption } = usePopover(
+  () => themes.findIndex((th) => th.id === theme.value),
+)
 </script>
 
 <template>
@@ -66,14 +22,14 @@ onBeforeUnmount(() => {
       <button
         v-for="(th, i) in themes"
         :key="th.id"
-        :ref="(el) => (options[i] = el)"
+        :ref="(el) => setOption(el, i)"
         type="button"
         role="radio"
         class="theme-option"
         :aria-checked="theme === th.id"
         :tabindex="theme === th.id ? 0 : -1"
         @click="setTheme(th.id)"
-        @keydown="onKeydown($event, i)">
+        @keydown="onOptionKeydown($event, i)">
         <span class="theme-swatch" :data-theme="th.id" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
