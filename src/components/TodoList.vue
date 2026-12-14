@@ -32,19 +32,25 @@ function cancelEdit(todo) {
   editedTodo.value = null
 }
 
-// Drag & drop (solo escritorio, como el original)
-let dragged = null
+// Drag & drop (solo escritorio, como el original). La tarea se coloca antes o después de la
+// que está bajo el puntero según en qué mitad esté: así no rebota cuando, tras moverse, el
+// puntero queda encima de otra tarea (lo que pasaba al reordenar en cada dragenter).
+const dragged = ref(null)
 function dragstart(e, todo) {
-  dragged = todo
+  dragged.value = todo
   e.dataTransfer.effectAllowed = 'move'
   e.dataTransfer.setData('text/plain', '') // Firefox no arranca el arrastre sin datos
 }
-function dragenter(e, todo) {
+function dragover(e, todo) {
+  if (!dragged.value) return
   e.preventDefault()
-  if (dragged && dragged !== todo) store.moveTodo(dragged, todo)
+  e.dataTransfer.dropEffect = 'move'
+  if (dragged.value === todo) return
+  const box = e.currentTarget.getBoundingClientRect()
+  store.placeTodo(dragged.value, todo, e.clientY > box.top + box.height / 2)
 }
 function dragend() {
-  dragged = null
+  dragged.value = null
 }
 
 // Animación de entrada escalonada (hooks JS del original)
@@ -91,8 +97,10 @@ function afterEnter(el) {
       :list="props.showList && todo.listId !== DEFAULT_LIST_ID ? listsById[todo.listId] : null"
       :editing="editedTodo !== null && editedTodo.id === todo.id"
       :data-delay="index * 150 * delayFactor"
+      :class="{ dragging: dragged === todo }"
       @dragstart="dragstart($event, todo)"
-      @dragenter="dragenter($event, todo)"
+      @dragenter.prevent
+      @dragover="dragover($event, todo)"
       @dragend="dragend"
       @complete="store.markAsCompleted(todo)"
       @uncomplete="store.markAsUncompleted(todo)"

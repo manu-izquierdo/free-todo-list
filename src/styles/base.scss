@@ -294,6 +294,11 @@ h1 {
     margin-bottom: 0;
 }
 
+// Tarea que se está arrastrando: se queda como hueco tenue donde caerá
+.todo-list li.dragging {
+    opacity: 0.35;
+}
+
 .todo-list li:hover {
     box-shadow: none;
 }

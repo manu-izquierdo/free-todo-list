@@ -319,13 +319,17 @@ export function useTodos() {
       todo.priority = PRIORITIES.includes(priority) ? priority : null
     },
 
-    // Drag & drop: coloca "source" en la posición que ocupa "target"
-    moveTodo(source, target) {
-      const from = state.todos.indexOf(source)
-      const to = state.todos.indexOf(target)
-      if (from === -1 || to === -1 || from === to) return
-      state.todos.splice(from, 1)
-      state.todos.splice(to, 0, source)
+    // Drag & drop: coloca "source" justo antes o después de "target". Si ya está ahí no
+    // toca nada, para no provocar renders (ni saltos) mientras se arrastra.
+    placeTodo(source, target, after) {
+      if (source === target) return
+      const rest = state.todos.filter((t) => t !== source)
+      const at = rest.indexOf(target)
+      if (at === -1 || !state.todos.includes(source)) return
+      const to = after ? at + 1 : at
+      if (state.todos.indexOf(source) === to) return
+      rest.splice(to, 0, source)
+      state.todos.splice(0, state.todos.length, ...rest)
     },
 
     // ---- Listas ----
