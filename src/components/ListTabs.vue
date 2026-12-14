@@ -1,9 +1,20 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import AppIcon from './AppIcon.vue'
 import { useLang } from '../composables/useLang'
-import { ALL_LISTS, listDisplayName, useTodos } from '../composables/useTodos'
+import { useDialog } from '../composables/useDialog'
+import { usePopover } from '../composables/usePopover'
+import {
+  ALL_LISTS,
+  DEFAULT_LIST_ID,
+  LIST_COLORS,
+  LIST_NAME_MAX,
+  listDisplayName,
+  useTodos,
+} from '../composables/useTodos'
 
 const { t } = useLang()
+const dialog = useDialog()
 const store = useTodos()
 const { state, activeListId } = store
 
@@ -21,8 +32,14 @@ const tabs = computed(() => {
     ...state.lists.map((l) => ({ id: l.id, name: listDisplayName(l, t), color: l.color, count: pending[l.id] ?? 0 })),
   ]
 })
+const activeList = computed(() => state.lists.find((l) => l.id === activeListId.value) ?? null)
 
 const tabEls = ref([])
+
+async function focusTab(id) {
+  await nextTick()
+  tabEls.value[tabs.value.findIndex((tab) => tab.id === id)]?.focus()
+}
 
 // La pestaña activa siempre a la vista (en móvil la fila se desplaza en horizontal)
 function revealActive(behavior = 'smooth') {
@@ -33,39 +50,195 @@ onMounted(() => revealActive('instant'))
 watch(activeListId, () => nextTick(() => revealActive()))
 
 // Patrón de pestañas WAI-ARIA: flechas / Inicio / Fin mueven y activan
-async function onKeydown(e, index) {
+function onTabKeydown(e, index) {
+  if (e.key === 'F2' && tabs.value[index].id !== ALL_LISTS) {
+    e.preventDefault()
+    return startRename(tabs.value[index].id)
+  }
   const last = tabs.value.length - 1
   const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: last }[e.key]
   if (next === undefined) return
   e.preventDefault()
-  const i = (next + tabs.value.length) % tabs.value.length
-  store.setActiveList(tabs.value[i].id)
-  await nextTick()
-  tabEls.value[i]?.focus()
+  const id = tabs.value[(next + tabs.value.length) % tabs.value.length].id
+  store.setActiveList(id)
+  focusTab(id)
+}
+
+// ---- Crear ----
+const creating = ref(false)
+const newName = ref('')
+const vFocus = { mounted: (el) => el.focus() }
+
+function startCreate() {
+  newName.value = ''
+  creating.value = true
+}
+function commitCreate() {
+  if (!creating.value) return
+  creating.value = false
+  if (!newName.value.trim()) return
+  const id = store.addList(newName.value)
+  store.setActiveList(id)
+  focusTab(id)
+}
+function cancelCreate() {
+  creating.value = false
+}
+
+// ---- Renombrar (doble clic, F2 o desde el menú) ----
+const renamingId = ref(null)
+const renameDraft = ref('')
+
+function startRename(id) {
+  const list = state.lists.find((l) => l.id === id)
+  if (!list) return
+  closeMenu()
+  store.setActiveList(id)
+  renameDraft.value = listDisplayName(list, t)
+  renamingId.value = id
+}
+function commitRename() {
+  const id = renamingId.value
+  if (id === null) return
+  renamingId.value = null
+  store.renameList(id, renameDraft.value)
+  focusTab(id)
+}
+function cancelRename() {
+  const id = renamingId.value
+  renamingId.value = null
+  focusTab(id)
+}
+
+// ---- Menú de la lista activa: color y borrar ----
+const {
+  open: menuOpen,
+  root: menuRoot,
+  toggleBtn: menuBtn,
+  toggle: toggleMenu,
+  close: closeMenu,
+  onOptionKeydown,
+  setOption,
+} = usePopover(() => Math.max(0, LIST_COLORS.indexOf(activeList.value?.color)))
+
+async function deleteActive() {
+  const list = activeList.value
+  if (!list || list.id === DEFAULT_LIST_ID) return
+  closeMenu()
+  const n = state.todos.filter((todo) => todo.listId === list.id).length
+  const name = listDisplayName(list, t)
+  if (await dialog.confirm(t('confirmDeleteList', { name, n }, n))) {
+    store.deleteList(list.id)
+    focusTab(ALL_LISTS)
+  } else {
+    menuBtn.value?.focus()
+  }
 }
 </script>
 
 <template>
-  <div class="list-tabs" role="tablist" :aria-label="t('lists')">
-    <button
-      v-for="(tab, i) in tabs"
-      :id="`list-tab-${tab.id}`"
-      :key="tab.id"
-      :ref="(el) => (tabEls[i] = el)"
-      type="button"
-      role="tab"
-      class="list-tab"
-      aria-controls="todo-panel"
-      :aria-selected="activeListId === tab.id"
-      :tabindex="activeListId === tab.id ? 0 : -1"
-      @click="store.setActiveList(tab.id)"
-      @keydown="onKeydown($event, i)">
-      <span v-if="tab.color !== undefined" class="list-dot" :data-color="tab.color" aria-hidden="true"></span>
-      <span class="list-tab-name">{{ tab.name }}</span>
-      <template v-if="tab.count">
-        <span class="list-tab-count" aria-hidden="true">{{ tab.count }}</span>
-        <span class="sr-only">, {{ t('remaining', tab.count) }}</span>
+  <div class="list-bar">
+    <!-- contenedor que se desplaza en horizontal: las pestañas y el botón de crear -->
+    <div class="list-tabs">
+      <div class="list-tablist" role="tablist" :aria-label="t('lists')">
+      <template v-for="(tab, i) in tabs" :key="tab.id">
+        <input
+          v-if="renamingId === tab.id"
+          v-model="renameDraft"
+          v-focus
+          class="list-tab list-tab-input"
+          :maxlength="LIST_NAME_MAX"
+          :aria-label="t('listRename')"
+          @keydown.enter.prevent="commitRename"
+          @keydown.esc.prevent="cancelRename"
+          @blur="commitRename">
+        <button
+          v-else
+          :id="`list-tab-${tab.id}`"
+          :ref="(el) => (tabEls[i] = el)"
+          type="button"
+          role="tab"
+          class="list-tab"
+          aria-controls="todo-panel"
+          :aria-selected="activeListId === tab.id"
+          :tabindex="activeListId === tab.id ? 0 : -1"
+          @click="store.setActiveList(tab.id)"
+          @dblclick="tab.id !== ALL_LISTS && startRename(tab.id)"
+          @keydown="onTabKeydown($event, i)">
+          <span v-if="tab.color !== undefined" class="list-dot" :data-color="tab.color" aria-hidden="true"></span>
+          <span class="list-tab-name">{{ tab.name }}</span>
+          <template v-if="tab.count">
+            <span class="list-tab-count" aria-hidden="true">{{ tab.count }}</span>
+            <span class="sr-only">, {{ t('remaining', tab.count) }}</span>
+          </template>
+        </button>
       </template>
-    </button>
+      </div>
+
+      <input
+        v-if="creating"
+        v-model="newName"
+        v-focus
+        class="list-tab list-tab-input"
+        :maxlength="LIST_NAME_MAX"
+        :placeholder="t('listNamePlaceholder')"
+        :aria-label="t('listNew')"
+        @keydown.enter.prevent="commitCreate"
+        @keydown.esc.prevent="cancelCreate"
+        @blur="commitCreate">
+      <button
+        v-else
+        type="button"
+        class="list-tab list-icon-btn"
+        :aria-label="t('listNew')"
+        :title="t('listNew')"
+        @click="startCreate">
+        <AppIcon name="plus" />
+      </button>
+    </div>
+
+    <div v-if="activeList" ref="menuRoot" class="list-menu-wrap">
+      <button
+        ref="menuBtn"
+        type="button"
+        class="list-tab list-icon-btn"
+        :aria-label="`${t('listOptions')}: ${listDisplayName(activeList, t)}`"
+        :title="t('listOptions')"
+        aria-haspopup="true"
+        aria-controls="list-menu"
+        :aria-expanded="menuOpen"
+        @click="toggleMenu">
+        <AppIcon name="more" />
+      </button>
+      <div v-if="menuOpen" id="list-menu" class="list-menu animated popIn">
+        <button type="button" class="list-menu-item" @click="startRename(activeList.id)">
+          {{ t('listRename') }}
+        </button>
+        <div class="list-colors" role="radiogroup" :aria-label="t('listColor')">
+          <button
+            v-for="(c, i) in LIST_COLORS"
+            :key="c"
+            :ref="(el) => setOption(el, i)"
+            type="button"
+            role="radio"
+            class="list-color"
+            :aria-checked="activeList.color === c"
+            :aria-label="t(`color_${c}`)"
+            :title="t(`color_${c}`)"
+            :tabindex="(activeList.color ?? LIST_COLORS[0]) === c ? 0 : -1"
+            @click="store.setListColor(activeList.id, c)"
+            @keydown="onOptionKeydown($event, i)">
+            <span class="list-dot" :data-color="c" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button
+          v-if="activeList.id !== DEFAULT_LIST_ID"
+          type="button"
+          class="list-menu-item list-menu-danger"
+          @click="deleteActive">
+          {{ t('listDelete') }}
+        </button>
+      </div>
+    </div>
   </div>
 </template>

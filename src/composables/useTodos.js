@@ -12,6 +12,7 @@ const DEFAULT_LIST_NAME = 'Personal'
 export const ALL_LISTS = 'all' // pestaña "Todas"
 // Nombres de color: cada tema define el tono exacto con --list-<color>
 export const LIST_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple']
+export const LIST_NAME_MAX = 40
 const PRIORITIES = ['low', 'med', 'high']
 const DUE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -251,6 +252,38 @@ export function useTodos() {
       if (from === -1 || to === -1 || from === to) return
       state.todos.splice(from, 1)
       state.todos.splice(to, 0, source)
+    },
+
+    // ---- Listas ----
+
+    /** Crea una lista con el primer color libre y devuelve su id. */
+    addList(name) {
+      const used = new Set(state.lists.map((l) => l.color))
+      const color = LIST_COLORS.find((c) => !used.has(c)) ?? LIST_COLORS[state.lists.length % LIST_COLORS.length]
+      const list = { id: uid(), name: name.trim().slice(0, LIST_NAME_MAX), color, createdAt: Date.now() }
+      state.lists.push(list)
+      return list.id
+    },
+
+    renameList(id, name) {
+      const list = state.lists.find((l) => l.id === id)
+      const clean = name.trim().slice(0, LIST_NAME_MAX)
+      if (list && clean) list.name = clean
+    },
+
+    setListColor(id, color) {
+      const list = state.lists.find((l) => l.id === id)
+      if (list) list.color = LIST_COLORS.includes(color) ? color : null
+    },
+
+    /** Borra la lista; sus tareas (también las de la papelera) pasan a Personal. Nunca se pierden. */
+    deleteList(id) {
+      if (id === DEFAULT_LIST_ID) return
+      state.todos.forEach((t) => {
+        if (t.listId === id) t.listId = DEFAULT_LIST_ID
+      })
+      state.lists = state.lists.filter((l) => l.id !== id)
+      if (activeListId.value === id) activeListId.value = ALL_LISTS
     },
 
     setSlogan(slogan) {
