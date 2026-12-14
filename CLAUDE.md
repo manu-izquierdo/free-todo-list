@@ -21,7 +21,7 @@ Todo Temas: a no-login todo app that keeps its data in `localStorage`, built wit
 - **Dialogs**: call `useDialog().alert()` / `.confirm()`, which return Promises; never use `window.alert`/`confirm`.
 - **Language** (temporary until phase 5): `src/composables/useLang.js` with `src/i18n/en.json` and `zh.json`, key `localStorage['lang']` (falls back to the old `uiineed-todos-lang`). No page redirects. Every UI string goes through `t()`.
 - **Styles**: `src/styles/base.scss` (layout and components), `src/styles/themes/neobrutal.scss` (CSS custom properties), `_mixins.scss` (`respond-to` breakpoints). Global `* { transition: all .35s }` comes from the original.
-- **Assets**: images/icons imported from `src/assets`; `public/` only holds files served as-is (`icons/favicon.png`, README screenshots in `public/img/ricocc`).
+- **Assets**: images/icons imported from `src/assets`; `public/` only holds files served as-is (`icons/favicon.png`, README screenshots in `public/img/screenshots`).
 
 ## Git y commits
 - Sigue las fases de SPEC.md. Trabaja en una fase cada vez y no empieces la siguiente sin que te lo pida.

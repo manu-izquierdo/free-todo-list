@@ -4,7 +4,7 @@
 
 ## Español
 
-<img src="public/img/ricocc/preview-uiineed-todo-list-en.jpg" alt="Captura de Todo Temas" width="640" style="border-radius:12px;margin:12px;">
+<img src="public/img/screenshots/preview-uiineed-todo-list-en.jpg" alt="Captura de Todo Temas" width="640" style="border-radius:12px;margin:12px;">
 
 ### Qué es
 
@@ -49,7 +49,11 @@ Después abre la dirección que aparece en la terminal (normalmente http://local
 
 Basado en uiineed-todo-list de Ricocc (https://github.com/ricocc/uiineed-todo-list), licencia MIT.
 
-El diseño original es de [Ricocc](https://blog.ricocc.com/) ([X](https://x.com/ricouii)), que a su vez se inspiró en el sistema de diseño Noted de aakarshna en la comunidad de Figma.
+El diseño original es de Ricocc, que a su vez se inspiró en el sistema de diseño Noted de aakarshna en la comunidad de Figma.
+
+### Autor
+
+Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
 
 ---
 
@@ -57,7 +61,7 @@ El diseño original es de [Ricocc](https://blog.ricocc.com/) ([X](https://x.com/
 
 ## English
 
-<img src="public/img/ricocc/preview-uiineed-todo-list-en-2.jpg" alt="Todo Temas screenshot" width="640" style="border-radius:12px;margin:12px;">
+<img src="public/img/screenshots/preview-uiineed-todo-list-en-2.jpg" alt="Todo Temas screenshot" width="640" style="border-radius:12px;margin:12px;">
 
 ### What it is
 
@@ -102,7 +106,11 @@ Then open the address shown in the terminal (usually http://localhost:5173). To 
 
 Based on uiineed-todo-list by Ricocc (https://github.com/ricocc/uiineed-todo-list), MIT license.
 
-The original design is by [Ricocc](https://blog.ricocc.com/) ([X](https://x.com/ricouii)), who in turn drew on the Noted design system by aakarshna in the Figma community.
+The original design is by Ricocc, who in turn drew on the Noted design system by aakarshna in the Figma community.
+
+### Author
+
+Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
 
 ---
 
