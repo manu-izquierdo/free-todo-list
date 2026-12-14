@@ -1,31 +1,107 @@
-# Todo Temas
+<div align="center">
 
-**[Abrir la app](https://manu-izquierdo.github.io/todo-temas/)** · [English below](#english)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img src="docs/logo.svg" alt="TODO" width="260">
+</picture>
+
+### Tu lista de tareas, con el estilo que quieras
+
+Sin registro, sin servidor y sin anuncios. Todo se queda en tu navegador.
+
+[![Abrir la app](https://img.shields.io/badge/Abrir_la_app-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://manu-izquierdo.github.io/todo-temas/)
+
+![Vue 3](https://img.shields.io/badge/Vue_3-42b883?style=flat-square&logo=vuedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-cc6699?style=flat-square&logo=sass&logoColor=white) ![Lighthouse](https://img.shields.io/badge/Lighthouse-99_%7C_100_%7C_100_%7C_100-0cce6b?style=flat-square&logo=lighthouse&logoColor=white) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-71717a?style=flat-square)
+
+[Español](#español) · [English](#english)
+
+<br>
+
+<img src="docs/screenshots/hero.jpg" alt="Todo Temas en un portátil con el tema Minimal y en un móvil con Liquid Glass" width="100%">
+
+</div>
+
+<br>
 
 ## Español
 
-<img src="docs/screenshots/minimal.jpg" alt="Todo Temas con el tema Minimal: tareas con prioridad y listas Compra y Uni" width="720">
+### ✨ Qué tiene
 
-### Qué es
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Una lista de tareas sencilla, sin registro ni login, que guarda los datos en tu navegador (`localStorage`). Es una versión ampliada de [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) con temas que cambian todo el estilo, varios idiomas, listas y prioridad.
+**🎨 9 temas que cambian todo**<br>
+Minimal, Neobrutal, Frost y Liquid Glass, en claro y oscuro, más Pixel. Sin elegir ninguno, sigue el modo del sistema.
 
-### Funciones
+</td>
+<td width="50%" valign="top">
 
-- **Temas:** Minimal (blanco y sencillo, el predeterminado), Neobrutal (el estilo original), Frost (cristal esmerilado de iOS) y Liquid Glass (el cristal de iOS 26, que refracta el fondo en Chrome y Edge), todos en claro y oscuro, más Pixel (retro de 8 bits). Sin elegir tema, sigue el modo claro u oscuro del sistema. El selector está abajo a la izquierda.
-- **5 idiomas:** español, inglés, chino, alemán y francés, detectados según tu navegador.
-- **Listas opcionales:** si las creas, aparecen pestañas para separar tareas (Compra, Uni, Casa…), cada una teñida de su color. Sin listas, todo está junto.
-- **Prioridad** baja, media o alta, con el botón de barras o escribiendo `!alta`, `!media` o `!baja` al añadir. Orden manual (arrastrando, en escritorio) o por prioridad.
-- Completar, editar con doble clic, papelera con restaurar y filtros (todas, en curso, completadas, papelera).
-- Panel de atajos: completar todas, limpiar completadas, borrar todas, exportar e importar en JSON.
-- Accesible con teclado y lector de pantalla, contraste AA en todos los temas y respeta "reducir movimiento".
-- Sin servidor ni cuentas: todo se queda en tu navegador.
+**🗂️ Listas con color**<br>
+Opcionales. Si creas alguna (Compra, Uni, Casa…) aparecen pestañas teñidas de su color.
 
-<img src="docs/screenshots/themes.jpg" alt="Los nueve temas: Minimal, Neobrutal, Frost y Liquid Glass en claro y oscuro, y Pixel" width="720">
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-<img src="docs/screenshots/mobile.jpg" alt="La app en el móvil con Minimal, Minimal oscuro y Liquid Glass" width="540">
+**🔺 Prioridad en un toque**<br>
+Baja, media o alta con el botón de barras, o escribiendo <code>!alta</code> al añadir. Ordena a mano o por prioridad.
 
-### Ejecutar en local
+</td>
+<td valign="top">
+
+**🌍 5 idiomas**<br>
+Español, inglés, chino, alemán y francés, detectados según tu navegador.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🔒 Privada de verdad**<br>
+Sin cuentas ni servidor: tus tareas solo viven en tu navegador. Exporta e importa en JSON cuando quieras.
+
+</td>
+<td valign="top">
+
+**♿ Accesible**<br>
+Funciona con teclado y lector de pantalla, contraste AA en todos los temas y respeta "reducir movimiento".
+
+</td>
+</tr>
+</table>
+
+También: arrastrar para reordenar, editar con doble clic, papelera con restaurar, filtros y un panel de atajos para completar o limpiar todo de golpe.
+
+### 🎨 Un clic, otro estilo
+
+<div align="center">
+<img src="docs/screenshots/themes.gif" alt="Animación: la misma lista pasando por los nueve temas" width="720">
+</div>
+
+<details>
+<summary><b>Ver los nueve temas a la vez</b></summary>
+<br>
+<img src="docs/screenshots/themes.jpg" alt="Los nueve temas: Minimal, Neobrutal, Frost y Liquid Glass en claro y oscuro, y Pixel" width="100%">
+
+| Tema | Estilo |
+|---|---|
+| **Minimal** | Blanco y limpio. El predeterminado, con su pareja oscura. |
+| **Neobrutal** | El estilo original: bordes gruesos y sombras duras. |
+| **Frost** | Cristal esmerilado, como iOS. |
+| **Liquid Glass** | El cristal de iOS 26: refracta el fondo en Chrome y Edge. |
+| **Pixel** | Retro de 8 bits, con fuentes pixeladas. |
+
+</details>
+
+### 📱 También en el móvil
+
+<div align="center">
+<img src="docs/screenshots/mobile.jpg" alt="La app en cuatro móviles: Minimal, Minimal oscuro, Liquid Glass y Pixel" width="100%">
+</div>
+
+### 🚀 Ejecutar en local
 
 Necesitas [Node.js](https://nodejs.org/) 20 o superior.
 
@@ -33,22 +109,22 @@ Necesitas [Node.js](https://nodejs.org/) 20 o superior.
 git clone https://github.com/manu-izquierdo/todo-temas.git
 cd todo-temas
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-Después abre la dirección que aparece en la terminal (normalmente http://localhost:5173). Para generar la versión de producción usa `npm run build`; el resultado queda en `dist/`. Cada push a `main` se publica solo en GitHub Pages.
+`npm run build` genera la versión de producción en `dist/`. Cada push a `main` se publica solo en GitHub Pages.
 
-### Créditos
+### 🙌 Créditos
 
-Basado en uiineed-todo-list de Ricocc (https://github.com/ricocc/uiineed-todo-list), licencia MIT.
-
-El diseño original es de Ricocc, que a su vez se inspiró en el sistema de diseño Noted de aakarshna en la comunidad de Figma.
+Basado en [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) de **Ricocc** (licencia MIT). El diseño original es suyo y a su vez se inspiró en el sistema de diseño Noted de aakarshna en la comunidad de Figma.
 
 El tema Pixel usa las fuentes Press Start 2P (CodeMan38) y Pixelify Sans (Stefie Justprince), con licencia SIL Open Font License 1.1. Las licencias están en `public/fonts`.
 
-### Autor
+### 👤 Autor
 
-Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
+**Manu Izquierdo** · [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
+
+<br>
 
 ---
 
@@ -56,24 +132,56 @@ Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https:
 
 ## English
 
-**[Open the app](https://manu-izquierdo.github.io/todo-temas/)**
+### ✨ Features
 
-### What it is
+<table>
+<tr>
+<td width="50%" valign="top">
 
-A simple to-do list with no sign-up or login that keeps your data in your browser (`localStorage`). It is an extended version of [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) with themes that change the whole look, several languages, lists and priority.
+**🎨 9 themes that change everything**<br>
+Minimal, Neobrutal, Frost and Liquid Glass, light and dark, plus Pixel. Until you pick one, it follows your system.
 
-### Features
+</td>
+<td width="50%" valign="top">
 
-- **Themes:** Minimal (plain white, the default), Neobrutal (the original style), Frost (iOS frosted glass) and Liquid Glass (iOS 26 glass, which refracts the background in Chrome and Edge), each in light and dark, plus Pixel (8-bit retro). Until you pick one, it follows the system's light or dark mode. The switcher is in the bottom-left corner.
-- **5 languages:** Spanish, English, Chinese, German and French, detected from your browser.
-- **Optional lists:** if you create them, tabs appear to group tasks (Shopping, Uni, Home…), each tinted with its color. Without lists, everything stays together.
-- **Priority** low, medium or high, with the bars button or by typing `!high`, `!medium` or `!low` when adding. Manual order (drag and drop, on desktop) or by priority.
-- Complete, double-click to edit, trash with restore and filters (all, in progress, completed, trash).
-- Shortcuts panel: complete all, clear completed, clear all, export and import as JSON.
-- Works with keyboard and screen readers, AA contrast in every theme, and honors reduced motion.
-- No server, no accounts: everything stays in your browser.
+**🗂️ Colored lists**<br>
+Optional. Create one (Shopping, Uni, Home…) and tabs appear, tinted with its color.
 
-### Run locally
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🔺 One-tap priority**<br>
+Low, medium or high with the bars button, or type <code>!high</code> when adding. Sort by hand or by priority.
+
+</td>
+<td valign="top">
+
+**🌍 5 languages**<br>
+Spanish, English, Chinese, German and French, detected from your browser.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🔒 Truly private**<br>
+No accounts, no server: your tasks only live in your browser. Export and import as JSON anytime.
+
+</td>
+<td valign="top">
+
+**♿ Accessible**<br>
+Works with keyboard and screen readers, AA contrast in every theme, and honors reduced motion.
+
+</td>
+</tr>
+</table>
+
+Also: drag to reorder, double-click to edit, trash with restore, filters and a shortcuts panel to complete or clear everything at once.
+
+### 🚀 Run locally
 
 You need [Node.js](https://nodejs.org/) 20 or later.
 
@@ -81,25 +189,25 @@ You need [Node.js](https://nodejs.org/) 20 or later.
 git clone https://github.com/manu-izquierdo/todo-temas.git
 cd todo-temas
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-Then open the address shown in the terminal (usually http://localhost:5173). To build for production run `npm run build`; the output goes to `dist/`. Every push to `main` is published to GitHub Pages automatically.
+`npm run build` outputs the production build to `dist/`. Every push to `main` is published to GitHub Pages automatically.
 
-### Credits
+### 🙌 Credits
 
-Based on uiineed-todo-list by Ricocc (https://github.com/ricocc/uiineed-todo-list), MIT license.
-
-The original design is by Ricocc, who in turn drew on the Noted design system by aakarshna in the Figma community.
+Based on [uiineed-todo-list](https://github.com/ricocc/uiineed-todo-list) by **Ricocc** (MIT license). The original design is theirs, drawing on the Noted design system by aakarshna in the Figma community.
 
 The Pixel theme uses the Press Start 2P (CodeMan38) and Pixelify Sans (Stefie Justprince) fonts, under the SIL Open Font License 1.1. The licenses are in `public/fonts`.
 
-### Author
+### 👤 Author
 
-Manu Izquierdo: [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
+**Manu Izquierdo** · [GitHub](https://github.com/manu-izquierdo) · [LinkedIn](https://www.linkedin.com/in/manuizquierdo/) · [manuizq.contact@gmail.com](mailto:manuizq.contact@gmail.com)
 
 ---
 
-## License / Licencia
+<div align="center">
 
-MIT. See / Ver [LICENSE](./LICENSE).
+MIT · See / Ver [LICENSE](./LICENSE)
+
+</div>
