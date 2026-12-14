@@ -1,5 +1,5 @@
 {
-  "pageTitle": "Todo List Online 极简设计的网页版 Todo 清单 - 无需登陆 - By Ricocc",
+  "pageTitle": "Todo List Online 极简设计的网页版 Todo 清单 - 无需登陆",
   "placeholder": "新增待办事项...",
   "emptyInput": "💡请输入内容！",
   "add": "提交",
@@ -31,9 +31,7 @@
   "exportData": "导出数据",
   "importData": "导入(txt/json)",
   "about": "作者",
-  "authorName": "Rico的设计漫想",
-  "authorDesc": "写代码和开源的设计师",
-  "authorBlog": "⭐ 个人网站↗",
+  "basedOn": "基于 Ricocc 的 uiineed-todo-list ↗",
   "confirmMarkAll": "确认一键勾选完成全部待办事项？",
   "confirmClearCompleted": "确认清除全部已完成的代办事项?",
   "confirmClearAll": "确认清除全部待办事项?",
