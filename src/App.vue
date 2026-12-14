@@ -1,3 +1,190 @@
+<script setup>
+import { computed, nextTick, onMounted, ref } from 'vue'
+import TodoInput from './components/TodoInput.vue'
+import TodoList from './components/TodoList.vue'
+import QuickActions from './components/QuickActions.vue'
+import AppNav from './components/AppNav.vue'
+import AppDialog from './components/AppDialog.vue'
+import { useTodos } from './composables/useTodos'
+import { useLang } from './composables/useLang'
+import { useDialog } from './composables/useDialog'
+import iconSubmit from './assets/icons/submit.svg'
+
+const store = useTodos()
+const { state } = store
+const { t } = useLang()
+const dialog = useDialog()
+
+// ---- Tareas y filtros ----
+const intention = ref('all') // all | ongoing | completed | removed
+const delayFactor = ref(1)
+
+const activeTodos = computed(() => state.todos.filter((todo) => !todo.removed))
+const recycleBin = computed(() => state.todos.filter((todo) => todo.removed))
+const leftTodos = computed(() => activeTodos.value.filter((todo) => !todo.completed))
+const completedTodos = computed(() => activeTodos.value.filter((todo) => todo.completed))
+
+const filteredTodos = computed(() => {
+  switch (intention.value) {
+    case 'ongoing': return leftTodos.value
+    case 'completed': return completedTodos.value
+    case 'removed': return recycleBin.value
+    default: return activeTodos.value
+  }
+})
+const showEmptyTips = computed(
+  () => !activeTodos.value.length && filteredTodos.value.length === 0 && intention.value !== 'removed',
+)
+
+function addTodo(title) {
+  store.addTodo(title)
+  delayFactor.value = 0 // la nueva tarea aparece sin esperar
+}
+
+async function markAllAsCompleted() {
+  if (await dialog.confirm(t('confirmMarkAll'))) store.markAllAsCompleted()
+}
+async function clearCompleted() {
+  if (await dialog.confirm(t('confirmClearCompleted'))) store.clearCompleted()
+}
+async function clearAll() {
+  if (await dialog.confirm(t('confirmClearAll'))) store.clearAll()
+}
+
+// ---- Eslogan (doble clic para editar) ----
+const slogan = computed(() => state.slogan || t('defaultSlogan'))
+const isEditingSlogan = ref(false)
+const sloganDraft = ref('')
+const sloganInput = ref(null)
+
+async function editSlogan() {
+  sloganDraft.value = slogan.value
+  isEditingSlogan.value = true
+  await nextTick()
+  sloganInput.value.focus()
+}
+function saveSlogan() {
+  store.setSlogan(sloganDraft.value)
+  isEditingSlogan.value = false
+}
+function cancelSlogan() {
+  isEditingSlogan.value = false
+}
+
+// ---- Panel de acciones rápidas ----
+const folded = ref(false)
+const shortcutKey = ref('shortcutOpen')
+
+function toggleShortcut() {
+  folded.value = !folded.value
+  shortcutKey.value = folded.value ? 'shortcutClose' : 'shortcutOpen'
+}
+
+// ---- Exportar / importar ----
+function exportData() {
+  const text = JSON.stringify(store.exportData(), null, 2)
+  const date = new Date().toISOString().replace(/-|:|\.\d+/g, '')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+  a.download = `todos-${date.slice(0, 8)}-${date.slice(9, 15)}.json`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+async function importData(file) {
+  if (!file) return dialog.alert(t('importNoFile'), t('errorTitle'))
+  let content
+  try {
+    content = await file.text()
+  } catch (e) {
+    return dialog.alert(t('importReadError', { msg: e.name || e.message }), t('errorTitle'))
+  }
+  try {
+    store.importData(JSON.parse(content.trim()))
+  } catch (e) {
+    return dialog.alert(t('importParseError', { msg: e.message }), t('errorTitle'))
+  }
+  dialog.alert(t('importOk'))
+}
+
+// ---- Móvil: el panel empieza plegado ----
+onMounted(() => {
+  if (document.documentElement.clientWidth < 768) {
+    folded.value = true
+    shortcutKey.value = 'shortcutFilter'
+  }
+})
+</script>
+
 <template>
-  <p>Todo Temas: migrating to Vue 3 + Vite…</p>
+  <div class="container header">
+    <TodoInput @add="addTodo" />
+  </div>
+
+  <div class="container main">
+    <div class="todo-list-box">
+      <div class="bar-message">
+        <input
+          v-if="state.todos.length"
+          type="button"
+          class="btn btn-label btn-allFinish"
+          :value="t('markAllDone')"
+          @click="markAllAsCompleted">
+        <div>
+          <div v-if="!isEditingSlogan" class="bar-message-text" @dblclick="editSlogan">
+            {{ slogan }}
+          </div>
+          <div v-else>
+            <input
+              ref="sloganInput"
+              v-model="sloganDraft"
+              class="slogan-input"
+              @keyup.enter="saveSlogan"
+              @keyup.esc="cancelSlogan">
+            <div
+              class="todo-btn btn-edit-submit slogan-btn"
+              role="button"
+              tabindex="0"
+              :aria-label="t('submit')"
+              @click="saveSlogan">
+              <img :src="iconSubmit" :alt="t('submit')">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul v-if="showEmptyTips" class="empty-tips">
+        <li v-for="tip in t('tips')" :key="tip">{{ tip }}</li>
+      </ul>
+
+      <TodoList v-model:delay-factor="delayFactor" :todos="filteredTodos" />
+
+      <div class="bar-message bar-bottom">
+        <div class="bar-message-text">
+          <span v-if="leftTodos.length">{{ t('remaining', { n: leftTodos.length }) }}</span>
+          <span v-else-if="completedTodos.length">{{ t('allDone') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <QuickActions
+      v-model:intention="intention"
+      :left-count="leftTodos.length"
+      :completed-count="completedTodos.length"
+      :active-count="activeTodos.length"
+      :trash-count="recycleBin.length"
+      :folded="folded"
+      :shortcut-label="t(shortcutKey)"
+      @toggle="toggleShortcut"
+      @complete-all="markAllAsCompleted"
+      @clear-completed="clearCompleted"
+      @clear-all="clearAll"
+      @export="exportData"
+      @import="importData" />
+  </div>
+
+  <AppNav />
+  <AppDialog />
 </template>
