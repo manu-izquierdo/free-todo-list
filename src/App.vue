@@ -5,6 +5,7 @@ import TodoList from './components/TodoList.vue'
 import QuickActions from './components/QuickActions.vue'
 import AppNav from './components/AppNav.vue'
 import AppDialog from './components/AppDialog.vue'
+import ThemeSwitcher from './components/ThemeSwitcher.vue'
 import { useTodos } from './composables/useTodos'
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
@@ -188,5 +189,6 @@ onMounted(() => {
   </div>
 
   <AppNav />
+  <ThemeSwitcher />
   <AppDialog />
 </template>

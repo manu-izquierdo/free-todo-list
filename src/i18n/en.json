@@ -48,5 +48,8 @@
   "markIncomplete": "Mark as Incomplete",
   "restore": "Restore",
   "delete": "Delete",
-  "submit": "Submit"
+  "submit": "Submit",
+  "theme": "Theme",
+  "themeChoose": "Choose a theme",
+  "theme_neobrutal": "Neobrutal"
 }

@@ -1451,3 +1451,113 @@ span.shortcut-name{
     background: var(--danger);
     color: var(--on-accent);
 }
+
+// Selector de temas (abajo a la izquierda)
+.theme-toggle {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--blur);
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        box-shadow: none;
+    }
+
+    @include respond-to('md') {
+        // en móvil el campo de nueva tarea ocupa la parte de abajo
+        left: 12px;
+        bottom: 112px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+.theme-panel {
+    position: fixed;
+    left: 20px;
+    bottom: 88px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 220px;
+    padding: 10px;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--blur);
+    transform-origin: bottom left;
+
+    @include respond-to('md') {
+        left: 12px;
+        bottom: 168px;
+    }
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 10px;
+    border: var(--border-w) solid transparent;
+    border-radius: var(--radius-btn);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--surface-2);
+    }
+
+    &[aria-checked="true"] {
+        border-color: var(--line);
+        background: var(--surface-2);
+        font-weight: 600;
+    }
+}
+
+// Miniatura: lleva su propio data-theme, así que pinta los colores de ese tema
+.theme-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 6px 8px;
+    border: var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+
+    span {
+        width: 12px;
+        height: 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 50%;
+
+        &:nth-child(1) { background: var(--surface); }
+        &:nth-child(2) { background: var(--accent); }
+        &:nth-child(3) { background: var(--ok); }
+    }
+}
+
+.theme-toggle:focus-visible,
+.theme-option:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
