@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useLang } from '../composables/useLang'
+import avatar from '../assets/img/avatar.webp'
 import github from '../assets/img/social/github.svg'
 import linkedin from '../assets/img/social/linkedin.svg'
 import mail from '../assets/img/social/mail.svg'
@@ -33,7 +34,13 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
           {{ t('about') }}
         </div>
         <div v-if="popOpen" class="popup animated popIn">
-          <div class="author">Manu Izquierdo</div>
+          <div class="author">
+            <img :src="avatar" alt="" width="44" height="44">
+            Manu Izquierdo
+          </div>
+          <div class="author-info">
+            <div class="author-desc">Clear your mind. Master your day.</div>
+          </div>
           <div class="social">
             <a href="https://github.com/manu-izquierdo" target="_blank" rel="noopener" class="social-link" draggable="false" aria-label="GitHub">
               <img :src="github" class="ic-social" alt="" draggable="false">
