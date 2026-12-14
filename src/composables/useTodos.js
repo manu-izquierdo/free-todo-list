@@ -2,6 +2,9 @@ import { reactive, watch } from 'vue'
 
 // Claves de localStorage
 export const STORAGE_KEY = 'todos-v2'
+export const LEGACY_KEY = 'uiineed-todos' // formato del original (array de tareas)
+export const LEGACY_BACKUP_KEY = 'uiineed-todos-backup' // copia intacta del original tras migrar
+export const LEGACY_SLOGAN_KEY = 'uiineed-slogan'
 
 export const DEFAULT_LIST_ID = 'personal'
 const DEFAULT_LIST_NAME = 'Personal'
@@ -100,6 +103,23 @@ function load() {
       localStorage.setItem(STORAGE_KEY + '-corrupt', raw)
       return emptyState()
     }
+  }
+
+  const legacyRaw = localStorage.getItem(LEGACY_KEY)
+  if (legacyRaw !== null) {
+    let state
+    try {
+      state = { version: 2, ...parseData(JSON.parse(legacyRaw)) }
+    } catch (err) {
+      console.error('No se pudo migrar uiineed-todos', err)
+      state = emptyState()
+    }
+    // el original solo guardaba las tareas no borradas; la papelera no se persistía
+    state.slogan = localStorage.getItem(LEGACY_SLOGAN_KEY) || null
+    localStorage.setItem(LEGACY_BACKUP_KEY, legacyRaw)
+    localStorage.removeItem(LEGACY_KEY)
+    save(state)
+    return state
   }
 
   return emptyState()
