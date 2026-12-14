@@ -164,6 +164,31 @@ watch(activeListId, (id) => {
   } catch {}
 })
 
+// Atajos de prioridad al escribir ("Pagar alquiler !alta"). Se aceptan en los 5 idiomas,
+// sin distinguir mayúsculas ni tildes.
+const PRIORITY_WORDS = {
+  high: ['alta', 'high', 'hoch', 'haute', '高'],
+  med: ['media', 'medium', 'med', 'mittel', 'moyenne', '中'],
+  low: ['baja', 'low', 'niedrig', 'basse', '低'],
+}
+const fold = (w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const WORD_TO_PRIORITY = Object.fromEntries(
+  Object.entries(PRIORITY_WORDS).flatMap(([p, words]) => words.map((w) => [fold(w), p])),
+)
+
+/** Quita del título los atajos de prioridad reconocidos y devuelve { title, priority }. */
+export function parseQuickPriority(text) {
+  let priority = null
+  const title = text.replace(/(^|\s)!(\S+)(?=\s|$)/g, (match, space, word) => {
+    const p = WORD_TO_PRIORITY[fold(word)]
+    if (!p) return match // "!hola" no es un atajo: se queda en el título
+    priority = p // si hay varios, gana el último
+    return '' // fuera el atajo y el espacio que lo precede
+  })
+  // sin atajos, el texto queda tal cual
+  return priority ? { title: title.trim(), priority } : { title: text.trim() === '' ? '' : text, priority }
+}
+
 /** Nombre para mostrar: la lista por defecto sin renombrar sale traducida. */
 export function listDisplayName(list, t) {
   return list.id === DEFAULT_LIST_ID && list.name === DEFAULT_LIST_NAME ? t('listPersonal') : list.name

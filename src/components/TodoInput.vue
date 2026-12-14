@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLang } from '../composables/useLang'
 import AppIcon from './AppIcon.vue'
 import PriorityButton from './PriorityButton.vue'
+import { parseQuickPriority } from '../composables/useTodos'
 
 const emit = defineEmits(['add'])
 const { t } = useLang()
@@ -25,12 +26,14 @@ onBeforeUnmount(() => observer?.disconnect())
 const emptyChecked = computed(() => newTodoTitle.value.length === 0 && checkEmpty.value)
 
 function addTodo() {
-  if (newTodoTitle.value.trim() === '') {
+  // "!alta" y similares en el texto fijan la prioridad (y mandan sobre el botón)
+  const { title, priority } = parseQuickPriority(newTodoTitle.value)
+  if (title === '') {
     newTodoTitle.value = ''
     checkEmpty.value = true
     return
   }
-  emit('add', { title: newTodoTitle.value, priority: newPriority.value })
+  emit('add', { title, priority: priority ?? newPriority.value })
   newTodoTitle.value = ''
   newPriority.value = null
   checkEmpty.value = false
