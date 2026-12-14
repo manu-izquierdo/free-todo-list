@@ -1,8 +1,8 @@
-// Glass: inspirado en iOS. Superficies translúcidas con desenfoque sobre un fondo
-// de manchas de color difuminadas. Las reglas propias van al final y se aplican
-// a glass y glass-dark ([data-theme^="glass"]).
+// Frost: cristal esmerilado al estilo de iOS 7–17. Superficies translúcidas con desenfoque
+// sobre un fondo de manchas de color difuminadas. Las reglas propias van al final y se
+// aplican a frost y frost-dark ([data-theme^="frost"]).
 
-[data-theme="glass"] {
+[data-theme="frost"] {
     color-scheme: light;
 
     --bg: #eef1f8;
@@ -54,9 +54,9 @@
     --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-// ---------- Reglas propias de Glass (claro y oscuro) ----------
+// ---------- Reglas propias de Frost (claro y oscuro) ----------
 
-[data-theme^="glass"] {
+[data-theme^="frost"] {
     // Las tarjetas llevan un borde de luz en vez de la línea de separación
     .todo-list-box,
     .side-bar,
@@ -127,7 +127,7 @@
         border: 1.5px solid var(--accent);
         background: var(--accent);
         color: var(--on-accent);
-        animation: glass-check 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+        animation: frost-check 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 
         svg {
             position: static;
@@ -214,7 +214,7 @@
     }
 }
 
-@keyframes glass-check {
+@keyframes frost-check {
     0% { transform: scale(0.6); }
     100% { transform: scale(1); }
 }
@@ -222,13 +222,13 @@
 // Sin backdrop-filter, una superficie al 55 % dejaría ver las manchas de color sin
 // difuminar detrás del texto: se usa una superficie opaca.
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    [data-theme="glass"] {
+    [data-theme="frost"] {
         --surface: #f7f8fc;
         --surface-2: #ffffff;
         --blur: none;
     }
 
-    [data-theme="glass-dark"] {
+    [data-theme="frost-dark"] {
         --surface: #1c1c22;
         --surface-2: #2a2a32;
         --blur: none;

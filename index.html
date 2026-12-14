@@ -14,7 +14,7 @@
       (function () {
         var theme
         try { theme = localStorage.getItem('theme') } catch (e) {}
-        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'glass-dark' : 'glass'
+        if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'frost-dark' : 'frost'
         document.documentElement.setAttribute('data-theme', theme)
       })()
     </script>
