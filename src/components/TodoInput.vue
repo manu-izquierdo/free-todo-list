@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useLang } from '../composables/useLang'
-import todoTitle from '../assets/img/todo.svg'
+import AppIcon from './AppIcon.vue'
 
 const emit = defineEmits(['add'])
 const { t } = useLang()
@@ -25,7 +25,7 @@ function addTodo() {
 <template>
   <div class="todo-input">
     <h1 class="title">
-      <img :src="todoTitle" alt="Todo" class="title-1" draggable="false">
+      <AppIcon name="todo" class="title-1" role="img" aria-hidden="false" aria-label="Todo" />
       <div class="ani-vector">
         <span></span>
         <span></span>
@@ -57,7 +57,7 @@ function addTodo() {
         :class="{ empty: emptyChecked }"
         @keyup.enter="addTodo">
       <transition name="tips">
-        <div v-if="emptyChecked" class="tips" style="color: red">{{ t('emptyInput') }}</div>
+        <div v-if="emptyChecked" class="tips" style="color: var(--danger-ink)">{{ t('emptyInput') }}</div>
       </transition>
       <button class="btn submit-btn" type="button" @click="addTodo">{{ t('add') }}</button>
     </div>

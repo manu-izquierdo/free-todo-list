@@ -8,7 +8,7 @@ import AppDialog from './components/AppDialog.vue'
 import { useTodos } from './composables/useTodos'
 import { useLang } from './composables/useLang'
 import { useDialog } from './composables/useDialog'
-import iconSubmit from './assets/icons/submit.svg'
+import AppIcon from './components/AppIcon.vue'
 
 const store = useTodos()
 const { state } = store
@@ -149,7 +149,7 @@ onMounted(() => {
               tabindex="0"
               :aria-label="t('submit')"
               @click="saveSlogan">
-              <img :src="iconSubmit" :alt="t('submit')">
+              <AppIcon name="submit" />
             </div>
           </div>
         </div>

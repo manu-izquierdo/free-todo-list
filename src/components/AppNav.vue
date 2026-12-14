@@ -2,9 +2,7 @@
 import { ref } from 'vue'
 import { useLang } from '../composables/useLang'
 import avatar from '../assets/img/avatar.webp'
-import github from '../assets/img/social/github.svg'
-import linkedin from '../assets/img/social/linkedin.svg'
-import mail from '../assets/img/social/mail.svg'
+import AppIcon from './AppIcon.vue'
 
 const { lang, t, setLang } = useLang()
 const popOpen = ref(false)
@@ -18,7 +16,7 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
   <div class="nav">
     <div class="github">
       <a :href="repo" target="_blank" rel="noopener" class="social-link" draggable="false" aria-label="GitHub">
-        <img :src="github" class="ic-social" alt="" draggable="false">
+        <AppIcon name="github" class="ic-social" />
       </a>
     </div>
     <div class="about">
@@ -43,13 +41,13 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
           </div>
           <div class="social">
             <a href="https://github.com/manu-izquierdo" target="_blank" rel="noopener" class="social-link" draggable="false" aria-label="GitHub">
-              <img :src="github" class="ic-social" alt="" draggable="false">
+              <AppIcon name="github" class="ic-social" />
             </a>
             <a href="https://www.linkedin.com/in/manuizquierdo/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-              <img :src="linkedin" class="ic-social" alt="">
+              <AppIcon name="linkedin" class="ic-social" />
             </a>
             <a href="mailto:manuizq.contact@gmail.com" class="social-link" aria-label="Email">
-              <img :src="mail" class="ic-social" alt="">
+              <AppIcon name="mail" class="ic-social" />
             </a>
           </div>
           <a :href="original" target="_blank" rel="noopener" class="inspiration">{{ t('basedOn') }}</a>

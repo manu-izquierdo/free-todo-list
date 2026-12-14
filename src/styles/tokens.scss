@@ -1,0 +1,26 @@
+@use 'mixins' as *;
+
+// Valores comunes a todos los temas. Se cargan ANTES de los temas, así que un tema puede
+// sobrescribir cualquiera. Las variables derivadas se declaran también en [data-theme]
+// para que se resuelvan con los colores de ese tema en cualquier elemento que lo lleve
+// (p. ej. las miniaturas del selector de temas).
+:root,
+[data-theme] {
+    // derivados de los tokens del tema
+    --border: var(--border-w) solid var(--line);
+    --shadow-reverse: calc(var(--shadow-x) * -1) var(--shadow-y) 0 var(--line);
+    --shadow: var(--shadow-x) var(--shadow-y) 0 var(--line);
+    --on-accent: var(--ink);
+
+    // espaciado (no depende del tema)
+    --padding: 20px 24px;
+    --btn-padding: 12px 24px;
+    --btn-small-padding: 10px 20px;
+    --font-size-base: 16px;
+
+    @include respond-to('md') {
+        --padding: 16px 20px;
+        --btn-padding: 12px 18px;
+        --btn-small-padding: 10px 15px;
+    }
+}

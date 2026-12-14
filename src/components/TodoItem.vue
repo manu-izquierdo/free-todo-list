@@ -1,9 +1,6 @@
 <script setup>
 import { useLang } from '../composables/useLang'
-import iconComplete from '../assets/icons/complete.svg'
-import iconRestore from '../assets/icons/restore.svg'
-import iconDelete from '../assets/icons/delete.svg'
-import iconSubmit from '../assets/icons/submit.svg'
+import AppIcon from './AppIcon.vue'
 
 defineProps({
   todo: { type: Object, required: true },
@@ -36,7 +33,7 @@ const vFocus = { mounted: (el) => el.focus() }
       :aria-label="t('markIncomplete')"
       @click="emit('uncomplete')"
       @keyup.enter="emit('uncomplete')">
-      <img :src="iconComplete" :alt="t('markIncomplete')" class="icon-finish" draggable="false">
+      <AppIcon name="complete" class="icon-finish" />
     </div>
     <div
       v-if="todo.removed"
@@ -46,7 +43,7 @@ const vFocus = { mounted: (el) => el.focus() }
       :aria-label="t('restore')"
       @click="emit('restore')"
       @keyup.enter="emit('restore')">
-      <img :src="iconRestore" :alt="t('restore')" draggable="false">
+      <AppIcon name="restore" />
     </div>
     <div
       v-else
@@ -56,7 +53,7 @@ const vFocus = { mounted: (el) => el.focus() }
       :aria-label="t('delete')"
       @click="emit('remove')"
       @keyup.enter="emit('remove')">
-      <img :src="iconDelete" :alt="t('delete')" draggable="false">
+      <AppIcon name="delete" />
     </div>
 
     <div v-if="editing" class="edit-todo-wrapper">
@@ -76,7 +73,7 @@ const vFocus = { mounted: (el) => el.focus() }
         tabindex="0"
         :aria-label="t('submit')"
         @click="emit('edit-done')">
-        <img :src="iconSubmit" :alt="t('submit')" draggable="false">
+        <AppIcon name="submit" />
       </div>
     </div>
   </li>
