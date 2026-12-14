@@ -1,0 +1,169 @@
+// Pixel: retro de 8 bits. Paleta limitada sobre fondo oscuro, bordes gruesos sin
+// redondeo, sombra en escalón, iconos pixelados (assets/icons/pixel/) y animaciones
+// a saltos con steps().
+
+[data-theme="pixel"] {
+    color-scheme: dark;
+
+    --bg: #1a1c2c;
+    // líneas de escaneo de pantalla CRT
+    --bg-pattern: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 4px);
+    --bg-pattern-color: transparent;
+    --bg-pattern-opacity: 1;
+    --swatch-bg: #1a1c2c;
+
+    --surface: #2b2f4a;
+    --surface-2: #3a4066;
+    --ink: #f4f4f4;
+    --ink-muted: #aebdd2;
+    --ink-soft: #aebdd2;
+    --line: #0b0c14;
+
+    --border-w: 4px;
+    --radius: 0;
+    --radius-btn: 0;
+    --shadow-x: 4px;
+    --shadow-y: 4px;
+    --blur: none;
+
+    // 5 colores saturados, siempre con texto oscuro encima
+    --accent: #ffcd75;
+    --on-accent: #1a1c2c;
+    --ok: #a7f070;
+    --ok-soft: #285035;
+    --danger: #ff6b6b;
+    --danger-ink: #ff8f8f;
+    --warn: #ef7d57;
+    --highlight: #73eff7;
+    --overlay: rgba(10, 10, 20, 0.7);
+
+    --prio-high: #ff6b6b;
+    --prio-med: #ef7d57;
+    --prio-low: #a7f070;
+
+    --font-body: "Pixelify Sans", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
+    --font-title: "Press Start 2P", "Pixelify Sans", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
+    --transition: 0.2s steps(3);
+}
+
+// ---------- Reglas propias de Pixel ----------
+
+[data-theme="pixel"] {
+    -webkit-font-smoothing: none;
+
+    // Radio 0 en todo, también en lo que en base.scss tiene un radio fijo (checkbox, avatar…)
+    *,
+    *::before,
+    *::after {
+        border-radius: 0 !important;
+    }
+
+    .todo-item,
+    img {
+        image-rendering: pixelated;
+    }
+
+    // El logo pasa a ser texto en la fuente de títulos
+    .title {
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+        color: inherit;
+
+        .title-1 {
+            display: none;
+        }
+
+        &::before {
+            content: "TODO";
+            display: inline-block;
+            font-family: var(--font-title);
+            font-size: 40px;
+            line-height: 52px;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-shadow: 4px 4px 0 var(--line);
+        }
+    }
+
+    // Títulos y botones principales con la fuente de títulos
+    .bar-message:not(.bar-bottom) .bar-message-text,
+    .slogan-input,
+    .shortcut-title,
+    .submit-btn,
+    .custom-alert-title,
+    .popup .author {
+        font-family: var(--font-title);
+        font-weight: 400;
+    }
+
+    .bar-message:not(.bar-bottom) .bar-message-text,
+    .slogan-input {
+        font-size: 12px;
+    }
+
+    .shortcut-title {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .submit-btn {
+        font-size: 13px;
+    }
+
+    .custom-alert-title {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .popup .author {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    // Checkbox cuadrado; iconos pixelados a tamaño múltiplo de su cuadrícula
+    .btn-unfinish {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            position: static;
+            width: 18px;
+            height: 16px;
+        }
+    }
+
+    .btn-delete svg,
+    .btn-edit-submit svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .btn-restore svg {
+        width: 18px;
+        height: 16px;
+    }
+
+    // Animaciones a saltos
+    .ani-vector span {
+        animation-timing-function: steps(2);
+    }
+
+    .pendulum .motion {
+        animation-timing-function: steps(6);
+    }
+
+    .popIn,
+    .custom-alert {
+        animation: pixel-pop 0.3s steps(3) both;
+    }
+
+    .empty {
+        animation-timing-function: steps(4);
+    }
+}
+
+@keyframes pixel-pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
