@@ -6,12 +6,13 @@ export const THEMES = [
   { id: 'neobrutal', dark: false },
   { id: 'neobrutal-dark', dark: true },
   { id: 'glass', dark: false },
+  { id: 'glass-dark', dark: true },
 ]
 
 // Tema por defecto según prefers-color-scheme.
 // Mantener en sincronía con el script inline de index.html.
 export const DEFAULT_LIGHT = 'glass'
-export const DEFAULT_DARK = 'neobrutal-dark'
+export const DEFAULT_DARK = 'glass-dark'
 
 const STORAGE_KEY = 'theme'
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
