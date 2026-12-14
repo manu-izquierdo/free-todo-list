@@ -1,0 +1,20 @@
+@use 'sass:map';
+
+$breakpoints: (
+    'xs': 'only screen and (max-width: 350px)',
+    'sm': 'only screen and (max-width: 640px)',
+    'md': 'only screen and (max-width: 768px)',
+    'lg': 'only screen and (max-width: 992px)'
+) !default;
+
+@mixin respond-to($breakpoint) {
+    $query: map.get($breakpoints, $breakpoint);
+
+    @if not $query {
+        @error 'No value found for `#{$breakpoint}`. Please make sure it is defined in `$breakpoints` map.';
+    }
+
+    @media #{$query} {
+        @content;
+    }
+}

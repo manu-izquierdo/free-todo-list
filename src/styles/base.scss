@@ -1,59 +1,4 @@
-$breakpoints: ('xs': 'only screen and  (max-width: 350px)',
-    'sm': 'only screen and  (max-width: 640px)',
-    'md': 'only screen and ( max-width: 768px)',
-    'lg': 'only screen and ( max-width: 992px)'
-) !default;
-
-@mixin respond-to($breakpoint) {
-    $query: map-get($breakpoints, $breakpoint);
-
-    @if not $query {
-        @error 'No value found for `#{$breakpoint}`. Please make sure it is defined in `$breakpoints` map.';
-    }
-
-    @media #{if(type-of($query) == 'string', unquote($query), inspect($query))} {
-        @content;
-    }
-}
-
-:root {
-    --body-bg: #e8f6ff;
-    --border-radius: 12px;
-    --border: 2px solid #33322E;
-    --box-shadow: 4px 4px 0px #33322E;
-    --box-shadow-reverse: -4px 4px 0px #33322E;
-    --padding: 20px 24px;
-    --btn-padding: 12px 24px;
-    --btn-small-padding: 10px 20px;
-    //font
-    --font:'DM Sans',"PingFang SC", "Lantinghei SC", "Microsoft YaHei", "HanHei SC", "Helvetica Neue", "Open Sans", Arial, "Hiragino Sans GB", STHeiti, "WenQuanYi Micro Hei", SimSun, sans-serif, HYWenHei-GEW !important;
-    --font-color: #33322E;
-    --font-size-base: 16px;
-    --placeholder: rgba(51, 50, 46, 0.535);
-    --font-color-complete: rgba(51, 50, 46, 0.535);
-    //bg color
-    --bg-normal: #F9F3E5;
-    // --bg-normal:#fffbe7;
-    --bg-submit: #ffd6e9;
-    --bg-completed: #D0F4F0;
-    --bg-discard: #FFF0EE;
-    --bg-deleted: #ddd;
-    // --bg-edit:#e8fde6;
-    --bg-edit: #fbeef3;
-
-    //dark color
-    --normal: #f5d99e;
-    --completed: #8CD4CB;
-    --deleted: #F6A89E;
-    --black: #33322E;
-
-    @include respond-to('md') {
-        --font-size-base: 16px;
-        --padding: 16px 20px;
-        --btn-padding: 12px 18px;
-        --btn-small-padding: 10px 15px;
-    }
-}
+@use 'mixins' as *;
 
 
 * {
@@ -1247,7 +1192,7 @@ span.shortcut-name{
     transition: all .35s cubic-bezier(1.0, 0.5, 0.8, 1.0);
 }
 
-.tips-enter,
+.tips-enter-from,
 .tips-leave-to {
     transform: translateX(8px);
     opacity: 0;
@@ -1430,4 +1375,73 @@ span.shortcut-name{
         -webkit-transform: scale3d(0.3, 0.3, 0.3);
         transform: scale3d(0.3, 0.3, 0.3)
     }
+}
+
+// Ventana de aviso/confirmación (en el original solo estaba en style.min.css)
+.custom-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(51, 50, 46, 0.5);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.custom-alert {
+    background: var(--bg-normal);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 90%;
+    max-width: 400px;
+    padding: 24px;
+    position: relative;
+    font-family: var(--font);
+    animation: popIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.custom-alert-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--font-color);
+}
+
+.custom-alert-content {
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.custom-alert-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.custom-alert-btn {
+    padding: var(--btn-small-padding);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    background: var(--bg-submit);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.35s;
+}
+
+.custom-alert-btn:hover {
+    box-shadow: var(--box-shadow);
+    transform: translate(-2px, -2px);
+}
+
+.custom-alert-btn.confirm {
+    background: var(--completed);
+}
+
+.custom-alert-btn.cancel {
+    background: var(--deleted);
 }
