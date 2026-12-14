@@ -60,7 +60,7 @@
   "listRename": "重命名",
   "listDelete": "删除列表",
   "listColor": "颜色",
-  "confirmDeleteList": "删除列表“{name}”？列表为空。 | 删除列表“{name}”？其中的 1 项任务将移至“个人”。 | 删除列表“{name}”？其中的 {n} 项任务将移至“个人”。",
+  "confirmDeleteList": "删除列表“{name}”？列表为空。 | 删除列表“{name}”？其中的 1 项任务将移至“{target}”。 | 删除列表“{name}”？其中的 {n} 项任务将移至“{target}”。",
   "color_red": "红色",
   "color_orange": "橙色",
   "color_yellow": "黄色",

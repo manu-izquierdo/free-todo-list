@@ -60,7 +60,7 @@
   "listRename": "Umbenennen",
   "listDelete": "Liste löschen",
   "listColor": "Farbe",
-  "confirmDeleteList": "Liste „{name}“ löschen? Sie ist leer. | Liste „{name}“ löschen? Ihre Aufgabe wird nach „Persönlich“ verschoben. | Liste „{name}“ löschen? Ihre {n} Aufgaben werden nach „Persönlich“ verschoben.",
+  "confirmDeleteList": "Liste „{name}“ löschen? Sie ist leer. | Liste „{name}“ löschen? Ihre Aufgabe wird nach „{target}“ verschoben. | Liste „{name}“ löschen? Ihre {n} Aufgaben werden nach „{target}“ verschoben.",
   "color_red": "Rot",
   "color_orange": "Orange",
   "color_yellow": "Gelb",

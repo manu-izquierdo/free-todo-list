@@ -60,7 +60,7 @@
   "listRename": "Renombrar",
   "listDelete": "Borrar lista",
   "listColor": "Color",
-  "confirmDeleteList": "¿Borrar la lista «{name}»? Está vacía. | ¿Borrar la lista «{name}»? Su tarea pasará a Personal. | ¿Borrar la lista «{name}»? Sus {n} tareas pasarán a Personal.",
+  "confirmDeleteList": "¿Borrar la lista «{name}»? Está vacía. | ¿Borrar la lista «{name}»? Su tarea pasará a «{target}». | ¿Borrar la lista «{name}»? Sus {n} tareas pasarán a «{target}».",
   "color_red": "Rojo",
   "color_orange": "Naranja",
   "color_yellow": "Amarillo",

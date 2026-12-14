@@ -6,7 +6,6 @@ import { useDialog } from '../composables/useDialog'
 import { usePopover } from '../composables/usePopover'
 import {
   ALL_LISTS,
-  DEFAULT_LIST_ID,
   LIST_COLORS,
   LIST_NAME_MAX,
   listDisplayName,
@@ -139,11 +138,12 @@ function onMenuNameBlur() {
 
 async function deleteActive() {
   const list = activeList.value
-  if (!list || list.id === DEFAULT_LIST_ID) return
+  const target = list && store.deleteTarget(list.id)
+  if (!target) return
   closeMenu()
   const n = state.todos.filter((todo) => todo.listId === list.id).length
   const name = listDisplayName(list, t)
-  if (await dialog.confirm(t('confirmDeleteList', { name, n }, n))) {
+  if (await dialog.confirm(t('confirmDeleteList', { name, n, target: listDisplayName(target, t) }, n))) {
     store.deleteList(list.id)
     focusTab(ALL_LISTS)
   } else {
@@ -254,7 +254,7 @@ async function deleteActive() {
           </button>
         </div>
         <button
-          v-if="activeList.id !== DEFAULT_LIST_ID"
+          v-if="state.lists.length > 1"
           type="button"
           class="list-menu-item list-menu-danger"
           @click="deleteActive">

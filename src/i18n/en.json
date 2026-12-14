@@ -60,7 +60,7 @@
   "listRename": "Rename",
   "listDelete": "Delete list",
   "listColor": "Color",
-  "confirmDeleteList": "Delete the list “{name}”? It is empty. | Delete the list “{name}”? Its task will move to Personal. | Delete the list “{name}”? Its {n} tasks will move to Personal.",
+  "confirmDeleteList": "Delete the list “{name}”? It is empty. | Delete the list “{name}”? Its task will move to “{target}”. | Delete the list “{name}”? Its {n} tasks will move to “{target}”.",
   "color_red": "Red",
   "color_orange": "Orange",
   "color_yellow": "Yellow",
