@@ -21,6 +21,9 @@ const SURFACES = [
   '.popup',
 ].join(',')
 
+// Menús y diálogos flotan sobre texto: más desenfoque para que no se mezcle con el suyo
+const MENUS = '.theme-panel, .lang-panel, .list-menu, .custom-alert, .popup'
+
 const SVG_NS = 'http://www.w3.org/2000/svg'
 const MAP_SCALE = 0.5 // el mapa se calcula a media resolución y se estira (es muy suave)
 const MAX_FILTERS = 60
@@ -89,12 +92,12 @@ function setup() {
   const keyOf = new Map() // superficie → clave de su filtro
   let seq = 0
 
-  function filterFor(w, h, radius) {
+  function filterFor(w, h, radius, menu) {
     const big = w * h > 60000 // paneles con texto: más desenfoque para que se lea
     const edge = Math.min(big ? 40 : 20, w / 2, h / 2)
     const shift = Math.min(big ? 36 : 18, edge)
-    const blur = big ? 3 : 1
-    const key = `${w}x${h}r${radius}`
+    const blur = menu ? 14 : big ? 3 : 1
+    const key = `${w}x${h}r${radius}b${blur}`
     if (filters.has(key)) return key
     const id = `lg-${++seq}`
     const f = document.createElementNS(SVG_NS, 'filter')
@@ -139,7 +142,7 @@ function setup() {
     const h = Math.round(el.offsetHeight)
     if (!w || !h) return
     const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0
-    const key = filterFor(w, h, Math.min(radius, w / 2, h / 2))
+    const key = filterFor(w, h, Math.min(radius, w / 2, h / 2), el.matches(MENUS))
     if (keyOf.get(el) === key) return
     keyOf.set(el, key)
     el.style.setProperty('--lg-filter', `url(#${filters.get(key)})`)

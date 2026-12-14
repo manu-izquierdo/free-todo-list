@@ -22,6 +22,7 @@
 
     --surface: rgba(255, 255, 255, 0.34);
     --surface-2: rgba(255, 255, 255, 0.5);
+    --surface-menu: rgba(250, 251, 255, 0.72); // menús y diálogos, sobre otro contenido
     --ink: #111114;
     --ink-muted: rgba(40, 40, 48, 0.82);
     --ink-soft: #46464e;
@@ -116,6 +117,14 @@
         height: 52px;
         line-height: 52px;
         border-radius: 999px;
+    }
+
+    .theme-panel,
+    .lang-panel,
+    .list-menu,
+    .custom-alert,
+    .popup {
+        background: var(--surface-menu);
     }
 
     // Las tareas son contenido sobre el cristal, no cristal: un relleno blanco muy suave
@@ -215,12 +224,14 @@
     [data-theme="liquid-glass"] {
         --surface: rgba(246, 248, 253, 0.94);
         --surface-2: #ffffff;
+        --surface-menu: #f6f8fd;
         --blur: none;
     }
 
     [data-theme="liquid-glass-dark"] {
         --surface: rgba(22, 22, 28, 0.94);
         --surface-2: #2a2a32;
+        --surface-menu: #1c1c22;
         --blur: none;
     }
 }
