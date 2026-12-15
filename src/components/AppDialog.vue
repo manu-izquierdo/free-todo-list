@@ -17,10 +17,19 @@ watch(current, async (dialog) => {
   }
 })
 
+// Se cierra con la misma animación que los demás paneles (.closing → pop-out) y, al
+// acabar, devuelve el resultado; si la animación no llega a terminar, a los 500 ms.
+let pending = null
 function finish(result) {
   if (closing.value) return
   closing.value = true
-  setTimeout(() => close(result), 300)
+  pending = result
+  setTimeout(done, 500)
+}
+function done() {
+  if (!closing.value) return
+  closing.value = false
+  close(pending)
 }
 
 function onKeydown(e) {
@@ -34,7 +43,8 @@ function onKeydown(e) {
       class="custom-alert"
       role="dialog"
       aria-modal="true"
-      :style="closing ? { animation: 'popOut 0.3s forwards' } : null">
+      :class="{ closing }"
+      @animationend="closing && done()">
       <div class="custom-alert-title">{{ current.title }}</div>
       <div class="custom-alert-content">{{ current.message }}</div>
       <div class="custom-alert-buttons">

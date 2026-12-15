@@ -13,29 +13,31 @@ const { open, root, toggleBtn, toggle, onOptionKeydown, setOption } = usePopover
 
 <template>
   <div ref="root" class="theme-switcher">
-    <div
-      v-if="open"
-      id="theme-panel"
-      class="theme-panel animated popIn"
-      role="radiogroup"
-      :aria-label="t('themeChoose')">
-      <button
-        v-for="(th, i) in themes"
-        :key="th.id"
-        :ref="(el) => setOption(el, i)"
-        type="button"
-        role="radio"
-        class="theme-option"
-        :aria-checked="theme === th.id"
-        :tabindex="theme === th.id ? 0 : -1"
-        @click="setTheme(th.id)"
-        @keydown="onOptionKeydown($event, i)">
-        <span class="theme-swatch" :data-theme="th.id" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-        <span class="theme-name">{{ t(`theme_${th.id}`) }}</span>
-      </button>
-    </div>
+    <Transition name="pop">
+      <div
+        v-if="open"
+        id="theme-panel"
+        class="theme-panel animated popIn"
+        role="radiogroup"
+        :aria-label="t('themeChoose')">
+        <button
+          v-for="(th, i) in themes"
+          :key="th.id"
+          :ref="(el) => setOption(el, i)"
+          type="button"
+          role="radio"
+          class="theme-option"
+          :aria-checked="theme === th.id"
+          :tabindex="theme === th.id ? 0 : -1"
+          @click="setTheme(th.id)"
+          @keydown="onOptionKeydown($event, i)">
+          <span class="theme-swatch" :data-theme="th.id" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="theme-name">{{ t(`theme_${th.id}`) }}</span>
+        </button>
+      </div>
+    </Transition>
     <button
       ref="toggleBtn"
       type="button"

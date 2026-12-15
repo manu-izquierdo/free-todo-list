@@ -32,27 +32,29 @@ const original = 'https://github.com/ricocc/uiineed-todo-list'
           @keyup.enter="popOpen = !popOpen">
           {{ t('about') }}
         </div>
-        <div v-if="popOpen" class="popup animated popIn">
-          <div class="author">
-            <img :src="avatar" alt="" width="44" height="44">
-            Manu Izquierdo
+        <Transition name="pop">
+          <div v-if="popOpen" class="popup animated popIn">
+            <div class="author">
+              <img :src="avatar" alt="" width="44" height="44">
+              Manu Izquierdo
+            </div>
+            <div class="author-info">
+              <div class="author-desc">Clear your mind. Master your day.</div>
+            </div>
+            <div class="social">
+              <a href="https://github.com/manu-izquierdo" target="_blank" rel="noopener" class="social-link" draggable="false" aria-label="GitHub">
+                <AppIcon name="github" class="ic-social" />
+              </a>
+              <a href="https://www.linkedin.com/in/manuizquierdo/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                <AppIcon name="linkedin" class="ic-social" />
+              </a>
+              <a href="mailto:manuizq.contact@gmail.com" :aria-label="t('email')" class="social-link">
+                <AppIcon name="mail" class="ic-social" />
+              </a>
+            </div>
+            <a :href="original" target="_blank" rel="noopener" class="inspiration">{{ t('basedOn') }}</a>
           </div>
-          <div class="author-info">
-            <div class="author-desc">Clear your mind. Master your day.</div>
-          </div>
-          <div class="social">
-            <a href="https://github.com/manu-izquierdo" target="_blank" rel="noopener" class="social-link" draggable="false" aria-label="GitHub">
-              <AppIcon name="github" class="ic-social" />
-            </a>
-            <a href="https://www.linkedin.com/in/manuizquierdo/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-              <AppIcon name="linkedin" class="ic-social" />
-            </a>
-            <a href="mailto:manuizq.contact@gmail.com" :aria-label="t('email')" class="social-link">
-              <AppIcon name="mail" class="ic-social" />
-            </a>
-          </div>
-          <a :href="original" target="_blank" rel="noopener" class="inspiration">{{ t('basedOn') }}</a>
-        </div>
+        </Transition>
       </div>
     </div>
 

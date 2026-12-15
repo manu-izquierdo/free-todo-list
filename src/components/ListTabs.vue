@@ -233,40 +233,42 @@ async function deleteActive() {
         @click="toggleMenu">
         <AppIcon name="more" />
       </button>
-      <div v-if="menuOpen" id="list-menu" class="list-menu animated popIn">
-        <input
-          ref="menuName"
-          v-model="menuNameDraft"
-          class="list-menu-name"
-          :maxlength="LIST_NAME_MAX"
-          :aria-label="t('listName')"
-          @input="onMenuNameInput"
-          @blur="onMenuNameBlur"
-          @keydown.enter.prevent="closeMenu({ focusToggle: true })">
-        <div class="list-colors" role="radiogroup" :aria-label="t('listColor')">
+      <Transition name="pop">
+        <div v-if="menuOpen" id="list-menu" class="list-menu animated popIn">
+          <input
+            ref="menuName"
+            v-model="menuNameDraft"
+            class="list-menu-name"
+            :maxlength="LIST_NAME_MAX"
+            :aria-label="t('listName')"
+            @input="onMenuNameInput"
+            @blur="onMenuNameBlur"
+            @keydown.enter.prevent="closeMenu({ focusToggle: true })">
+          <div class="list-colors" role="radiogroup" :aria-label="t('listColor')">
+            <button
+              v-for="(c, i) in LIST_COLORS"
+              :key="c"
+              :ref="(el) => setOption(el, i)"
+              type="button"
+              role="radio"
+              class="list-color"
+              :aria-checked="activeList.color === c"
+              :aria-label="t(`color_${c}`)"
+              :title="t(`color_${c}`)"
+              :tabindex="(activeList.color ?? LIST_COLORS[0]) === c ? 0 : -1"
+              @click="store.setListColor(activeList.id, c)"
+              @keydown="onOptionKeydown($event, i)">
+              <span class="list-swatch" :data-color="c" aria-hidden="true"></span>
+            </button>
+          </div>
           <button
-            v-for="(c, i) in LIST_COLORS"
-            :key="c"
-            :ref="(el) => setOption(el, i)"
             type="button"
-            role="radio"
-            class="list-color"
-            :aria-checked="activeList.color === c"
-            :aria-label="t(`color_${c}`)"
-            :title="t(`color_${c}`)"
-            :tabindex="(activeList.color ?? LIST_COLORS[0]) === c ? 0 : -1"
-            @click="store.setListColor(activeList.id, c)"
-            @keydown="onOptionKeydown($event, i)">
-            <span class="list-swatch" :data-color="c" aria-hidden="true"></span>
+            class="list-menu-item list-menu-danger"
+            @click="deleteActive">
+            {{ t('listDelete') }}
           </button>
         </div>
-        <button
-          type="button"
-          class="list-menu-item list-menu-danger"
-          @click="deleteActive">
-          {{ t('listDelete') }}
-        </button>
-      </div>
+      </Transition>
     </div>
   </div>
 </template>

@@ -76,17 +76,37 @@ function enter(el, done) {
 function afterEnter(el) {
   el.classList.remove('drag-enter-to')
 }
+
+// Salida (borrar, restaurar, cambiar de filtro): la tarea se fija donde está, se desliza a un
+// lado y se funde, mientras las demás se recolocan (.drag-move).
+function leave(el, done) {
+  el.style.width = `${el.offsetWidth}px`
+  el.classList.add('drag-leave-active')
+  let finished = false
+  const end = (e) => {
+    if (finished || (e && e.target !== el)) return
+    finished = true
+    el.removeEventListener('transitionend', end)
+    done()
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('drag-leave-to')))
+  el.addEventListener('transitionend', end)
+  setTimeout(end, 700)
+}
 </script>
 
 <template>
   <transition-group
     tag="ul"
     class="todo-list"
+    :class="{ 'is-dragging': dragged }"
+    name="drag"
     :css="false"
     appear
     @before-enter="beforeEnter"
     @enter="enter"
     @after-enter="afterEnter"
+    @leave="leave"
     @dragover.prevent
     @drop.prevent>
     <TodoItem
