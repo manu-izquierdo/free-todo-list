@@ -56,7 +56,10 @@
     --logo-jitter: 0.45;
     --logo-bob: #ff4d8d;
     --logo-string: rgba(74, 63, 201, 0.5);
-    --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    // movimiento suave, como iOS
+    --dur: 280ms;
+    --dur-slow: 420ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
     // colores de las listas
     --list-red: #ff3b30;
@@ -146,7 +149,6 @@
         border: 1.5px solid var(--accent);
         background: var(--accent);
         color: var(--on-accent);
-        animation: frost-check 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 
         svg {
             position: static;
@@ -221,10 +223,6 @@
     }
 }
 
-@keyframes frost-check {
-    0% { transform: scale(0.6); }
-    100% { transform: scale(1); }
-}
 
 // Sin backdrop-filter, una superficie al 55 % dejaría ver las manchas de color sin
 // difuminar detrás del texto: se usa una superficie opaca.

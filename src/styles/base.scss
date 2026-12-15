@@ -5,7 +5,21 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: all var(--transition);
+}
+
+// Transiciones: solo en lo que se puede tocar, solo de propiedades concretas y con los
+// tokens de movimiento del tema. :where() deja la especificidad a 0.
+:where(button, a, input, textarea, select, label, [role="tab"], [role="button"], [role="radio"],
+    [role="menuitemradio"], .todo-item, .todo-content, .list-chip, .list-swatch, .icon-finish,
+    .bar-message, .theme-option, .lang-option, .btn-small) {
+    transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, transform, filter;
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease);
+}
+
+// Pulsar: cada tema decide cómo se hunde un botón (--press)
+:where(button, [role="tab"], [role="button"], .btn-small):active:not(:disabled) {
+    transform: var(--press);
 }
 
 //basic css
@@ -192,7 +206,6 @@ h1 {
     border-radius: var(--radius);
     margin: 0;
     padding-top: 0;
-    transition: all 0.5s ease;
     max-width: 100%;
     width: 100%;
     overflow: hidden;
@@ -201,7 +214,6 @@ h1 {
 .todo-list {
     padding: 32px 36px 36px;
     min-height: 381px;
-    transition: all .5s ease;
     @include respond-to('md') {
         padding: 20px 16px 24px;
         min-height: 280px;
@@ -326,7 +338,6 @@ h1 {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     width: 100%;
-    transition: all 0.5s ease;
     display: block;
     margin-bottom: 16px;
     // cursor: move;
@@ -344,29 +355,38 @@ h1 {
 // }
 
 
+// Tareas (transition-group «drag» de TodoList): entran bajando un poco, se van hacia un lado
+// y las demás se recolocan; con las mismas duraciones en toda la app.
 .drag-enter-active {
     opacity: 0;
-    transition: all 0.5s ease;
+    transform: translateY(-8px);
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
 .drag-enter-to {
     opacity: 1;
-    transform: translateY(0);
-    transition: all 0.5s;
-}
-
-.drag-leave {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: none;
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
 .drag-leave-active {
     position: absolute;
-    transition: all 0.35s ease;
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.drag-leave-to {
+    opacity: 0;
+    transform: translateX(16px) scale(0.98);
 }
 
 .drag-move {
-    transition: all 0.65s ease;
+    transition: transform var(--dur-slow) var(--ease);
+}
+
+// Mientras se arrastra, las tareas se recolocan sin animar: si se movieran bajo el puntero,
+// la mitad sobre la que cae cambiaría a cada fotograma y la tarea iría y vendría.
+.todo-list.is-dragging .drag-move {
+    transition: none;
 }
 
 /* End drag css */
@@ -434,7 +454,6 @@ h1 {
 .tips {
     margin-top: 8px;
     padding-left: 12px;
-    transition: all 0.2s;
 }
 .empty-tips{
     text-align: left;
@@ -480,8 +499,6 @@ h1 {
     overflow-wrap: break-word;
     padding-left: 56px;
     padding-right: 56px;
-    -webkit-transition: all 0.25s;
-    transition: all 0.25s;
     border: 0;
 }
 
@@ -504,7 +521,6 @@ h1 {
     cursor: pointer;
     background: var(--accent);
     color: var(--on-accent);
-    transition: all 0.25s;
     font-size: 18px;
 
     @include respond-to('md') {
@@ -567,7 +583,6 @@ h1 {
     display: block;
     cursor: pointer;
     border: var(--border);
-    transition: all 0.2s;
     background: var(--surface);
 }
 
@@ -750,7 +765,6 @@ h1 {
         align-items: center;
         justify-items: flex-start;
         cursor: pointer;
-        transition: all 0.3s;
         img{
             width:auto;height:40px;display: inline-block;
             border-radius: 48px;
@@ -773,7 +787,6 @@ h1 {
     top: 36px;
     right: 24px;
     z-index: 999;
-    transition: 0.25s;
     border-radius: 8px;
     -webkit-border-radius: 8px;
     -moz-border-radius: 8px;
@@ -965,7 +978,6 @@ a.inspiration:focus{
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     text-align: center;
-    transition: all 0.3s;
     overflow: hidden;
     z-index: 999;
     @include respond-to('md') {
@@ -1034,7 +1046,7 @@ a.inspiration:focus{
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.2s, border-color 0.3s;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur) var(--ease);
 
     &:hover {
         background: color-mix(in srgb, var(--accent) 24%, var(--surface));
@@ -1076,7 +1088,7 @@ a.inspiration:focus{
     width: 14px;
     height: 14px;
     transform: rotate(180deg); // abierto: apunta arriba (plegar)
-    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+    transition: transform var(--dur) var(--ease-out);
 
     .side-bar.folded & {
         transform: none;
@@ -1087,7 +1099,7 @@ a.inspiration:focus{
     display: grid;
     grid-template-rows: 1fr;
     width: 100%;
-    transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+    transition: grid-template-rows var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease);
 
     .side-bar.folded & {
         grid-template-rows: 0fr;
@@ -1107,7 +1119,7 @@ a.inspiration:focus{
 
 .todo-footer-box {
     position: relative;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform var(--dur) var(--ease-out);
 
     .side-bar.folded & {
         transform: translateY(-8px);
@@ -1131,7 +1143,6 @@ a.inspiration:focus{
 .todo-func-list li {
     cursor: pointer;
     margin: 0 auto;
-    transition: all .25s;
     width: 100%;
     @include respond-to('md') {
         margin: 0;
@@ -1140,7 +1151,6 @@ a.inspiration:focus{
 }
 
 .todo-func-list li input {
-    transition: all 0.25s;
     width: 100%;
     border-radius: 0;
     border:0;
@@ -1233,20 +1243,17 @@ a.inspiration:focus{
 
 //animation
 .animated {
-    -webkit-animation-duration: .5s;
-    animation-duration: .5s;
-    -webkit-animation-fill-mode: both;
+    animation-duration: var(--dur);
+    animation-timing-function: var(--ease-out);
     animation-fill-mode: both;
-    -webkit-animation-timing-function: ease-in-out;
-    animation-timing-function: ease-in-out
 }
 
 .tips-enter-active {
-    transition: all .75s ease;
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
 
 .tips-leave-active {
-    transition: all .35s cubic-bezier(1.0, 0.5, 0.8, 1.0);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .tips-enter-from,
@@ -1323,86 +1330,27 @@ a.inspiration:focus{
 }
 
 
+// Paneles, menús y diálogos: todos aparecen y se van igual (crecen un poco desde su
+// origen y se funden). Se van con <Transition name="pop"> o con .closing en el diálogo.
 .popIn {
-    -webkit-animation-name: popIn;
-    animation-name: popIn
+    animation-name: pop-in;
 }
 
-@keyframes popIn {
-    0% {
-        -webkit-transform: scale3d(0, 0, 0);
-        transform: scale3d(0, 0, 0);
-        opacity: 0
-    }
-
-    20% {
-        opacity: 1
-    }
-
-    40% {
-        -webkit-animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
-        animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
-        -webkit-transform: scale3d(1.08, 1.08, 1.08);
-        transform: scale3d(1.08, 1.08, 1.08)
-    }
-
-    60% {
-        -webkit-animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1)
-    }
-
-    80% {
-        -webkit-animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        -webkit-transform: scale3d(1.03, 1.03, 1.03);
-        transform: scale3d(1.03, 1.03, 1.03)
-    }
-
-    100% {
-        -webkit-animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1)
-    }
+.pop-leave-active {
+    animation: pop-out var(--dur-fast) var(--ease) both;
 }
 
-
-.popOut {
-    -webkit-animation-name: popOut;
-    animation-name: popOut;
-    -webkit-animation-duration: 0.5s;
-    animation-duration: 0.5s
-}
-
-@keyframes popOut {
-    0% {
-        -webkit-animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        -webkit-transform: scale3d(1, 1, 1);
-        transform: scale3d(1, 1, 1)
-    }
-
-    60% {
-        -webkit-animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        -webkit-transform: scale3d(1.08, 1.08, 1.08);
-        transform: scale3d(1.08, 1.08, 1.08)
-    }
-
-    80% {
-        opacity: 1;
-        -webkit-animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
-        animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1)
-    }
-
-    100% {
+@keyframes pop-in {
+    from {
         opacity: 0;
-        -webkit-animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
-        animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
-        -webkit-transform: scale3d(0.3, 0.3, 0.3);
-        transform: scale3d(0.3, 0.3, 0.3)
+        transform: scale(0.96) translateY(-4px);
+    }
+}
+
+@keyframes pop-out {
+    to {
+        opacity: 0;
+        transform: scale(0.96) translateY(-4px);
     }
 }
 
@@ -1432,7 +1380,11 @@ a.inspiration:focus{
     padding: 24px;
     position: relative;
     font-family: var(--font-body);
-    animation: popIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation: pop-in var(--dur) var(--ease-out) both;
+
+    &.closing {
+        animation: pop-out var(--dur-fast) var(--ease) both;
+    }
 }
 
 .custom-alert-title {
@@ -1462,7 +1414,6 @@ a.inspiration:focus{
     color: var(--on-accent);
     cursor: pointer;
     font-weight: 600;
-    transition: all 0.35s;
 }
 
 .custom-alert-btn:hover {
@@ -1978,4 +1929,29 @@ a.inspiration:focus{
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
+    // el péndulo, quieto y recto (no a mitad de oscilación); los botones no se hunden
+    .logo-pendulum {
+        animation: none !important;
+    }
+
+    :root {
+        --press: none;
+    }
+}
+
+// Completar: el check aparece con un pequeño salto, igual en todos los temas
+.btn-unfinish {
+    animation: check-pop var(--dur) var(--ease-out);
+}
+
+@keyframes check-pop {
+    from { transform: scale(0.6); }
+}
+
+// Cambio de tema (View Transitions): fundido con la duración del tema
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: var(--dur-slow);
+    animation-timing-function: var(--ease);
 }

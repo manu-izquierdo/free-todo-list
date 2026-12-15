@@ -10,6 +10,15 @@
     --shadow-reverse: calc(var(--shadow-x) * -1) var(--shadow-y) 0 var(--line);
     --shadow: var(--shadow-x) var(--shadow-y) 0 var(--line);
     --on-accent: var(--ink);
+    // movimiento: mismas duraciones y curvas para todo lo equivalente dentro de un tema
+    --dur-fast: 140ms;                          // pasar el ratón, pulsar, foco
+    --dur: 240ms;                               // abrir y cerrar paneles y menús
+    --dur-slow: 380ms;                          // entrada y salida de tareas, cambio de tema
+    --ease: cubic-bezier(0.2, 0, 0, 1);         // cambios de estado
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);  // lo que aparece (frena al llegar)
+    --press: scale(0.97);                       // cómo se hunde un botón al pulsarlo
+    --transition: var(--dur-fast) var(--ease);
+
     // logo «ToDo.» (AppLogo): valores sobrios; cada tema les da su toque
     --logo-font: var(--font-title);
     --logo-weight: 750;

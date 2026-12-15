@@ -53,7 +53,10 @@
     --logo-jitter: 0.45;
     --logo-bob: #ff7ab0;
     --logo-string: rgba(169, 155, 255, 0.55);
-    --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    // movimiento suave, como iOS
+    --dur: 280ms;
+    --dur-slow: 420ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
     // colores de las listas
     --list-red: #ff453a;

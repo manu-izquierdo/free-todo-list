@@ -54,7 +54,13 @@
     --logo-nail-radius: 1px;
     --logo-swing: 24deg;
     --logo-swing-dur: 1.8s;
-    --transition: 0.35s ease;
+    // movimiento seco, con un pequeño rebote al aparecer; al pulsar, el botón baja hacia su sombra
+    --dur-fast: 120ms;
+    --dur: 220ms;
+    --dur-slow: 340ms;
+    --ease: cubic-bezier(0.3, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    --press: translate(2px, 2px);
 
     // colores de las listas
     --list-red: #ff8a8a;
