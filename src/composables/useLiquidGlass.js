@@ -218,8 +218,57 @@ function followPointer() {
   }
 }
 
+// Logo de cristal: cada letra se rellena con el fondo del tema (ver liquid-glass.scss). Para
+// que coincida con lo que hay detrás, se escribe en cada letra su posición en la ventana
+// (--gx/--gy, con un pequeño desplazamiento que hace de refracción) y el tamaño del fondo
+// fijo (--lg-vw/--lg-vh). Se recalcula al hacer scroll, al cambiar el tamaño de la ventana o
+// del logo y cuando cargan las fuentes; una vez por fotograma como mucho.
+const REFRACT_X = 3
+const REFRACT_Y = 5
+
+function followLogo() {
+  let frame = 0
+  const place = () => {
+    frame = 0
+    const bg = document.querySelector('.bg-pattern')
+    const letters = document.querySelectorAll('.logo-letter')
+    if (!bg || !letters.length) return
+    const box = bg.getBoundingClientRect()
+    for (const el of letters) {
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--gx', `${box.left + REFRACT_X - r.left}px`)
+      el.style.setProperty('--gy', `${box.top + REFRACT_Y - r.top}px`)
+      el.style.setProperty('--lg-vw', `${box.width}px`)
+      el.style.setProperty('--lg-vh', `${box.height}px`)
+    }
+  }
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(place)
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule, { passive: true })
+  const resize = new ResizeObserver(schedule)
+  // el logo puede no estar montado todavía cuando se activa el tema
+  requestAnimationFrame(() => {
+    const logo = document.querySelector('.logo')
+    if (logo) resize.observe(logo)
+    schedule()
+  })
+  document.fonts?.ready.then(schedule)
+  return () => {
+    window.removeEventListener('scroll', schedule)
+    window.removeEventListener('resize', schedule)
+    resize.disconnect()
+    cancelAnimationFrame(frame)
+    for (const el of document.querySelectorAll('.logo-letter')) {
+      for (const v of ['--gx', '--gy', '--lg-vw', '--lg-vh']) el.style.removeProperty(v)
+    }
+  }
+}
+
 let teardown = null
 let unfollow = null
+let unlogo = null
 
 /** Activa la refracción y el brillo mientras el tema activo sea Liquid Glass. Llamar una vez en App. */
 export function useLiquidGlass() {
@@ -232,10 +281,12 @@ export function useLiquidGlass() {
       if (on) {
         if (refraction && !teardown) teardown = setup()
         if (!unfollow) unfollow = followPointer()
+        if (!unlogo) unlogo = followLogo()
       } else {
         teardown?.()
         unfollow?.()
-        teardown = unfollow = null
+        unlogo?.()
+        teardown = unfollow = unlogo = null
       }
     },
     { immediate: true },

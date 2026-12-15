@@ -53,12 +53,26 @@
     --prio-med: #ff9f0a;
     --prio-low: #32d74b;
 
-    --logo-face: #1c1c24;
-    --logo-line: var(--ink);
-    --logo-shade: #4da3ff;
 
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    // logo: letras de cristal claras y gota azul
+    --logo-font: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --logo-weight: 700;
+    --logo-tracking: 0.01em;
+    --logo-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0.62));
+    --logo-rim: rgba(255, 255, 255, 0.5);
+    --logo-effect:
+        saturate(1.6) brightness(1.15)
+        drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.8))
+        drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+    --logo-jitter: 0.25;
+    --logo-bob: radial-gradient(circle at 34% 30%, #fff 0 14%, #9cc3ff 40%, #2f7bff 100%);
+    --logo-bob-size: .24em;
+    --logo-string: rgba(255, 255, 255, 0.45);
+    --logo-swing: 12deg;
+    --logo-swing-dur: 3s;
+    --logo-swing-ease: cubic-bezier(.34, 0, .2, 1);
     --transition: 0.35s cubic-bezier(0.3, 1.3, 0.4, 1);
 
     --list-red: #ff453a;

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLang } from '../composables/useLang'
-import AppIcon from './AppIcon.vue'
+import AppLogo from './AppLogo.vue'
 import PriorityButton from './PriorityButton.vue'
 import { parseQuickPriority } from '../composables/useTodos'
 
@@ -43,27 +43,7 @@ function addTodo() {
 <template>
   <div class="todo-input">
     <h1 class="title">
-      <AppIcon name="todo" class="title-1" role="img" aria-hidden="false" aria-label="Todo" />
-      <div class="ani-vector">
-        <span></span>
-        <span></span>
-      </div>
-      <div class="pendulums" aria-hidden="true">
-        <div class="pendulum">
-          <div class="bar"></div>
-          <div class="motion">
-            <div class="string"></div>
-            <div class="weight"></div>
-          </div>
-        </div>
-        <div class="pendulum shadow">
-          <div class="bar"></div>
-          <div class="motion">
-            <div class="string"></div>
-            <div class="weight"></div>
-          </div>
-        </div>
-      </div>
+      <AppLogo />
     </h1>
     <div class="add-content-wrapper">
       <input

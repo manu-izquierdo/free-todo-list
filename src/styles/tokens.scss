@@ -10,9 +10,23 @@
     --shadow-reverse: calc(var(--shadow-x) * -1) var(--shadow-y) 0 var(--line);
     --shadow: var(--shadow-x) var(--shadow-y) 0 var(--line);
     --on-accent: var(--ink);
-    --logo-face: var(--surface);
-    --logo-line: var(--line);
-    --logo-shade: var(--highlight);
+    // logo «ToDo.» (AppLogo): valores sobrios; cada tema les da su toque
+    --logo-font: var(--font-title);
+    --logo-weight: 750;
+    --logo-tracking: 0.01em;
+    --logo-fill: var(--ink);            // pintura de las letras: color o degradado
+    --logo-effect: none;                // filter de letras y péndulo (sombra, contorno…)
+    --logo-jitter: 0.35;                // cuánto se tuercen las letras (0 = rectas)
+    --logo-rot: 1;                      // 0 = solo suben y bajan, sin girar
+    --logo-bob: var(--highlight);       // la bola del péndulo (el punto final)
+    --logo-bob-size: .22em;
+    --logo-bob-radius: 50%;
+    --logo-string: color-mix(in srgb, var(--ink) 45%, transparent); // hilo y clavo
+    --logo-string-w: 1.2px;
+    --logo-nail-radius: 50%;
+    --logo-swing: 14deg;                // amplitud, duración y curva de la oscilación
+    --logo-swing-dur: 2.4s;
+    --logo-swing-ease: cubic-bezier(.45, 0, .55, 1);
     --swatch-bg: var(--bg);
 
     // colores de las listas (los temas los ajustan a su paleta)

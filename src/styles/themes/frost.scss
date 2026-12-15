@@ -46,12 +46,16 @@
     --prio-med: #b25000;
     --prio-low: #248a3d;
 
-    --logo-face: #fff;
-    --logo-line: var(--ink);
-    --logo-shade: #7aa2ff;
 
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    // logo: tinta azul mate grabada sobre el cristal esmerilado (sin brillo), punto rosa
+    --logo-weight: 700;
+    --logo-fill: linear-gradient(180deg, #1f4fd8, #4a3fc9);
+    --logo-effect: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
+    --logo-jitter: 0.45;
+    --logo-bob: #ff4d8d;
+    --logo-string: rgba(74, 63, 201, 0.5);
     --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 
     // colores de las listas
@@ -214,20 +218,6 @@
     .lang-toggle:hover,
     .lang-toggle[aria-expanded="true"] {
         border-color: var(--edge);
-    }
-
-    // Decoración del título en tonos suaves
-    .ani-vector span {
-        border: 1.5px solid var(--ink);
-    }
-
-    .pendulum {
-        &::after { border-width: 2px; border-color: var(--ink); }
-        .bar,
-        .weight { border-width: 2px; border-color: var(--ink); }
-        .weight { background: var(--logo-shade); }
-        .bar { background: var(--surface-2); }
-        .string { background: var(--ink); width: 2px; }
     }
 }
 

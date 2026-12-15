@@ -60,12 +60,28 @@
     --prio-med: #f08a00;
     --prio-low: #28a745;
 
-    --logo-face: #fff;
-    --logo-line: var(--ink);
-    --logo-shade: #6f9bff;
 
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    // logo: letras de cristal (las reglas de liquid-glass.scss las rellenan con el fondo
+    // refractado) y una gota de cristal azul como péndulo
+    --logo-font: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --logo-weight: 700;
+    --logo-tracking: 0.01em;
+    --logo-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38) 45%, rgba(255, 255, 255, 0.5));
+    --logo-rim: rgba(255, 255, 255, 0.7);
+    --logo-effect:
+        saturate(1.5)
+        drop-shadow(0 0 0.6px rgba(20, 24, 60, 0.75))
+        drop-shadow(0 1px 2px rgba(20, 24, 60, 0.25))
+        drop-shadow(0 8px 16px rgba(20, 24, 60, 0.22));
+    --logo-jitter: 0.25;
+    --logo-bob: radial-gradient(circle at 34% 30%, #fff 0 14%, #9cc3ff 40%, #0a64ff 100%);
+    --logo-bob-size: .24em;
+    --logo-string: rgba(20, 24, 60, 0.3);
+    --logo-swing: 12deg;
+    --logo-swing-dur: 3s;
+    --logo-swing-ease: cubic-bezier(.34, 0, .2, 1);
     // muelle: los controles se pasan un poco y vuelven, como en iOS
     --transition: 0.35s cubic-bezier(0.3, 1.3, 0.4, 1);
 
@@ -80,6 +96,20 @@
 // ---------- Reglas propias de Liquid Glass (claro y oscuro) ----------
 
 [data-theme^="liquid-glass"] {
+    // Logo de cristal: cada letra se rellena con el mismo fondo que tiene detrás, unos
+    // píxeles desplazado (la refracción), aclarado por --logo-glass y con un canto claro.
+    // useLiquidGlass escribe en cada letra --gx/--gy (su posición en la ventana) y
+    // --lg-vw/--lg-vh (el tamaño de .bg-pattern) para que el fondo coincida.
+    .logo-letter {
+        --logo-rim-w: .5px;
+        background: var(--logo-glass), var(--bg-pattern), var(--bg);
+        background-size: auto, 22px 22px, var(--lg-vw, 100vw) var(--lg-vh, 100vh), var(--lg-vw, 100vw) var(--lg-vh, 100vh), var(--lg-vw, 100vw) var(--lg-vh, 100vh), var(--lg-vw, 100vw) var(--lg-vh, 100vh);
+        background-position: 0 0, var(--gx, 0) var(--gy, 0), var(--gx, 0) var(--gy, 0), var(--gx, 0) var(--gy, 0), var(--gx, 0) var(--gy, 0), var(--gx, 0) var(--gy, 0);
+        background-repeat: no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+
     .bg-pattern {
         background-size: var(--bg-pattern-size);
         background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;

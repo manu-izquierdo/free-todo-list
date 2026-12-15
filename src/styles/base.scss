@@ -213,51 +213,111 @@ h1 {
 }
 
 
-.title{
-    position: relative;
-    font-weight: 800;
-    -webkit-text-stroke: 2px var(--line);
-    color:var(--surface-2);
-    text-shadow: 4px 4px 0 var(--ink);
-    letter-spacing: 1px;
-    font-size: 44px;
-    margin:0 auto 12px;
-    width: 200px;
-}
-.title{
-    img, svg{
-     display: inline-block;
-     width: auto;
-     height: 52px;
-     padding:0;
-    }
-
-}
-.ani-vector{
-    position: absolute;
-    left:-60px;
-    top:4px;
+// ---------- Logo «ToDo.» (AppLogo) ----------
+// Todo sale de los tokens --logo-* (tokens.scss y cada tema).
+.title {
     display: flex;
     justify-content: center;
-    align-items: center;
-    @include respond-to('md') {
-        top: 24px;
-    }
-    span{
-        transform:rotateZ(45deg);
-        margin:0 7px;
-        width: 10px;
-        height: 10px;
-        border:2px solid var(--line);
-        background-color: var(--accent);
-        display: inline-block;
-        border-radius: 1px;
-        animation: zooming 8s ease-in-out infinite;
-        &:nth-child(2){
-                animation-delay: 2s;
-        }
+    margin: 0 auto 14px;
+    font-size: 52px;
+    line-height: 1;
 
+    @include respond-to('md') {
+        font-size: 38px;
     }
+}
+
+.logo {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    padding: .12em .1em .14em;
+}
+
+.logo-word {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    font-family: var(--logo-font);
+    font-weight: var(--logo-weight);
+    letter-spacing: var(--logo-tracking);
+    filter: var(--logo-effect);
+    // Las letras se pintan juntas en una capa propia. Sin esto, Chrome con aceleración
+    // gráfica puede subir a otra capa la letra que queda junto al péndulo (que se anima)
+    // y entonces su relleno con background-clip: text no se pinta.
+    will-change: transform;
+}
+
+// Cada letra lleva su pintura y su giro (el degradado y la irregularidad van por letra)
+.logo-letter {
+    display: inline-block;
+    font-style: normal;
+    padding: 0 .03em .08em;
+    background: var(--logo-fill);
+    background-size: var(--logo-fill-size, auto);
+    background-position: var(--logo-fill-pos, 0 0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: var(--logo-rim-w, 0) var(--logo-rim, transparent);
+    transform:
+        translateY(calc(var(--dy) * var(--logo-jitter) * 1px))
+        rotate(calc(var(--r) * var(--logo-jitter) * var(--logo-rot) * 1deg));
+}
+
+// El punto final: una bola que cuelga de un hilo y oscila. Gira en su propia capa, con su
+// propio filtro, así que la animación no vuelve a pintar las letras.
+.logo-pendulum {
+    position: relative;
+    display: inline-block;
+    width: .3em;
+    height: .74em; // ~ la altura de las mayúsculas: la bola queda sobre la línea base
+    margin-left: .1em;
+    transform-origin: 50% 0;
+    filter: var(--logo-effect);
+    animation: logo-swing var(--logo-swing-dur) var(--logo-swing-ease) infinite alternate;
+    will-change: transform;
+
+    // el hilo
+    &::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: .16em;
+        width: var(--logo-string-w);
+        transform: translateX(-50%);
+        background: var(--logo-string);
+    }
+
+    // el clavo del que cuelga
+    &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: .09em;
+        height: .09em;
+        transform: translate(-50%, -50%) rotate(45deg);
+        border-radius: var(--logo-nail-radius);
+        background: var(--logo-string);
+    }
+}
+
+.logo-bob {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: var(--logo-bob-size);
+    height: var(--logo-bob-size);
+    transform: translateX(-50%);
+    border-radius: var(--logo-bob-radius);
+    background: var(--logo-bob);
+}
+
+@keyframes logo-swing {
+    from { transform: rotate(calc(var(--logo-swing) * -1)); }
+    to { transform: rotate(var(--logo-swing)); }
 }
 
 .todo-list li {
@@ -1171,117 +1231,6 @@ a.inspiration:focus{
     color: var(--on-accent);
 }
 
-#panda{
-    position:absolute;
-    width:200px;
-    height:200px;
-    right:-72px;
-    bottom:-2px;
-}
-//pendulums
-
-.pendulums{
-    position:absolute;
-    width:50px;
-    height:72px;
-    right:-56px;
-    bottom:-2px;
-    perspective:640px;
-  }
-
-  .pendulum{
-    position:absolute;
-    width:50px;
-    height:70px;
-    right:44%;
-    bottom:0;
-    left:50%;
-    transform: translateZ(-300px) translateX(-50%);
-    &:after{
-        content:"";
-        width: 8px;
-        height: 8px;
-        background-color: var(--accent);
-        position: absolute;
-        top:2px;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        transform: rotate(45deg);
-        border: 3px solid var(--line);
-    }
-  }
-
-  .pendulum.shadow{
-      display: none;
-    top:263%;
-    left:-65%;
-    bottom:0;
-    transform-origin: 50% 0;
-  transform:translateX(-50%) scaleY(-1) scaleZ(2) rotateY(-30deg) rotateX(-75deg) translateZ(300px);
-  }
-
-  .pendulum .bar{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    top:-5px;
-    display:block;
-    width: 26px;
-    height:30px;
-    background: var(--ok-soft);
-    border:3px solid var(--line);
-    border-radius: 15px;
-    border-top-left-radius: 2px;
-    border-top-right-radius: 2px;
-  }
-
-  .pendulum .string{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    width:3px;
-    height:72px;
-    background:var(--line);
-  }
-
-  .pendulum .weight{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    bottom:14px;
-    width:26px;
-    height:26px;
-    border-radius:50%;
-    background: var(--highlight);
-    border:3px solid var(--line);
-  }
-
-  .pendulum .motion{
-    position:absolute;
-    height:90px;
-    width:50px;
-    transform-origin:50% 10px;
-    animation: swing 1800ms infinite ease-in-out;
-  }
-
-  .pendulum.shadow .bar, .pendulum.shadow .string, .pendulum.shadow .weight{
-    background: var(--line);
-  }
-  @keyframes swing{
-    0%{
-    transform:rotate(-45deg);
-    }
-    50%{
-
-    transform:rotate(45deg);
-    }
-    100%{
-
-    transform:rotate(-45deg);
-    }
-  }
-//End Pendulums
 //animation
 .animated {
     -webkit-animation-duration: .5s;
@@ -1373,34 +1322,6 @@ a.inspiration:focus{
     }
 }
 
-.zooming{
-    animation: zooming 1.5s ease-in-out infinite;
-}
-@keyframes zooming {
-    0% {
-        transform: scale(1) rotateZ(45deg);
-    }
-
-    20% {
-        transform: scale(1) rotateZ(45deg);
-    }
-
-    30% {
-        transform: scale(1) rotateZ(135deg);
-    }
-
-    70% {
-        transform: scale(1) rotateZ(135deg);
-    }
-
-    80% {
-        transform: scale(1) rotateZ(45deg);
-    }
-
-    100% {
-        transform: scale(1) rotateZ(45deg);
-    }
-}
 
 .popIn {
     -webkit-animation-name: popIn;

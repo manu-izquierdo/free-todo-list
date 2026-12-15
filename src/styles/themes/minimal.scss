@@ -43,12 +43,11 @@
     --prio-med: #d97706;
     --prio-low: #16a34a;
 
-    --logo-face: #ffffff;
-    --logo-line: var(--ink);
-    --logo-shade: #d4d4d8;
 
     --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: var(--font-body);
+    // logo: tinta y un punto azul que oscila
+    --logo-bob: #2563eb;
     --transition: 0.2s ease;
 
     --list-red: #ef4444;

@@ -43,12 +43,16 @@
     --prio-med: #ff9f0a;
     --prio-low: #32d74b;
 
-    --logo-face: #1c1c24;
-    --logo-line: var(--ink);
-    --logo-shade: #4da3ff;
 
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-title: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Segoe UI", system-ui, sans-serif;
+    // logo: tinta azul clara mate, punto rosa
+    --logo-weight: 700;
+    --logo-fill: linear-gradient(180deg, #8fc0ff, #a99bff);
+    --logo-effect: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.5));
+    --logo-jitter: 0.45;
+    --logo-bob: #ff7ab0;
+    --logo-string: rgba(169, 155, 255, 0.55);
     --transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 
     // colores de las listas
