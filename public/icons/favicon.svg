@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .tile { fill: #18181b; } .t { fill: #fafafa; } .dot { fill: #60a5fa; }
+    @media (prefers-color-scheme: dark) { .tile { fill: #f4f4f5; } .t { fill: #18181b; } .dot { fill: #2563eb; } }
+  </style>
+  <rect class="tile" width="32" height="32" rx="8"/>
+  <g class="t" transform="rotate(-7 14 16)">
+    <rect x="6.5" y="7" width="15" height="4.6" rx="1.4"/>
+    <rect x="11.7" y="7" width="4.6" height="17.5" rx="1.4"/>
+  </g>
+  <circle class="dot" cx="23.6" cy="22.4" r="2.9"/>
+</svg>
