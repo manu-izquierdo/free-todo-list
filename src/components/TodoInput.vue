@@ -42,9 +42,10 @@ function addTodo() {
 
 <template>
   <div class="todo-input">
-    <h1 class="title">
+    <!-- el logo no es el h1: el h1 de la página es el de la sección indexable (seo/plugin.js) -->
+    <div class="title">
       <AppLogo />
-    </h1>
+    </div>
     <div class="add-content-wrapper">
       <input
         v-model="newTodoTitle"

@@ -178,6 +178,12 @@ h1 {
 
 //main
 .todo-app{margin:0 auto;}
+
+// Hasta que la app se monta, su hueco ocupa la pantalla: así la sección indexable, que ya
+// viene en el HTML, no aparece arriba y luego salta hacia abajo (CLS).
+.todo-app:empty {
+    min-height: 100vh;
+}
 .header{margin:0 auto 24px;
     @include respond-to('md') {
         margin:0 auto 16px;
@@ -1978,6 +1984,110 @@ a.inspiration:focus{
     animation-timing-function: var(--ease);
 }
 
+// ---------- Sección indexable (seo/plugin.js) ----------
+// Debajo de la app: H1 con la búsqueda principal, ventajas y preguntas plegables. Discreta,
+// en una tarjeta del tema (sobre fondos con color o dibujo el texto sigue siendo legible).
+.seo {
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    margin-top: 8px;
+    margin-bottom: 40px;
+    padding: 22px 26px 16px;
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+
+    @include respond-to('md') {
+        padding: 18px 16px 12px;
+    }
+
+    a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+}
+
+.seo-title {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-family: var(--font-title);
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.seo-h2 {
+    margin: 18px 0 8px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.seo-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    @include respond-to('sm') {
+        grid-template-columns: 1fr;
+    }
+    gap: 10px 22px;
+    list-style: none;
+
+    strong {
+        display: block;
+        color: var(--ink);
+    }
+}
+
+.seo-faq details {
+    border-top: 1px solid var(--line);
+
+    &:last-child {
+        border-bottom: 1px solid var(--line);
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        color: var(--ink);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::before {
+            content: '+';
+            flex-shrink: 0;
+            width: 1em;
+            font-weight: 700;
+            text-align: center;
+            transition: transform var(--dur-fast) var(--ease);
+        }
+    }
+
+    &[open] summary::before {
+        transform: rotate(45deg);
+    }
+
+    p {
+        padding: 0 0 12px calc(1em + 10px);
+    }
+}
+
+.seo-langs {
+    margin-top: 14px;
+    font-size: 13px;
+}
+
 // ---------- Móvil y pantallas bajas ----------
 // Nada flota sobre las tareas: la paleta y los atajos suben a la barra de arriba (que se va
 // al hacer scroll) y sus paneles se abren como hojas inferiores con el fondo oscurecido.
@@ -2171,9 +2281,9 @@ a.inspiration:focus{
         padding-bottom: calc(16px + env(safe-area-inset-bottom));
     }
 
-    // la lista termina por encima del campo fijo: la última tarea se puede leer entera
-    .main {
-        margin-bottom: calc(120px + env(safe-area-inset-bottom));
+    // la página termina por encima del campo fijo: lo último se puede leer entero
+    body {
+        padding-bottom: calc(110px + env(safe-area-inset-bottom));
     }
 
     // tareas: sin menú contextual ni selección al mantener pulsado (sirve para arrastrar)
