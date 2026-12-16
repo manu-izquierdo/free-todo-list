@@ -184,7 +184,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 - `v-cloak` innecesario con Vite (SPA montada), pero el HTML inicial lleva un esqueleto con el fondo del tema para que no haya pantalla en blanco.
 - ~~PWA~~: descartada.
 - Accesibilidad: `aria-label` en todos los botones de icono, foco visible en cada tema, `prefers-reduced-motion` desactiva las animaciones y contraste AA comprobado en cada tema.
-- SEO: una página prerenderizada por idioma (`seo/plugin.js` y `seo/pages.js`) con `title` (< 60), `description` (< 155), canonical, `hreflang` recíproco + `x-default`, Open Graph traducido y JSON-LD (`WebApplication` + `FAQPage`); debajo de la app, una tarjeta con H1, ventajas y preguntas frecuentes plegables. `sitemap.xml` y `robots.txt` se generan en el build. Todas las URL absolutas salen de `SITE_URL` en `.env`.
+- SEO: una página prerenderizada por idioma (`seo/plugin.js` y `seo/pages.js`) con `title` «ToDo.» (solo la marca, por decisión de diseño), `description` (< 155), canonical, `hreflang` recíproco + `x-default`, Open Graph traducido y JSON-LD (`WebApplication` + `FAQPage`); debajo de la app, una tarjeta con H1, ventajas y preguntas frecuentes plegables. `sitemap.xml` y `robots.txt` se generan en el build. Todas las URL absolutas salen de `SITE_URL` en `.env`.
 
 ## 8. Fases (un commit o PR por fase)
 
