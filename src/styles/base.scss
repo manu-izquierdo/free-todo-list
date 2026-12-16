@@ -157,6 +157,25 @@ h1 {
     }
 }
 
+// El panel de atajos cuelga a la derecha de la lista (196 px + 28 de hueco). Cuando no cabe
+// (entre 769 y unos 1150 px de ancho), todo el bloque se desplaza a la izquierda lo justo;
+// con espacio de sobra sigue centrado.
+@media only screen and (min-width: 769px) {
+    .container {
+        --cw: 700px;
+        margin-left: max(16px, min(calc((100% - var(--cw)) / 2), calc(100% - var(--cw) - 240px)));
+        margin-right: auto;
+    }
+}
+
+@media only screen and (min-width: 769px) and (max-width: 992px) {
+    .container {
+        // por debajo de ~860 px la lista también estrecha para que quepa el panel
+        --cw: min(600px, calc(100vw - 272px));
+        max-width: var(--cw);
+    }
+}
+
 //main
 .todo-app{margin:0 auto;}
 .header{margin:0 auto 24px;
@@ -417,8 +436,11 @@ h1 {
     &:hover{
         background: var(--surface-2);
     }
-    @include respond-to('md') {
+    // por debajo de 992 px no cabe junto al lema (y está también en Atajos)
+    @include respond-to('lg') {
         .btn-allFinish{display: none;}
+    }
+    @include respond-to('md') {
         .bar-message-text{width: 100%;text-align: center;}
     }
 }
@@ -1955,3 +1977,4 @@ a.inspiration:focus{
     animation-duration: var(--dur-slow);
     animation-timing-function: var(--ease);
 }
+
