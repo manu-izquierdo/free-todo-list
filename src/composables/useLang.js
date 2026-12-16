@@ -2,14 +2,13 @@ import { watchEffect } from 'vue'
 import { i18n, LANG_KEY, LANG_IN_PATH } from '../i18n'
 
 // Envoltorio fino sobre vue-i18n: un solo sitio para cambiar de idioma y mantener
-// <html lang> y el título de la página al día.
+// <html lang> al día (el título de la pestaña es siempre «ToDo.», ya viene en el HTML).
 const { locale, t, tm, rt } = i18n.global
 
 const HTML_LANG = { zh: 'zh-CN' }
 
 watchEffect(() => {
   document.documentElement.lang = HTML_LANG[locale.value] ?? locale.value
-  document.title = t('pageTitle')
 })
 
 /** Lista de textos (p. ej. los consejos de la lista vacía). */

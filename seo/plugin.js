@@ -9,12 +9,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { PAGES, LANG_CODES, FALLBACK_LANG } from './pages.js'
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const LANG_PATH = new RegExp(`^/(${LANG_CODES.join('|')})(/|/index\\.html)?$`)
 const LANG_PREFIX = new RegExp(`^/(${LANG_CODES.join('|')})/(?=(icons|img|fonts)/)`)
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const pageTitle = (lang) => JSON.parse(fs.readFileSync(path.join(ROOT, `src/i18n/${lang}.json`), 'utf8')).pageTitle
+// El título de la pestaña es solo la marca (las búsquedas van en description, og y el H1)
+const TITLE = 'ToDo.'
 // JSON dentro de <script>: que ningún texto pueda cerrar la etiqueta
 const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c')
 
@@ -29,7 +29,6 @@ function head(lang, site) {
   const p = PAGES[lang]
   const url = `${site}${lang}/`
   const image = `${site}img/og.jpg`
-  const title = pageTitle(lang)
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -54,7 +53,7 @@ function head(lang, site) {
       },
     ],
   }
-  return `<title>${esc(title)}</title>
+  return `<title>${TITLE}</title>
     <meta name="description" content="${esc(p.description)}">
     <link rel="canonical" href="${url}">
     ${alternates(site)}
@@ -109,7 +108,7 @@ function rootPage(site) {
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${esc(pageTitle(FALLBACK_LANG))}</title>
+    <title>${TITLE}</title>
     <meta name="description" content="${esc(PAGES[FALLBACK_LANG].description)}">
     <link rel="canonical" href="${site}${FALLBACK_LANG}/">
     ${alternates(site)}
