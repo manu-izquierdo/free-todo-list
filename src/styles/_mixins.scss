@@ -4,7 +4,10 @@ $breakpoints: (
     'xs': 'only screen and (max-width: 350px)',
     'sm': 'only screen and (max-width: 640px)',
     'md': 'only screen and (max-width: 768px)',
-    'lg': 'only screen and (max-width: 992px)'
+    'lg': 'only screen and (max-width: 992px)',
+    // pantallas estrechas o bajas (móvil en horizontal): los botones flotantes suben a la
+    // barra de arriba para no tapar tareas
+    'topbar': 'only screen and (max-width: 1100px), only screen and (max-height: 500px)'
 ) !default;
 
 @mixin respond-to($breakpoint) {

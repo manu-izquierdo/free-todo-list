@@ -23,6 +23,7 @@
     --surface: rgba(255, 255, 255, 0.34);
     --surface-2: rgba(255, 255, 255, 0.5);
     --surface-menu: rgba(250, 251, 255, 0.72); // menús y diálogos, sobre otro contenido
+    --surface-sheet: rgba(250, 251, 255, 0.9); // hoja inferior de Atajos (móvil), sobre las tareas
     --ink: #111114;
     --ink-muted: rgba(40, 40, 48, 0.82);
     --ink-soft: #46464e;
@@ -162,6 +163,13 @@
     .custom-alert,
     .popup {
         background: var(--surface-menu);
+    }
+
+    // Atajos abierto en el móvil: es una hoja sobre las tareas, como los menús
+    @media only screen and (max-width: 768px) {
+        .side-bar:not(.folded) {
+            background: var(--surface-sheet);
+        }
     }
 
     // Las tareas son contenido sobre el cristal, no cristal: un relleno blanco muy suave

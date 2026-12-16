@@ -16,6 +16,12 @@ const emit = defineEmits(['update:intention', 'update:sortMode', 'toggle', 'comp
 const { t } = useLang()
 
 const fileInput = ref(null)
+
+// En el móvil el panel abierto es una hoja inferior: Esc o tocar fuera la cierran
+const isSheet = () => matchMedia('(max-width: 768px)').matches
+function closeSheet() {
+  if (isSheet()) emit('toggle')
+}
 function onFile(e) {
   emit('import', e.target.files[0])
   e.target.value = '' // permite volver a importar el mismo archivo
@@ -23,7 +29,10 @@ function onFile(e) {
 </script>
 
 <template>
-  <div class="footer side-bar" :class="{ folded }">
+  <Transition name="fade">
+    <div v-if="!folded" class="sheet-backdrop side-backdrop" aria-hidden="true" @click="closeSheet"></div>
+  </Transition>
+  <div class="footer side-bar" :class="{ folded }" @keydown.esc="!folded && closeSheet()">
     <!-- cabecera: siempre "Atajos"; la flecha y aria-expanded dicen si está abierto -->
     <button
       type="button"

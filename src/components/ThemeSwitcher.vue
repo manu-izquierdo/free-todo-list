@@ -13,6 +13,10 @@ const { open, root, toggleBtn, toggle, onOptionKeydown, setOption } = usePopover
 
 <template>
   <div ref="root" class="theme-switcher">
+    <!-- en el móvil el panel es una hoja inferior: el fondo oscurecido la cierra -->
+    <Transition name="fade">
+      <div v-if="open" class="sheet-backdrop" aria-hidden="true" @click="toggle"></div>
+    </Transition>
     <Transition name="pop">
       <div
         v-if="open"

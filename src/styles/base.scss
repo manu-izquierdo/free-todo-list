@@ -1978,3 +1978,208 @@ a.inspiration:focus{
     animation-timing-function: var(--ease);
 }
 
+// ---------- Móvil y pantallas bajas ----------
+// Nada flota sobre las tareas: la paleta y los atajos suben a la barra de arriba (que se va
+// al hacer scroll) y sus paneles se abren como hojas inferiores con el fondo oscurecido.
+
+@include respond-to('topbar') {
+    .nav {
+        position: absolute;
+        top: calc(4px + env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+    }
+
+    .theme-toggle {
+        position: absolute;
+        top: calc(6px + env(safe-area-inset-top));
+        bottom: auto;
+        left: max(12px, env(safe-area-inset-left));
+        width: 44px;
+        height: 44px;
+    }
+
+    .theme-panel {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1002;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        max-height: 75vh;
+        overflow-y: auto;
+        padding: 22px max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+        border-bottom: 0;
+        border-radius: var(--radius) var(--radius) 0 0;
+        transform-origin: bottom center;
+
+        // asa de la hoja
+        &::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            width: 36px;
+            height: 4px;
+            margin-left: -18px;
+            border-radius: 2px;
+            background: var(--ink-soft);
+            opacity: 0.5;
+        }
+    }
+
+    .theme-option {
+        min-height: 44px;
+    }
+}
+
+.sheet-backdrop {
+    display: none;
+}
+
+@include respond-to('topbar') {
+    .theme-switcher .sheet-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        background: var(--overlay);
+    }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity var(--dur) var(--ease);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+// Hojas inferiores: entran desde abajo (el panel de temas y el de atajos)
+@include respond-to('topbar') {
+    .theme-panel.popIn {
+        animation-name: sheet-in;
+    }
+
+    .theme-panel.pop-leave-active {
+        animation-name: sheet-out;
+    }
+}
+
+@keyframes sheet-in {
+    from { transform: translateY(40%); opacity: 0; }
+}
+
+@keyframes sheet-out {
+    to { transform: translateY(40%); opacity: 0; }
+}
+
+@include respond-to('md') {
+    // la cabecera deja sitio a la fila de botones de arriba
+    .header {
+        padding-top: calc(8px + env(safe-area-inset-top));
+    }
+
+    .main {
+        position: static;
+    }
+
+    // Atajos plegado: una cápsula junto a la paleta, arriba a la izquierda
+    .side-bar.folded {
+        position: absolute !important;
+        top: calc(6px + env(safe-area-inset-top));
+        bottom: auto;
+        left: calc(max(12px, env(safe-area-inset-left)) + 52px);
+        right: auto;
+        width: auto;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+
+        .side-toggle {
+            min-height: 44px;
+            padding: 0 14px;
+        }
+    }
+
+    // Atajos abierto: hoja inferior por encima del campo de nueva tarea
+    .side-bar:not(.folded) {
+        position: fixed !important;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1002;
+        width: auto;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding-bottom: env(safe-area-inset-bottom);
+        border-bottom: 0;
+        border-radius: var(--radius) var(--radius) 0 0;
+        background: var(--surface-menu, var(--surface));
+        box-shadow: var(--shadow);
+        animation: sheet-in var(--dur) var(--ease-out) both;
+
+        .side-toggle {
+            min-height: 52px;
+            padding: 0 max(18px, env(safe-area-inset-left));
+        }
+
+        .todo-func-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: var(--border);
+        }
+
+        .todo-func-list li {
+            display: block;
+        }
+
+        .todo-func-list li input,
+        .todo-func-list.filter li:first-child input {
+            min-height: 48px;
+            border-top: 1px solid var(--line);
+        }
+
+        .todo-func-list li:nth-child(odd) input {
+            border-right: 1px solid var(--line);
+        }
+
+        .todo-func-list li:nth-child(odd):last-child {
+            grid-column: 1 / -1;
+
+            input {
+                border-right: 0;
+            }
+        }
+    }
+
+    .side-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        background: var(--overlay);
+    }
+
+    // Campo de nueva tarea: pegado abajo, por encima del teclado (--kb, de useKeyboardInset)
+    // y de la zona del gesto de inicio
+    .add-content-wrapper {
+        bottom: var(--kb, 0px);
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    // la lista termina por encima del campo fijo: la última tarea se puede leer entera
+    .main {
+        margin-bottom: calc(120px + env(safe-area-inset-bottom));
+    }
+}
+
+@include respond-to('xs') {
+    .side-bar:not(.folded) .todo-func-list {
+        grid-template-columns: 1fr;
+    }
+}
+
