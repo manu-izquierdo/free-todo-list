@@ -1,10 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useTheme } from '../composables/useTheme'
 
 // Iconos SVG en línea: así heredan el color del tema (currentColor / variables CSS)
 // en vez de quedar con el color fijo que tendrían en un <img>.
-// Un tema puede tener sus propios iconos en assets/icons/<tema>/<nombre>.svg.
+// Cada familia de temas puede tener su juego en assets/icons/<familia>/<nombre>.svg; lo que
+// falte sale del juego por defecto (Minimal, assets/icons/<nombre>.svg).
 const files = import.meta.glob(
   ['../assets/icons/*.svg', '../assets/icons/*/*.svg', '../assets/img/*.svg', '../assets/img/social/*.svg'],
   { query: '?raw', import: 'default', eager: true },
@@ -26,9 +27,27 @@ const icons = Object.fromEntries(
   }),
 )
 
+// Familia de iconos de cada tema (las variantes oscuras usan los mismos)
+const FAMILY = {
+  neobrutal: 'neobrutal',
+  'neobrutal-dark': 'neobrutal',
+  frost: 'frost',
+  'frost-dark': 'frost',
+  'liquid-glass': 'frost',
+  'liquid-glass-dark': 'frost',
+  pixel: 'pixel',
+}
+
 const props = defineProps({ name: { type: String, required: true } })
 const { theme } = useTheme()
-const icon = computed(() => icons[`${theme.value}/${props.name}`] ?? icons[props.name])
+// Un id propio por icono: si un SVG usa <mask id>, cada copia apunta a la suya (si no, todas
+// usarían la primera del documento y su animación).
+const uid = useId()
+const icon = computed(() => {
+  const found = icons[`${FAMILY[theme.value]}/${props.name}`] ?? icons[props.name]
+  if (!found.inner.includes('id="')) return found
+  return { ...found, inner: found.inner.replace(/(id="|url\(#)([\w-]+)/g, `$1$2-${uid}`) }
+})
 </script>
 
 <template>

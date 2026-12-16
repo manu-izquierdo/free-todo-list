@@ -679,11 +679,9 @@ h1 {
 }
 
 .btn-unfinish svg {
-    position: relative;
-    left: 4px;
-    top: 2px;
-    width: 26px;
-    height: auto;
+    display: block;
+    width: 20px;
+    height: 20px;
 }
 
 .btn-unfinish {
@@ -691,6 +689,9 @@ h1 {
     top: 16px;
     width: 30px;
     height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 20px;
     background: var(--ok);
     color: var(--on-accent);
@@ -717,8 +718,8 @@ h1 {
 
 .btn-restore svg {
     display: block;
-    width: 16px;
-    height: auto
+    width: 18px;
+    height: 18px;
 }
 
 .btn-allFinish {
@@ -1982,6 +1983,32 @@ a.inspiration:focus{
 ::view-transition-new(root) {
     animation-duration: var(--dur-slow);
     animation-timing-function: var(--ease);
+}
+
+// ---------- Iconos ----------
+// Juegos por familia de temas en assets/icons/<familia>/ (AppIcon); lo que falta sale del
+// de Minimal. Al completar, el check se dibuja (pathLength="1" + stroke-dashoffset); al
+// pasar por borrar, la x gira un cuarto de vuelta. Pixel lo hace a saltos (--ease-out es
+// steps()) y «reducir movimiento» lo deja todo quieto.
+.btn-unfinish .icon-draw {
+    stroke-dasharray: 1;
+    animation: icon-draw var(--dur-slow) var(--ease-out) both;
+}
+
+@keyframes icon-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.btn-delete .icon-x {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--dur) var(--ease-out);
+}
+
+.btn-delete:hover .icon-x,
+.btn-delete:focus-visible .icon-x {
+    transform: rotate(90deg);
 }
 
 // ---------- Sección indexable (seo/plugin.js) ----------
