@@ -151,8 +151,8 @@
         color: var(--on-accent);
 
         svg {
-            position: static;
-            width: 15px;
+            width: 16px;
+            height: 16px;
         }
     }
 
@@ -223,6 +223,33 @@
     }
 }
 
+
+// Frost y Liquid Glass usan iconos estilo SF Symbols (assets/icons/frost): completar es un
+// círculo lleno con el check calado y borrar, un círculo con una x. El icono ya es el círculo,
+// así que esos botones no llevan fondo ni borde propios.
+[data-theme^="frost"],
+[data-theme^="liquid-glass"] {
+    .btn-unfinish {
+        border-color: transparent;
+        background: transparent;
+        color: var(--accent);
+
+        svg {
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    .btn-delete {
+        border-color: transparent;
+        background: transparent;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+}
 
 // Sin backdrop-filter, una superficie al 55 % dejaría ver las manchas de color sin
 // difuminar detrás del texto: se usa una superficie opaca.
