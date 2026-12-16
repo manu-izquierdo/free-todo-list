@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-  <img src="docs/logo.svg" alt="TODO" width="260">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+  <img src="docs/logo.png" alt="ToDo." width="260">
 </picture>
 
 ### Tu lista de tareas, con el estilo que quieras
@@ -17,7 +17,7 @@ Sin registro, sin servidor y sin anuncios. Todo se queda en tu navegador.
 
 <br>
 
-<img src="docs/screenshots/hero.jpg" alt="Todo Temas en un portátil con el tema Minimal y en un móvil con Liquid Glass" width="100%">
+<img src="docs/screenshots/hero.jpg" alt="ToDo. en un portátil con el tema Minimal y en un móvil con Liquid Glass" width="100%">
 
 </div>
 
@@ -52,7 +52,7 @@ Baja, media o alta con el botón de barras, o escribiendo <code>!alta</code> al 
 <td valign="top">
 
 **🌍 5 idiomas**<br>
-Español, inglés, chino, alemán y francés, detectados según tu navegador.
+Español, inglés, chino, alemán y francés, cada uno con su página (/es/, /en/…); la raíz abre el de tu navegador.
 
 </td>
 </tr>
@@ -72,7 +72,7 @@ Funciona con teclado y lector de pantalla, contraste AA en todos los temas y res
 </tr>
 </table>
 
-También: arrastrar para reordenar, editar con doble clic, papelera con restaurar, filtros y un panel de atajos para completar o limpiar todo de golpe.
+También: arrastrar para reordenar, editar con doble clic, papelera con restaurar, filtros, un panel de atajos para completar o limpiar todo de golpe, e iconos y animaciones propios de cada tema.
 
 ### 🎨 Un clic, otro estilo
 
@@ -100,6 +100,8 @@ También: arrastrar para reordenar, editar con doble clic, papelera con restaura
 <div align="center">
 <img src="docs/screenshots/mobile.jpg" alt="La app en cuatro móviles: Minimal, Minimal oscuro, Liquid Glass y Pixel" width="100%">
 </div>
+
+Toca una tarea para editarla y mantenla pulsada para moverla. Los botones de temas y atajos van arriba para no tapar nada, sus paneles se abren desde abajo y el campo de nueva tarea queda siempre por encima del teclado.
 
 ### 🚀 Ejecutar en local
 
@@ -159,7 +161,7 @@ Low, medium or high with the bars button, or type <code>!high</code> when adding
 <td valign="top">
 
 **🌍 5 languages**<br>
-Spanish, English, Chinese, German and French, detected from your browser.
+Spanish, English, Chinese, German and French, each with its own page (/es/, /en/…); the root opens your browser's.
 
 </td>
 </tr>
@@ -179,7 +181,7 @@ Works with keyboard and screen readers, AA contrast in every theme, and honors r
 </tr>
 </table>
 
-Also: drag to reorder, double-click to edit, trash with restore, filters and a shortcuts panel to complete or clear everything at once.
+Also: drag to reorder, double-click to edit, trash with restore, filters, a shortcuts panel to complete or clear everything at once, and icons and motion made for each theme. On phones, tap a task to edit it and press and hold to move it.
 
 ### 🚀 Run locally
 
