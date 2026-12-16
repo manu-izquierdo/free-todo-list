@@ -68,6 +68,7 @@
     // refractado) y una gota de cristal azul como péndulo
     --logo-font: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --logo-weight: 700;
+    --logo-ink: transparent; // las letras se rellenan con el fondo refractado
     --logo-tracking: 0.01em;
     --logo-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38) 45%, rgba(255, 255, 255, 0.5));
     --logo-rim: rgba(255, 255, 255, 0.7);

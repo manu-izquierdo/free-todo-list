@@ -23,7 +23,8 @@
     --logo-font: var(--font-title);
     --logo-weight: 750;
     --logo-tracking: 0.01em;
-    --logo-fill: var(--ink);            // pintura de las letras: color o degradado
+    --logo-ink: var(--ink);             // color de las letras (transparent si van con --logo-fill)
+    --logo-fill: none;                  // degradado o imagen dentro de las letras (opcional)
     --logo-effect: none;                // filter de letras y péndulo (sombra, contorno…)
     --logo-jitter: 0.35;                // cuánto se tuercen las letras (0 = rectas)
     --logo-rot: 1;                      // 0 = solo suben y bajan, sin girar

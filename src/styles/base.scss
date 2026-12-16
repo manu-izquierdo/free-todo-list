@@ -295,7 +295,10 @@ h1 {
     background-position: var(--logo-fill-pos, 0 0);
     -webkit-background-clip: text;
     background-clip: text;
-    color: transparent;
+    // Con un color liso se pinta como texto normal: background-clip: text no siempre se
+    // pinta en Chrome (según la gráfica, una letra transformada puede quedar invisible),
+    // así que solo lo usan los temas con degradado o fondo dentro de las letras.
+    color: var(--logo-ink);
     -webkit-text-stroke: var(--logo-rim-w, 0) var(--logo-rim, transparent);
     transform:
         translateY(calc(var(--dy) * var(--logo-jitter) * 1px))

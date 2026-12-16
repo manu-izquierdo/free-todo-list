@@ -60,6 +60,7 @@
     // logo: letras de cristal claras y gota azul
     --logo-font: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --logo-weight: 700;
+    --logo-ink: transparent; // las letras se rellenan con el fondo refractado
     --logo-tracking: 0.01em;
     --logo-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0.62));
     --logo-rim: rgba(255, 255, 255, 0.5);
