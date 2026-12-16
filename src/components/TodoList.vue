@@ -176,6 +176,7 @@ function leave(el, done) {
       @uncomplete="store.markAsUncompleted(todo)"
       @remove="store.removeTodo(todo)"
       @restore="store.restoreTodo(todo)"
+      @purge="store.purgeTodo(todo)"
       @edit="startEdit(todo)"
       @update-title="store.setTitle(todo, $event)"
       @update-priority="store.setPriority(todo, $event)"

@@ -299,6 +299,15 @@ export function useTodos() {
       moveToFront([todo])
     },
 
+    // Borrar para siempre (solo desde la papelera)
+    purgeTodo(todo) {
+      state.todos = state.todos.filter((t) => t !== todo)
+    },
+
+    emptyTrash(listId = activeListId.value) {
+      state.todos = state.todos.filter((t) => !(t.removed && inList(t, listId)))
+    },
+
     clearCompleted(listId = activeListId.value) {
       const done = state.todos.filter((t) => inList(t, listId) && !t.removed && t.completed)
       done.forEach((t) => (t.removed = true))

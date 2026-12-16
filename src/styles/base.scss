@@ -1928,6 +1928,15 @@ a.inspiration:focus{
     padding-right: 92px;
 }
 
+// En la papelera, borrar para siempre ocupa el sitio de la prioridad (a la izquierda de restaurar)
+.btn-purge {
+    right: 50px;
+}
+
+.todo-item:has(.btn-purge) .todo-content {
+    padding-right: 92px;
+}
+
 // Franja lateral con el color de la prioridad
 // La franja es una sombra interior de una capa que cubre la tarea: así sigue la curva de
 // las esquinas redondeadas (una barra de 6px con radio grande quedaría recta y despegada).
@@ -2361,11 +2370,13 @@ a.inspiration:focus{
     }
 
     // prioridad y borrar, separados lo justo para que sus zonas de 44 px no se pisen
-    .item-priority {
+    .item-priority,
+    .btn-purge {
         right: 56px;
     }
 
-    .todo-item:has(.item-priority) .todo-content {
+    .todo-item:has(.item-priority) .todo-content,
+    .todo-item:has(.btn-purge) .todo-content {
         padding-right: 98px;
     }
 

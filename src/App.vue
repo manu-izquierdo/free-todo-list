@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import TodoInput from './components/TodoInput.vue'
 import TodoList from './components/TodoList.vue'
 import QuickActions from './components/QuickActions.vue'
@@ -64,6 +64,13 @@ async function clearCompleted() {
 async function clearAll() {
   if (await dialog.confirm(t('confirmClearAll'))) store.clearAll()
 }
+async function emptyTrash() {
+  if (await dialog.confirm(t('confirmEmptyTrash', recycleBin.value.length))) store.emptyTrash()
+}
+// Si la papelera se queda vacía (vaciada o todo restaurado), vuelve a la vista normal
+watch(() => recycleBin.value.length, (n) => {
+  if (!n && intention.value === 'removed') intention.value = 'all'
+})
 
 // ---- Eslogan (doble clic para editar) ----
 const slogan = computed(() => state.slogan || t('defaultSlogan'))
@@ -204,6 +211,7 @@ onMounted(() => {
       @complete-all="markAllAsCompleted"
       @clear-completed="clearCompleted"
       @clear-all="clearAll"
+      @empty-trash="emptyTrash"
       @export="exportData"
       @import="importData" />
   </div>

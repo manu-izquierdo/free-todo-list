@@ -10,7 +10,7 @@ defineProps({
   editing: { type: Boolean, default: false },
   sortable: { type: Boolean, default: true },
 })
-const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit', 'update-title', 'update-priority', 'edit-done', 'edit-cancel'])
+const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'purge', 'edit', 'update-title', 'update-priority', 'edit-done', 'edit-cancel'])
 const { t } = useLang()
 
 const vFocus = { mounted: (el) => el.focus() }
@@ -54,12 +54,25 @@ function onContentClick(e) {
       :model-value="todo.priority"
       class="item-priority"
       @update:model-value="emit('update-priority', $event)" />
+    <!-- en la papelera: borrar para siempre ocupa el sitio de la prioridad -->
+    <div
+      v-if="todo.removed"
+      class="todo-btn btn-delete btn-purge"
+      role="button"
+      tabindex="0"
+      :aria-label="t('deleteForever')"
+      :title="t('deleteForever')"
+      @click="emit('purge')"
+      @keyup.enter="emit('purge')">
+      <AppIcon name="delete" />
+    </div>
     <div
       v-if="todo.removed"
       class="todo-btn btn-restore"
       role="button"
       tabindex="0"
       :aria-label="t('restore')"
+      :title="t('restore')"
       @click="emit('restore')"
       @keyup.enter="emit('restore')">
       <AppIcon name="restore" />

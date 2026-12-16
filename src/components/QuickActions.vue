@@ -12,7 +12,7 @@ defineProps({
   folded: { type: Boolean, required: true },
   sortMode: { type: String, required: true },
 })
-const emit = defineEmits(['update:intention', 'update:sortMode', 'toggle', 'complete-all', 'clear-completed', 'clear-all', 'export', 'import'])
+const emit = defineEmits(['update:intention', 'update:sortMode', 'toggle', 'complete-all', 'clear-completed', 'clear-all', 'empty-trash', 'export', 'import'])
 const { t } = useLang()
 
 const fileInput = ref(null)
@@ -113,6 +113,9 @@ function onFile(e) {
         </li>
         <li v-if="activeCount">
           <input type="button" class="btn-small clear-all" :value="t('clearAll')" @click="emit('clear-all')">
+        </li>
+        <li v-if="intention === 'removed' && trashCount">
+          <input type="button" class="btn-small empty-trash" :value="t('emptyTrash')" @click="emit('empty-trash')">
         </li>
       </ul>
       <ul class="todo-func-list datasave">
