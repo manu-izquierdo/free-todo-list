@@ -9,7 +9,7 @@
 
 Sin registro, sin servidor y sin anuncios. Todo se queda en tu navegador.
 
-[![Abrir la app](https://img.shields.io/badge/Abrir_la_app-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://manu-izquierdo.github.io/todo-temas/)
+[![Abrir la app](https://img.shields.io/badge/Abrir_la_app-18181b?style=for-the-badge&logo=googlechrome&logoColor=white)](https://manu-izquierdo.github.io/free-todo-list/)
 
 ![Vue 3](https://img.shields.io/badge/Vue_3-42b883?style=flat-square&logo=vuedotjs&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646cff?style=flat-square&logo=vite&logoColor=white) ![Sass](https://img.shields.io/badge/Sass-cc6699?style=flat-square&logo=sass&logoColor=white) ![Lighthouse](https://img.shields.io/badge/Lighthouse-99_%7C_100_%7C_100_%7C_100-0cce6b?style=flat-square&logo=lighthouse&logoColor=white) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-71717a?style=flat-square)
 
@@ -106,8 +106,8 @@ También: arrastrar para reordenar, editar con doble clic, papelera con restaura
 Necesitas [Node.js](https://nodejs.org/) 20 o superior.
 
 ```bash
-git clone https://github.com/manu-izquierdo/todo-temas.git
-cd todo-temas
+git clone https://github.com/manu-izquierdo/free-todo-list.git
+cd free-todo-list
 npm install
 npm run dev        # http://localhost:5173
 ```
@@ -186,8 +186,8 @@ Also: drag to reorder, double-click to edit, trash with restore, filters and a s
 You need [Node.js](https://nodejs.org/) 20 or later.
 
 ```bash
-git clone https://github.com/manu-izquierdo/todo-temas.git
-cd todo-temas
+git clone https://github.com/manu-izquierdo/free-todo-list.git
+cd free-todo-list
 npm install
 npm run dev        # http://localhost:5173
 ```

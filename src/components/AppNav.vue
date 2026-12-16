@@ -8,7 +8,7 @@ import LangSwitcher from './LangSwitcher.vue'
 const { t } = useLang()
 const popOpen = ref(false)
 
-const repo = 'https://github.com/manu-izquierdo/todo-temas'
+const repo = 'https://github.com/manu-izquierdo/free-todo-list'
 const original = 'https://github.com/ricocc/uiineed-todo-list'
 </script>
 

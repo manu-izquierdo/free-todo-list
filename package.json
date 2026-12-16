@@ -1,5 +1,5 @@
 {
-  "name": "todo-temas",
+  "name": "free-todo-list",
   "version": "2.0.0",
   "description": "Todo list sin login con temas, basada en uiineed-todo-list de Ricocc",
   "private": true,
@@ -11,13 +11,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/manu-izquierdo/todo-temas.git"
+    "url": "git+https://github.com/manu-izquierdo/free-todo-list.git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/manu-izquierdo/todo-temas/issues"
+    "url": "https://github.com/manu-izquierdo/free-todo-list/issues"
   },
-  "homepage": "https://github.com/manu-izquierdo/todo-temas#readme",
+  "homepage": "https://github.com/manu-izquierdo/free-todo-list#readme",
   "dependencies": {
     "vue": "^3.5.47",
     "vue-i18n": "^11.5.0"
