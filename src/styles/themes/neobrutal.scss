@@ -40,6 +40,7 @@
     --prio-low: #8cd4cb;
 
     --font-body: "DM Sans", "PingFang SC", "Lantinghei SC", "Microsoft YaHei", "HanHei SC", "Helvetica Neue", "Open Sans", Arial, "Hiragino Sans GB", STHeiti, "WenQuanYi Micro Hei", SimSun, sans-serif, HYWenHei-GEW;
+    --icon-fill: color-mix(in srgb, var(--highlight) 55%, var(--surface)); // relleno de los iconos (el contorno es currentColor)
     --font-title: var(--font-body);
     // logo: cara clara, contorno de tinta y sombra dura amarilla (como el original),
     // letras bailando y un péndulo rosa con su hilo grueso
