@@ -76,7 +76,9 @@ index.html               # incluye script inline de tema antes del CSS
 --danger        borrar / atrasada
 --prio-high --prio-med --prio-low
 --font-body --font-title
---transition    duración y easing base
+--dur-fast --dur --dur-slow   duraciones (estado, paneles, entrada/salida de tareas)
+--ease --ease-out             curvas (Pixel usa steps(); Liquid Glass, una elástica)
+--press                       cómo se hunde un botón al pulsarlo
 ```
 
 - Un tema puede añadir reglas propias en su archivo, por ejemplo `[data-theme="pixel"] .todo-item { image-rendering: pixelated; }`.
@@ -117,7 +119,7 @@ index.html               # incluye script inline de tema antes del CSS
 
 ### 3.3 Selector de temas
 
-- Botón circular fijo **abajo a la izquierda** (`position: fixed; left: 20px; bottom: 20px`), con el estilo del tema activo.
+- Botón circular fijo **abajo a la izquierda** (`position: fixed; left: 20px; bottom: 20px`), con el estilo del tema activo. En pantallas estrechas o bajas (≤ 1100 px de ancho o ≤ 500 de alto) sube a la barra de arriba y el panel se abre como hoja inferior.
 - Al pulsarlo se abre un panel hacia arriba con una tarjeta por tema: una miniatura con 3 colores y el nombre traducido.
 - Cambiar de tema hace una transición corta (`View Transitions API` si existe; si no, cambio directo).
 - Se cierra con Esc o al hacer clic fuera, y se puede manejar con teclado (flechas + Enter).
@@ -126,7 +128,7 @@ index.html               # incluye script inline de tema antes del CSS
 ## 4. Idiomas
 
 - Español (por defecto), inglés, chino, alemán y francés.
-- Detección: `localStorage['lang']`, después `navigator.language` y, por último, `es`. **Sin redirecciones** (el original recarga la página para el chino).
+- Cada idioma tiene su URL (`/es/`, `/en/`, `/de/`, `/fr/`, `/zh/`), generada en el build con su `<head>` y su contenido (ver §7). Manda el idioma de la URL; sin él (la raíz en desarrollo), `localStorage['lang']`, después `navigator.language` y, por último, `es`. La raíz publicada redirige al idioma guardado o del navegador, o a `/en/`. El selector navega a la URL del otro idioma.
 - Selector arriba a la derecha (sustituye el "En / 中").
 - Se traducen todos los textos de la interfaz: placeholder, botones, filtros, estados vacíos, alertas, nombres de temas, prioridades y fechas relativas ("hoy", "mañana", "atrasada"), usando `Intl.RelativeTimeFormat` y `Intl.DateTimeFormat`.
 - Se actualiza `<html lang>` al cambiar de idioma.
@@ -182,7 +184,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 - `v-cloak` innecesario con Vite (SPA montada), pero el HTML inicial lleva un esqueleto con el fondo del tema para que no haya pantalla en blanco.
 - ~~PWA~~: descartada.
 - Accesibilidad: `aria-label` en todos los botones de icono, foco visible en cada tema, `prefers-reduced-motion` desactiva las animaciones y contraste AA comprobado en cada tema.
-- SEO: `title` y `description` propios y `hreflang` innecesario (es una SPA en una sola URL).
+- SEO: una página prerenderizada por idioma (`seo/plugin.js` y `seo/pages.js`) con `title` (< 60), `description` (< 155), canonical, `hreflang` recíproco + `x-default`, Open Graph traducido y JSON-LD (`WebApplication` + `FAQPage`); debajo de la app, una tarjeta con H1, ventajas y preguntas frecuentes plegables. `sitemap.xml` y `robots.txt` se generan en el build. Todas las URL absolutas salen de `SITE_URL` en `.env`.
 
 ## 8. Fases (un commit o PR por fase)
 
@@ -195,6 +197,7 @@ Completar o desmarcar, editar con doble clic, papelera con restaurar, completar 
 7. **Prioridad** + ordenar (la fecha límite se descartó).
 8. **Tema Liquid Glass** (claro y oscuro), estilo iOS 26.
 9. **Revisión final:** accesibilidad, rendimiento (Lighthouse), SEO y README con capturas; después, publicación en GitHub Pages. Sin PWA.
+10. **Pulido:** logo «ToDo.» con péndulo, movimiento coherente con tokens, móvil (barra superior, hojas inferiores, tocar para editar, mantener para arrastrar, objetivos de 44 px), repo renombrado a `free-todo-list` con páginas por idioma para buscadores, e iconos propios por familia de temas.
 ## 9. Commits
 
 Commits previstos por fase (Conventional Commits, en inglés). Son una guía: si un paso se divide o se junta, se ajusta.
