@@ -2195,3 +2195,45 @@ a.inspiration:focus{
     }
 }
 
+// ---------- Objetivos táctiles ----------
+// Con el dedo, todo lo que se toca mide al menos 44×44: los botones pequeños conservan su
+// dibujo y amplían la zona sensible con un ::after invisible; las pestañas crecen.
+@media (pointer: coarse) {
+    .todo-btn,
+    .priority-btn,
+    .lang-toggle,
+    .info-ico,
+    .social-link,
+    .list-icon-btn {
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: max(100%, 44px);
+            height: max(100%, 44px);
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    // .todo-btn y .priority-btn ya van en absoluto; el resto necesita ser su referencia
+    .lang-toggle,
+    .social-link,
+    .list-icon-btn {
+        position: relative;
+    }
+
+    // prioridad y borrar, separados lo justo para que sus zonas de 44 px no se pisen
+    .item-priority {
+        right: 56px;
+    }
+
+    .todo-item:has(.item-priority) .todo-content {
+        padding-right: 98px;
+    }
+
+    .list-tab,
+    .list-new {
+        min-height: 44px;
+    }
+}
