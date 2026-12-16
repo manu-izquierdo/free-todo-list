@@ -22,9 +22,19 @@ export const LANGS = [
   { code: 'fr', name: 'Français' },
 ]
 
-// Primero el idioma guardado; si no, el primero de los preferidos del navegador que
-// tengamos; si ninguno, español.
+// Cada idioma tiene su URL (/es/, /en/, …, ver seo/plugin.js): manda la de la página.
+// Sin idioma en la URL (la raíz en desarrollo), el guardado; si no, el primero de los
+// preferidos del navegador que tengamos; si ninguno, español.
+export const LANG_IN_PATH = /\/(es|en|zh|de|fr)\/(index\.html)?$/
+
 function detect() {
+  const fromPath = location.pathname.match(LANG_IN_PATH)?.[1]
+  if (fromPath) {
+    try {
+      localStorage.setItem(LANG_KEY, fromPath) // la raíz redirigirá aquí la próxima vez
+    } catch {}
+    return fromPath
+  }
   let saved
   try {
     saved = localStorage.getItem(LANG_KEY) || localStorage.getItem(LEGACY_LANG_KEY)
