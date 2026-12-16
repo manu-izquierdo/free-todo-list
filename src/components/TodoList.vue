@@ -53,6 +53,55 @@ function dragend() {
   dragged.value = null
 }
 
+// Arrastre con el dedo: mantener pulsada una tarea 400 ms la levanta (vibra si se puede) y
+// luego sigue al dedo; si el dedo se mueve antes, es scroll normal. Cerca de los bordes de
+// la pantalla, la página se desplaza sola.
+const LONG_PRESS = 400
+const touch = { timer: 0, todo: null, x: 0, y: 0, active: false }
+function touchstart(e, todo) {
+  if (e.touches.length !== 1 || editedTodo.value || e.target.closest('.todo-btn, .priority-btn, input')) return
+  const p = e.touches[0]
+  Object.assign(touch, { todo, x: p.clientX, y: p.clientY, active: false })
+  clearTimeout(touch.timer)
+  if (props.sortable) {
+    touch.timer = setTimeout(() => {
+      touch.active = true
+      dragged.value = todo
+      navigator.vibrate?.(12)
+    }, LONG_PRESS)
+  }
+  window.addEventListener('touchmove', touchmove, { passive: false })
+  window.addEventListener('touchend', touchend)
+  window.addEventListener('touchcancel', touchend)
+}
+function touchmove(e) {
+  const p = e.touches[0]
+  if (!touch.active) {
+    if (Math.hypot(p.clientX - touch.x, p.clientY - touch.y) > 8) clearTimeout(touch.timer)
+    return
+  }
+  e.preventDefault() // mientras se arrastra, la página no hace scroll
+  const edge = 70
+  if (p.clientY < edge) window.scrollBy(0, -8)
+  else if (p.clientY > window.innerHeight - edge - 110) window.scrollBy(0, 8)
+  const el = document.elementFromPoint(p.clientX, p.clientY)?.closest('.todo-item')
+  const target = el && props.todos.find((t) => t.id === el.dataset.id)
+  if (!target || target === dragged.value) return
+  const box = el.getBoundingClientRect()
+  store.placeTodo(dragged.value, target, p.clientY > box.top + box.height / 2)
+}
+function touchend(e) {
+  clearTimeout(touch.timer)
+  window.removeEventListener('touchmove', touchmove)
+  window.removeEventListener('touchend', touchend)
+  window.removeEventListener('touchcancel', touchend)
+  if (touch.active) {
+    if (e.cancelable) e.preventDefault() // que soltar no cuente como toque (editaría)
+    touch.active = false
+    dragged.value = null
+  }
+}
+
 // Animación de entrada escalonada (hooks JS del original)
 function beforeEnter(el) {
   el.classList.add('drag-enter-active')
@@ -122,6 +171,7 @@ function leave(el, done) {
       @dragenter.prevent
       @dragover="dragover($event, todo)"
       @dragend="dragend"
+      @touchstart.passive="touchstart($event, todo)"
       @complete="store.markAsCompleted(todo)"
       @uncomplete="store.markAsUncompleted(todo)"
       @remove="store.removeTodo(todo)"

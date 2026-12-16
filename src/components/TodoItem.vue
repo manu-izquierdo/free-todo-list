@@ -14,11 +14,18 @@ const emit = defineEmits(['complete', 'uncomplete', 'remove', 'restore', 'edit',
 const { t } = useLang()
 
 const vFocus = { mounted: (el) => el.focus() }
+
+// En pantallas táctiles no hay doble clic: un toque en el texto la edita. El arrastre nativo
+// tampoco funciona con el dedo; TodoList lo hace con una pulsación larga.
+const touchOnly = matchMedia('(hover: none) and (pointer: coarse)').matches
+function onContentClick(e) {
+  if (e.pointerType ? e.pointerType === 'touch' : touchOnly) emit('edit')
+}
 </script>
 
 <template>
-  <li class="todo-item" :data-priority="todo.priority" :draggable="sortable && !editing">
-    <div class="todo-content" :class="{ completed: todo.completed }" @dblclick="emit('edit')">
+  <li class="todo-item" :data-id="todo.id" :data-priority="todo.priority" :draggable="sortable && !editing && !touchOnly">
+    <div class="todo-content" :class="{ completed: todo.completed }" @click="onContentClick" @dblclick="emit('edit')">
       <span
         v-if="list"
         class="list-chip"

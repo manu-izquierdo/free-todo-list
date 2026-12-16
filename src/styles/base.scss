@@ -2175,6 +2175,18 @@ a.inspiration:focus{
     .main {
         margin-bottom: calc(120px + env(safe-area-inset-bottom));
     }
+
+    // tareas: sin menú contextual ni selección al mantener pulsado (sirve para arrastrar)
+    .todo-item {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .todo-item.dragging {
+        opacity: 0.6;
+        box-shadow: var(--shadow);
+    }
 }
 
 @include respond-to('xs') {
